@@ -1,0 +1,18 @@
+# BR-VIEW live test: WebSocket server on 47165 (47155 may be used by sibling streams); a browser (gfx/web/bridge_test.html) connects, 150 paced frames
+# (PA-3 scrolling), then the reference frame and 120 s more frames (reload = full frame, mouse events printed)
+hold sim/custom/b2/kontur_70th 0
+hold sim/custom/b2/kontur_pa_off 0
+hold tu154b2/custom/elec/bus27_volt_left 27
+frames 620
+nvuplan EPWA-EPPO
+nvuleg EPWA-SOXER 150 0 280
+nvuleg SOXER-LOGDI 120 5 275.5
+nvuleg LOGDI-EPPO 90 -3 290
+frames 30
+hold tu154b2/custom/nvu/pa3/scroll 7000
+vstart 47165
+vwait 0 180
+vrun 0 150 30 tu154b2/custom/nvu/pa3/scroll 12
+vref view_live.rgba
+vrun 0 3600 30
+vstop

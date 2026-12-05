@@ -1,0 +1,67 @@
+clickspots: 1032 -> native\test\data\clickspots.tsv
+desk: 293 sources, 293 to compile
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(19): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(19): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(20): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(20): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(20): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(24): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(28): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(28): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(30): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(31): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(33): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(34): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(56): warning C5055: operator ">": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(88): warning C5055: operator "/": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(88): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(93): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(93): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(95): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(95): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(95): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\apps_kneeboard.cpp(96): warning C5055: operator "*": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(40): warning C5055: operator "-": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(52): warning C5055: operator "-": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(253): warning C5055: operator "+": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(253): warning C5055: operator "-": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(255): warning C5055: operator "+": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(255): warning C5055: operator "-": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(256): warning C5055: operator "+": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(257): warning C5055: operator "-": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(258): warning C5055: operator "+": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(264): warning C5055: operator "-": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\efb\shell.cpp(327): warning C5055: operator "+": przestarza�y mi�dzy typami wylicze� i liczb zmiennoprzecinkowych
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\gfx\scr_wxr.cpp(82): warning C4551: wywo�aniu funkcji brakuje listy argument�w
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\sys\avx\uns_pages_c.cpp(906): warning C4551: wywo�aniu funkcji brakuje listy argument�w
+%USERPROFILE%\Documents\Tu154M_MSFS\native\src\sys\avx\navdb.cpp(603): warning C4551: wywo�aniu funkcji brakuje listy argument�w
+lapi.c
+lbaselib.c
+lauxlib.c
+ldblib.c
+ldebug.c
+ldump.c
+lfunc.c
+lcode.c
+ldo.c
+linit.c
+lmem.c
+lmathlib.c
+llex.c
+lgc.c
+lopcodes.c
+liolib.c
+loslib.c
+lstate.c
+lobject.c
+lparser.c
+ltm.c
+loadlib.c
+lstrlib.c
+ltablib.c
+ltable.c
+lundump.c
+lzio.c
+lstring.c
+lvm.c
+desk: native\build\desk_absu\t154n.exe

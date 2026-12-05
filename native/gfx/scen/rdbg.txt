@@ -1,0 +1,5 @@
+hold sim/custom/b2/kontur_70th 0
+hold sim/custom/b2/kontur_pa_off 0
+hold tu154b2/custom/elec/bus27_volt_left 27
+frames 620
+rtime 0 1

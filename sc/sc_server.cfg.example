@@ -1,0 +1,7 @@
+# Tu-154M shared cockpit - relay settings FILE for the offline test harness only (Tu154M_Systems.exe --sc-cfg FILE,
+# sc/relay/client.js --cfg FILE, native/test/share/run_pair.js writes its own from T154_SC_HOST / T154_SC_PORT).
+# Pilots never need it: enter the server and port in the sim, Tu-154M toolbar menu > Shared > Server (never saved).
+host = relay.example.org
+port = 47000
+# password is optional: the public relay key built into the systems app is used when it is missing
+name = Pilot

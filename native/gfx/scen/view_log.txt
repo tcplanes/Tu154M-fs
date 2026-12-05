@@ -1,0 +1,6 @@
+# BR-VIEW logging check: listen, connect / full request / disconnect lines (port 47165)
+frames 30
+vstart 47165
+vwait 0 60
+vrun 0 450 30
+vstop

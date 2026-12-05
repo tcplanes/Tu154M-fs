@@ -1,0 +1,32 @@
+{
+ "acf": "C:/Program Files (x86)/Steam/steamapps/common/X-Plane 12/Aircraft$1Tu154M/tu154.acf",
+ "slots": [31, 32, 34, 35, 36, 37, 38, 41, 42, 52, 53, 54, 55, 59],
+ "group": "TU154M_2024_ext",
+ "model_dir": "../../project/PackageSources/SimObjects/Airplanes/TU154M_2024/common/model",
+ "texture_dir": "../../project/PackageSources/SimObjects/Airplanes/TU154M_2024/common/texture",
+ "lods": [1.0, 0.4, 0.12],
+ "minsize": [50, 15],
+ "xml": "TU154M_2024_ext.xml",
+ "dataref_map": ["obj2blend/dataref_map.json", "ext_dataref_map.json"],
+ "sidecar": "../work/TU154M_2024_ext.xpanim.json",
+ "options": {"skip_draw_disabled": true, "texture_prefix": "",
+   "dref_range": {
+     "sim/cockpit2/controls/elevator_trim": [-1, 1],
+     "sim/flightmodel/controls/wing3l_ail1def": [-25, 25],
+     "sim/flightmodel/controls/wing3r_ail1def": [-25, 25],
+     "tu154b2/custom/anim/elev_anim_L": [-30, 30],
+     "tu154b2/custom/anim/elev_anim_R": [-30, 30],
+     "tu154b2/custom/anim/rudder_anim": [-35, 35],
+     "tu154b2/custom/anim/lg/main_rot_left": [-15, 15],
+     "tu154b2/custom/anim/lg/main_rot_right": [-15, 15],
+     "tu154b2/custom/anim/wing_flx_left": [-3, 5],
+     "tu154b2/custom/anim/wing_flx_right": [-3, 5],
+     "sim/flightmodel2/engines/engine_rotation_angle_deg[0]": [0, 360, 360],
+     "sim/flightmodel2/engines/engine_rotation_angle_deg[2]": [0, 360, 360],
+     "sim/flightmodel2/gear/tire_rotation_angle_deg[0]": [0, 360, 360],
+     "sim/flightmodel2/gear/tire_rotation_angle_deg[1]": [0, 360, 360],
+     "sim/flightmodel2/gear/tire_rotation_angle_deg[2]": [0, 360, 360]
+   }},
+ "save_blend": "../build/TU154M_2024_ext.blend",
+ "lights_cfg": "../work/lights_ext.txt"
+}

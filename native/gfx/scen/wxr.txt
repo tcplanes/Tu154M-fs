@@ -1,0 +1,19 @@
+hold tu154b2/custom/anim/show_gns 3
+hold tu154b2/custom/anim/kav_mode 1
+hold tu154b2/custom/elec/bus27_volt_right 27
+hold tu154b2/custom/b2/kontur_on 1
+hold tu154b2/custom/wxr/mode 3
+hold tu154b2/custom/wxr/range 2
+hold tu154b2/custom/wxr/brt 1
+hold tu154b2/custom/wxr/gain 1
+hold tu154b2/custom/time/frame_time 0.5
+frames 100
+shot 0 wxr.png 30 1500 560 420
+unhold tu154b2/custom/anim/show_gns
+unhold tu154b2/custom/anim/kav_mode
+hold tu154b2/custom/anim/show_gns 1
+hold tu154b2/custom/anim/kav_mode 0
+hold sim/custom/switchers/ovhd/groza_1 1
+frames 50
+shot 0 groza.png 30 1300 560 600
+time 0 60

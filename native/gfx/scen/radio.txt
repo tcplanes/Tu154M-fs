@@ -1,0 +1,22 @@
+hold tu154b2/custom/switchers/ovhd/sd75_1_on 1
+hold tu154b2/custom/switchers/ovhd/sd75_2_on 1
+hold tu154b2/custom/elec/bus36_volt_pts250_2 36
+hold tu154b2/custom/elec/bus115_1_volt 115
+hold tu154b2/custom/switchers/ovhd/vhf_2_on 1
+hold tu154b2/custom/elec/bus27_volt_right 27
+hold sim/cockpit2/radios/actuators/nav1_frequency_hz 10845
+hold sim/cockpit2/radios/actuators/nav2_frequency_hz 11030
+hold sim/cockpit2/radios/indicators/nav1_dme_distance_nm 12.4
+hold sim/cockpit2/radios/indicators/nav2_dme_distance_nm 123.7
+hold sim/cockpit2/radios/actuators/com2_frequency_hz_833 134050
+hold sim/graphics/scenery/sun_pitch_degrees 30
+hold sim/custom/kontur/weather_lit 1
+hold sim/custom/kontur/left_wx 1
+hold sim/cockpit2/EFIS/map_range 3
+hold sim/custom/kontur/kntr_1_brt_sw 1
+hold sim/cockpit2/EFIS/EFIS_weather_mode 0
+frames 120
+shot 0 radio_dev.png 3080 2300 1000 500
+shot 0 radio_pnl.png 0 500 2200 1200
+shot 0 taws.png 1000 1250 720 1300
+time 0 60

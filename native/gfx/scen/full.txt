@@ -1,0 +1,2 @@
+frames 5
+shot 0 panel_full.png

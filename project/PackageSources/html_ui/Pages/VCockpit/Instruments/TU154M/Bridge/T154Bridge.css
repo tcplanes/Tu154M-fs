@@ -1,0 +1,14 @@
+t154-bridge, #Mainframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: transparent;
+}
+#T154BridgeScreen {
+    display: block;
+    width: 100%;
+    height: 100%;
+}

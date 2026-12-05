@@ -1,0 +1,10 @@
+-- TEST scenario: infrastructure smoke test (boot, 150 idle frames, a switch write read back). Both sides.
+SC.trace_every(1)
+SC.mark("idle")
+SC.frame(150)
+SC.check("smoke.frames", SC.frames() == 150, "frames " .. SC.frames())
+SC.mark("switch")
+SC.set(SC.SW .. "eng/bat1_on", 1)
+SC.frame(5)
+SC.check("smoke.readback", SC.g(SC.SW .. "eng/bat1_on") == 1, "bat1_on " .. SC.g(SC.SW .. "eng/bat1_on"))
+SC.check("smoke.world", SC.getA("SIM ON GROUND", "bool") == 1, "SIM ON GROUND " .. tostring(SC.getA("SIM ON GROUND", "bool")))

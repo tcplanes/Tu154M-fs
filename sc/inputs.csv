@@ -1,0 +1,25 @@
+# Raw control inputs of the pilot holding a control group (sent 30 Hz as "inp", injected on the host). Owner: SCSND.
+# Index order is the X-Plane tu154sc plugin's (3.5): yoke = pitch(+pull) roll(+right) yaw(+right) toeL toeR tiller speedbrake;
+# thr = TLA1 TLA2 TLA3 (0..1). Several rows may share an index: every row's write is applied on the host.
+# read: SimVar (or L:var) on the holder's PC, value = read*read_scale + read_offset
+# write: K:EVENT (data = round(v*write_scale + write_offset)) or a SimVar / L:var on the host
+# mask: hardware events swallowed on the host while a remote pilot holds the group (';' separated)
+# The L:T154_SC_* rows mirror the X-Plane plugin's INPUTS_WRITE copies (tu154b2/custom/SC/*): the HOST's ABSU / throttle
+# logic may read them. Signs: throttle rows VERIFY.
+group,index,read,read_unit,read_scale,read_offset,write,write_scale,write_offset,mask,notes
+yoke,0,YOKE Y POSITION,position,1,0,K:AXIS_ELEVATOR_SET,-16383,0,K:AXIS_ELEVATOR_SET;K:ELEVATOR_SET,pull = +1
+yoke,0,,,,,L:T154_SC_yoke_pitch_ratio,1,0,,XP tu154b2/custom/SC/yoke_pitch_ratio
+yoke,1,YOKE X POSITION,position,1,0,K:AXIS_AILERONS_SET,-16383,0,K:AXIS_AILERONS_SET;K:AILERON_SET,right = +1
+yoke,1,,,,,L:T154_SC_yoke_roll_ratio,1,0,,XP tu154b2/custom/SC/yoke_roll_ratio
+yoke,2,RUDDER PEDAL POSITION,position,1,0,K:AXIS_RUDDER_SET,-16383,0,K:AXIS_RUDDER_SET;K:RUDDER_SET,right = +1
+yoke,2,,,,,L:T154_SC_yoke_heading_ratio,1,0,,XP tu154b2/custom/SC/yoke_heading_ratio
+yoke,3,BRAKE LEFT POSITION,position,1,0,K:AXIS_LEFT_BRAKE_SET,32766,-16383,K:AXIS_LEFT_BRAKE_SET,0..1
+yoke,4,BRAKE RIGHT POSITION,position,1,0,K:AXIS_RIGHT_BRAKE_SET,32766,-16383,K:AXIS_RIGHT_BRAKE_SET,0..1
+yoke,5,,,,,L:T154_SC_gear_tire_steer_command_deg,1,0,,tiller: not read yet (sent as 0)
+yoke,6,,,,,,,,,speedbrake axis: not sent (null) - the spoiler handle syncs through the sync list
+thr,0,GENERAL ENG THROTTLE LEVER POSITION:1,percent,0.01,0,K:AXIS_THROTTLE1_SET,32766,-16383,K:AXIS_THROTTLE1_SET;K:AXIS_THROTTLE_SET;K:THROTTLE_SET,VERIFY
+thr,0,,,,,L:T154_SC_engine_ENGN_thro_0,1,0,,XP tu154b2/custom/SC/engine/ENGN_thro_0
+thr,1,GENERAL ENG THROTTLE LEVER POSITION:2,percent,0.01,0,K:AXIS_THROTTLE2_SET,32766,-16383,K:AXIS_THROTTLE2_SET,VERIFY
+thr,1,,,,,L:T154_SC_engine_ENGN_thro_1,1,0,,XP tu154b2/custom/SC/engine/ENGN_thro_1
+thr,2,GENERAL ENG THROTTLE LEVER POSITION:3,percent,0.01,0,K:AXIS_THROTTLE3_SET,32766,-16383,K:AXIS_THROTTLE3_SET,VERIFY
+thr,2,,,,,L:T154_SC_engine_ENGN_thro_2,1,0,,XP tu154b2/custom/SC/engine/ENGN_thro_2

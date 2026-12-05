@@ -1,0 +1,25 @@
+hold tu154b2/custom/anim/show_gns 4
+hold tu154b2/custom/switchers/ovhd/kln_on 1
+hold tu154b2/custom/elec/bus27_volt_right 27
+hold tu154b2/custom/elec/bus27_volt_left 27
+hold tu154b2/custom/uns/brt 1
+hold tu154b2/custom/uns2/brt 0.85
+set tu154b2/custom/mfd/brt 1
+frames 160
+shot 0 mfd_boot1.png 0 2056 768 576
+frames 450
+shot 0 mfd_boot2.png 0 2056 768 576
+cmd tu154b2/custom/mfd/ext
+frames 30
+shot 0 mfd_map.png 0 2056 768 576
+cmd tu154b2/custom/mfd/menu
+frames 5
+shot 0 mfd_menu.png 0 2056 768 576
+cmd tu154b2/custom/mfd/menu
+cmd tu154b2/custom/mfd/arc_360
+frames 5
+shot 0 mfd_rose.png 0 2056 768 576
+cmd tu154b2/custom/mfd/left_4
+frames 5
+shot 0 mfd_plan.png 0 2056 768 576
+time 0 60

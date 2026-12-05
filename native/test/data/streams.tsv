@@ -1,0 +1,30 @@
+# TEST stream: dataref filter per port stream for the scenario ref diff (ref_diff.js --stream <name>, case-insensitive).
+# A dataref belongs to a stream when any of its lines matches (JavaScript regex on the full dataref name; "@xt" = every
+# drefs.json custom dataref created by an XTLua script). First version from the dataref name groups of the tu154 modules
+# each stream ports (native/STREAMS.md). Streams: ask TEST (status/requests to TEST or a message) to add / move lines.
+# stream	regex	note
+ELEC	^tu154b2/custom/(elec|light|lights)/	electric_system, lights_system
+ELEC	^sim/custom/(elec|lights)/	lamp outputs of the electric / lights systems
+ELEC	spill	spill_gate
+ENG	^tu154b2/custom/(eng|engine|engines|fuel|start|apu)/	engines_system, fuel_system, apu_system, start_system
+ENG	^sim/custom/gauges/eng/	engine gauges
+ENG	^tu154b2/custom/buttons/eng/	start panel buttons (lamps)
+AIRFRAME	^tu154b2/custom/(hydro|controll|controlls|controls|control|brakes|trimmers|SC|speeds)/	hydro_system, controls, brake_system, sc_airdata
+AIRFRAME	^tu154b2/custom/anim/lg/	gear animation (controls)
+AIRFRAME	^sim/custom/(controll|b2)/	flaps, controls
+ENV	^tu154b2/custom/(kskv|antiice|fire|msrp|bleed|bleedair|ovhd|cabin|thermo)/	kskv, antiice, fire_system, msrp, overhead
+ENV	^tu154b2/(custom/)?anim/	animation
+ENV	^sim/custom/(anim|cabin)/	animation, cabin
+INST	^tu154b2/custom/(gauges|gyro|absu|bkk|rsbn|svs|tks|ahz|alarm|auasp|radio|tune|rotary|xap|time|nvu|failures/sard|diss|kln)/	main_panel gauges / lamps / radios, absu
+INST	^sim/custom/(gauges|radio|radios|irs)/	gauges, radios
+AVX	^tu154b2/custom/(uns|uns2|mfd|radar|rls|wxr|taws|egpws|tcas|tcas2000|kav|gtn750)/	uns1, uns_fms, radar, taws, tcas, kav485, gtn750
+AVX	^sim/custom/tcas2000/	tcas
+XTLUA	@xt	every dataref an XTLua script creates
+XTLUA	^sim/custom/(kontur|t154_efb|t154gnd|t154cfg|ubs|other|payload|misc)/	T154.* scripts
+SND	^tu154b2/custom/(sound|sounds|card|checklist|misc|lang|loading_screen|reg|cockpit|cabin)/	sounds, flight_card, misc
+SND	^tu154b2/crew/	crew_*
+GFX	^tu154b2/custom/panels/	panels_2d
+EFB	^tu154b2/custom/(efb_win|payload|startup)/	EFB window, load & balance, startup states (efb_win, payload, startup)
+EFB	^sim/custom/(t154_efb|payload)/	T154.ipad / payload
+EFB	^sim/custom/(pax_req|cargo_req|fuel_req|start_smooth_loading)$	boarding requests
+EFB	^tu154b2/custom/anim/(gpu_present|gear_blocks|ladder_[12]_call|fuel_tanker_call|catering_call|sensors_caps|engine_caps)$	ground services (EFB)

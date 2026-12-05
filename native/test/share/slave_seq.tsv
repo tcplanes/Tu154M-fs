@@ -1,0 +1,14 @@
+# core_frame	kind	name	value  - SLAVE cockpit clicks (must reach the host and come back)
+300	L	T154_switchers_eng_bat1_on	1
+330	L	T154_switchers_eng_bat2_on	1
+360	L	T154C_sim_autopilot_fdir_toggle	1
+366	L	T154C_sim_autopilot_fdir_toggle	-1
+# RC-21 avatar test: the slave sits in the first officer's view (eye 0.981 m right of the captain's), leans / walks 0.5 m
+# left + 0.5 m forward + 0.1 m up, looks 20 deg up
+100	A	CAMERA VIEW TYPE AND INDEX	1
+100	A	CAMERA VIEW TYPE AND INDEX:1	5
+100	A	MOCK EYE OFF X	3.2185
+600	A	MOCK EYE OFF X	4.5309
+600	A	MOCK EYE OFF Y	0.3281
+600	A	MOCK EYE OFF Z	1.6404
+600	A	MOCK EYE ANG X	-0.3491

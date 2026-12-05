@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<!-- Tu-154M toolbar menu (InGamePanel), compiled to InGamePanels\t154m-menu.spb by the SPB asset group.
+     MSFS reads the definition from ATTRIBUTES (id / Name / url / icon / sizes); the old child-element form
+     (<Url>coui://...</Url>, <DefaultWidth>760</DefaultWidth>) registered the toolbar button but the view never loaded.
+     id   = panel-id of the <ingame-ui> element in T154M_Menu.html
+     url  = html_ui relative path (no coui:// prefix)
+     icon = html_ui/icons/toolbar/<icon>.svg
+     sizes are screen-height percent units (NOT pixels): 52 x 72 ~ 750 x 1040 px at 1440p. -->
+<SimBase.Document Type="InGamePanels" version="1,0">
+  <Filename>t154m-menu.spb</Filename>
+  <InGamePanels.InGamePanelDefinition
+    id="PANEL_T154M_MENU"
+    Name="Tu-154M"
+    url="html_ui/InGamePanels/T154M_Menu/T154M_Menu.html"
+    icon="ICON_TOOLBAR_T154M"
+    resizeDirections="Both"
+    minWidth="38"
+    minHeight="40"
+    defaultWidth="52"
+    defaultHeight="72"
+    defaultTop="12"
+    defaultRight="4"
+    buttonVisible="true">
+    <minWidth>38</minWidth>
+    <minHeight>40</minHeight>
+    <defaultWidth>52</defaultWidth>
+    <defaultHeight>72</defaultHeight>
+    <defaultTop>12</defaultTop>
+    <defaultRight>4</defaultRight>
+    <resizeDirections>Both</resizeDirections>
+  </InGamePanels.InGamePanelDefinition>
+</SimBase.Document>

@@ -1,0 +1,2 @@
+frames 30
+shot 0 panel_small.png 0 0 3072 2048

@@ -1,0 +1,109 @@
+Tu-154M SC companion offline tests (%USERPROFILE%\Documents\Tu154M_MSFS\sc)
+[wire]
+  PASS frames over 1024 bytes are zlib-compressed
+  PASS frame split in 7-byte pieces decodes
+  PASS NaN is never put on the wire
+  PASS session code format
+[synclist]
+  PASS sync.cfg: 4400 entries, digest 7443cb84aaeb
+  PASS digest equals the X-Plane plugin's cfg.py (7443cb84aaeb)
+  PASS sc_map.csv matches sync.cfg entry by entry (0 warnings)
+  PASS UNS atomic group: 1400 slots + 7 meta (1407)
+  PASS [SMOOTH] needles bound (99)
+  PASS role + string datarefs are dead (numbering kept): 7
+  PASS input copies flagged like engine.py input_keys (speedbrake excluded)
+  PASS commands: host L:T154C_* + guest counter L:T154CQ_*
+  PASS every live entry is bound (4393)
+[session]
+  PASS host gets a session code
+  PASS guest joins with the code and receives the snapshot
+  PASS snapshot: TRIGGERS + SLOW (fuel mirror) values on the guest
+  PASS CONTINUED host output on the guest
+  PASS role L:var (= tu154b2/crew/ismaster): host 2, guest 1
+  PASS status lamp L:var 3 (in sync) on both
+  PASS hascontrol_1: host 2 guest 1, thro_other 0
+  PASS cmd_fwd L:var only on the guest
+  PASS TRIGGER host -> guest
+  PASS TRIGGER guest -> host (sim side written)
+  PASS rapid toggles settle to the last value on both PCs
+  PASS no echo ping-pong (no dr traffic once settled: 0)
+  PASS guest re-asserts a host output its own module overwrote
+  PASS guest throttle copy (input key) is not sent as a TRIGGER
+  PASS guest is placed from the host's fm stream
+  PASS guest position converges on the host's (moving 70 m/s: 5.8 m)
+  PASS guest flight model frozen, host not
+  PASS host air data (fm x) in the guest's L:T154S_* mirror + host_fx lamp
+  PASS guest clock follows the host's (tm)
+  PASS poses exchanged
+  PASS leaving: flight model released, role / lamp L:vars 0
+[commands]
+  PASS guest press (counter odd) -> host L:T154C_* = 1
+  PASS guest release (counter even) -> host L:T154C_* back to 0
+  PASS one clean 0-1-0 pulse on the host (0,1,0)
+  PASS press+release in one step = one pulse (min hold) (0,1,0)
+  PASS command steps counted (tx 4 rx 4)
+  PASS host releases a held command when the guest leaves
+  PASS host never forwards commands
+[atomic]
+  PASS slots alone (no meta change) are not sent (engine.py _scan_atomic)
+  PASS meta change sends the group
+  PASS all 10 changed slots arrived with the meta
+  PASS the snapshot travelled as ONE dr message (1)
+  PASS guest writes the slots before the meta (slots first)
+[smooth]
+  PASS [SMOOTH] needle reaches the host value
+  PASS [SMOOTH] needle glides (13 intermediate frames) instead of stepping
+  PASS plain CONTINUED value steps (no smoothing)
+[control]
+  PASS guest yoke request (in-sim L:var) reaches the host + request lamp
+  PASS companion resets the UI command L:var
+  PASS host gives the yoke: guest holds it (yoke L:vars)
+  PASS hascontrol_1 / thro_other follow the split
+  PASS guest yoke inputs injected on the host (30 Hz inp)
+  PASS throttles handed over too
+  PASS 3 throttle levers injected on the host
+  PASS host takes back: injection released
+  PASS host keeps: guest told
+[reconnect]
+  PASS guest notices the dropped link
+  PASS guest resumes with its token (same member id) and resyncs
+  PASS sync works after the reconnect
+  PASS guest sees the host offline
+  PASS guest holds position while the host is away
+  PASS guest lamp shows 'waiting for snapshot' (2)
+[guards]
+  PASS type guard: refuses another aircraft's session (this code belongs to another aircraft's session, not a Tu-154 one)
+  PASS status lamp 4 (error)
+  PASS X-Plane-style host (no type in meta) accepted
+  PASS string value / unknown index ignored, good value applied
+  PASS fm with a missing coordinate is not applied (non-finite guard)
+  PASS foreign (other aircraft) guest gets no snapshot
+[mixed]
+  PASS X-Plane host (real engine.py 3.5) creates a session on the real relay
+  PASS companion digest == X-Plane plugin digest
+  PASS MSFS guest receives the X-Plane host's snapshot
+  PASS no version / digest complaint ()
+  PASS XP TRIGGERS / SLOW values in the L:vars
+  PASS XP CONTINUED output in the L:var
+  PASS MSFS guest placed at the X-Plane host's position / attitude
+  PASS X-Plane host air data (fm x) in L:T154S_*
+  PASS MSFS guest switch -> X-Plane host dataref
+  PASS X-Plane host switch change -> MSFS guest
+  PASS MSFS guest command press/release run on the X-Plane host
+  PASS MSFS guest throttle copy not sent to the X-Plane host
+  PASS X-Plane UNS snapshot (atomic group) on the MSFS guest
+  PASS MSFS guest throttle request reaches the X-Plane host
+  PASS X-Plane host gives the throttles
+  PASS MSFS guest throttle inputs reach the X-Plane host (3 levers)
+  PASS X-Plane host sees the companion as version 3.5
+  PASS MSFS host creates a session on the real relay
+  PASS X-Plane guest (real engine.py) receives the MSFS host's snapshot
+  PASS X-Plane guest reports no error ()
+  PASS MSFS values in the X-Plane guest's datarefs
+  PASS X-Plane guest gets the MSFS host's fm (position, 26 air-data values, hag)
+  PASS X-Plane guest switch -> MSFS host L:var
+  PASS X-Plane guest command pulses the MSFS host's L:T154C_*
+  PASS X-Plane guest yoke request reaches the MSFS host
+  PASS X-Plane guest yoke inputs injected on the MSFS host
+  PASS MSFS host: X-Plane guest version 3.5, no warnings
+97 passed, 0 failed

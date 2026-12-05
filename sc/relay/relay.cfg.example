@@ -1,0 +1,5 @@
+# T154 relay config (copy to relay.cfg on the server). The password is the PUBLIC key built into Tu154M_Systems.exe
+# (kOpenRelayKey in native/bridge/share_link.cpp) - sessions are protected by their 6-digit codes, not by this key.
+port = 47000
+password = tu154m-fs-open-relay-v1
+# bind = 0.0.0.0

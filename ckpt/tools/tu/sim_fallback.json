@@ -1,0 +1,5 @@
+{
+ "_doc": "CKPT fallback RPN for the few X-Plane sim datarefs the cockpit OBJs read (value in X-Plane units). contract/sim_dref_map.json (HOST) overrides. Anything sim/* not listed here or there reads L:T154W_<clean> (HOST mirror, requests R1).",
+ "sim/cockpit/electrical/avionics_on": {"code": "(A:AVIONICS MASTER SWITCH, bool)"},
+ "sim/cockpit2/gauges/indicators/compass_heading_deg_mag": {"code": "(A:WISKEY COMPASS INDICATION DEGREES, degrees)"}
+}

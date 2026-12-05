@@ -1,0 +1,23 @@
+# BR-VIEW frame cost at /O2 (exe path: software render + view_frame with one client = the recorder):
+# first frame (full encode) separately, then steady state with the PA-3 scrolling every frame (worst normal case:
+# ~300 changed tiles per frame) and a static panel (needles only)
+hold sim/custom/b2/kontur_70th 0
+hold sim/custom/b2/kontur_pa_off 0
+hold tu154b2/custom/elec/bus27_volt_left 27
+frames 620
+nvuplan EPWA-EPPO
+nvuleg EPWA-SOXER 150 0 280
+nvuleg SOXER-LOGDI 120 5 275.5
+nvuleg LOGDI-EPPO 90 -3 290
+frames 30
+hold tu154b2/custom/nvu/pa3/scroll 7000
+vrec view_perf.rec 0
+vrun 0 1
+vrun 0 300 0 tu154b2/custom/nvu/pa3/scroll 12
+vrun 0 300
+vref view_perf.rgba
+vrecclose
+vrec view_perf_efb.rec 1
+vrun 1 1
+vrun 1 300
+vrecclose

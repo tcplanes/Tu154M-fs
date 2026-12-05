@@ -1,0 +1,20 @@
+-- TEST scenario (all streams): cold & dark -> batteries -> GPU -> APU start -> APU generator -> engines 3, 2, 1 ->
+-- taxi -> takeoff -> climb -> cruise -> approach -> landing, with a scripted flight path in the MSFS world SimVars
+-- (lib/common.lua SC.fly). Both sides; ~25 min sim (Lua side ~15-20 min of wall time). Trace every 30 frames (1 s).
+local P = SC.dofile("lib/phases.lua")
+SC.trace_every(30)
+P.cold_dark()
+P.batteries()
+P.gpu()
+P.fuel_pumps()
+P.apu_start()
+P.apu_gen()
+P.gpu_off()
+P.engines()
+P.apu_off()
+P.taxi()
+P.takeoff()
+P.climb()
+P.cruise()
+P.approach()
+SC.check("flight.landed", SC.getA("SIM ON GROUND", "bool") == 1, "on ground after the landing roll")

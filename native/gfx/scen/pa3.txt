@@ -1,0 +1,24 @@
+# NVU PA-3 moving map (80s cockpit: kontur_70th 0) + flight plan editor
+hold sim/custom/b2/kontur_70th 0
+hold sim/custom/b2/kontur_pa_off 0
+hold tu154b2/custom/elec/bus27_volt_left 27
+frames 620
+nvuplan EPWA-EPPO
+nvuleg EPWA-SOXER 150 0 280
+nvuleg SOXER-LOGDI 120 5 275.5
+nvuleg LOGDI-EPPO 90 -3 290
+frames 30
+nvudump
+hold tu154b2/custom/nvu/pa3/scroll 1200
+shot 0 pa3_start.png 2050 834 2046 2048
+hold tu154b2/custom/nvu/pa3/scroll 3600
+shot 0 pa3_dep.png 2050 834 2046 2048
+hold tu154b2/custom/nvu/pa3/scroll 8100
+shot 0 pa3_leg1.png 2050 834 2046 2048
+hold tu154b2/custom/nvu/pa3/scroll 12700
+shot 0 pa3_leg2.png 2050 834 2046 2048
+hold tu154b2/custom/nvu/pa3/scroll 22600
+shot 0 pa3_arr.png 2050 834 2046 2048
+time 0 60
+nvueditor
+shot 0 pa3_editor.png 2050 834 2046 2048

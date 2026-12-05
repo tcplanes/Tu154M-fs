@@ -1,0 +1,212 @@
+// Tu-154M native - MSFS 2024 platform layer + gauge entry points (CORE stream). Only SDK calls proven in the sim by the
+// Lua build (host/src/core/msfs_mod.cpp): fsVarsRegisterLVar / LVarGet / LVarSet, fsVarsGetAVarId / AVarGet / AVarSet,
+// fsVarsGetUnitId, execute_calculator_code.
+// Load gate (01/12 sim runs: writes while MSFS builds the aircraft froze the sim): the core does NOTHING until
+// A:CAMERA STATE has been 2..10 (cockpit / external / drone = a running flight) for 90 consecutive gauge frames.
+#include <MSFS/MSFS.h>
+#include <MSFS/MSFS_Vars.h>
+#include <MSFS/Legacy/gauges.h>
+#include <cstdio>
+#include <cstdint>
+#include <cstring>
+#include <string>
+#include "core_int.h"
+
+namespace t154 {
+namespace plat {
+static FsUnitId g_num = -1;
+static FsUnitId num() { if (g_num < 0) g_num = fsVarsGetUnitId("number"); return g_num; }
+int lvar_id(const char *name) { return (int)fsVarsRegisterLVar(name); }
+double lvar_get(int id) { double v = 0; if (id >= 0) fsVarsLVarGet((FsLVarId)id, num(), &v); return v; }
+void lvar_set(int id, double v) { if (id >= 0) fsVarsLVarSet((FsLVarId)id, num(), v); }
+int avar_id(const char *name) { return (int)fsVarsGetAVarId(name); }
+int unit_id(const char *unit) { return unit ? (int)fsVarsGetUnitId(unit) : (int)num(); }
+static FsVarParamArray params(int index, FsVarParamVariant &p) {
+  p.type = FsVarParamTypeInteger;
+  p.intValue = (unsigned)index;
+  FsVarParamArray a;
+  a.size = index ? 1 : 0;
+  a.array = index ? &p : nullptr;
+  return a;
+}
+double avar_get(int id, int unit, int index) {
+  double v = 0;
+  if (id < 0) return 0;
+  FsVarParamVariant p;
+  fsVarsAVarGet((FsAVarId)id, (FsUnitId)unit, params(index, p), &v);
+  return v;
+}
+void avar_set(int id, int unit, int index, double v) {
+  if (id < 0) return;
+  FsVarParamVariant p;
+  fsVarsAVarSet((FsAVarId)id, (FsUnitId)unit, params(index, p), v);
+}
+void calc(const char *code) { FLOAT64 f = 0; SINT32 i = 0; PCSTRINGZ s = nullptr; execute_calculator_code(code, &f, &i, &s); }
+const char *calc_str(const char *code) { FLOAT64 f = 0; SINT32 i = 0; PCSTRINGZ s = nullptr; execute_calculator_code(code, &f, &i, &s); return s ? s : ""; }
+// ---- diagnostics files (02/12, after the first sim crashes): \work\native_log.txt = every log line, flushed;
+// \work\native_crumb.txt = ring of the last CR_N steps, each written + flushed when it happens (survives a sim crash).
+// The previous session's files are kept as *_prev.txt. Opened only at boot (nothing is written during the load gate);
+// earlier log lines are buffered and written then. Desk build: console only.
+#ifdef _MSFS_WASM
+static FILE *g_logf = nullptr, *g_crf = nullptr;
+static std::string g_prelog;
+static const int CR_N = 64, CR_W = 128, CR_HDR = 128;
+static unsigned g_crseq = 0;
+static void copy_file(const char *from, const char *to) {
+  FILE *i = fopen(from, "rb");
+  if (!i) return;
+  FILE *o = fopen(to, "wb");
+  if (o) { char b[4096]; size_t n; while ((n = fread(b, 1, sizeof b, i)) > 0) fwrite(b, 1, n, o); fclose(o); }
+  fclose(i);
+}
+void diag_start() {
+  if (g_logf) return;
+  copy_file("\\work\\native_log.txt", "\\work\\native_log_prev.txt");
+  copy_file("\\work\\native_crumb.txt", "\\work\\native_crumb_prev.txt");
+  g_logf = fopen("\\work\\native_log.txt", "wb");
+  if (g_logf) { fwrite(g_prelog.data(), 1, g_prelog.size(), g_logf); fflush(g_logf); }
+  std::string().swap(g_prelog);
+  g_crf = fopen("\\work\\native_crumb.txt", "wb");
+  if (g_crf) {
+    char h[CR_HDR + 1];
+    snprintf(h, sizeof h, "%-*s", CR_HDR - 1, "T154N crash trail: ring of the last 64 steps, sort by the first column (sequence)");
+    h[CR_HDR - 1] = '\n';
+    fwrite(h, 1, CR_HDR, g_crf);
+    std::string blank(CR_W - 1, ' '); blank += '\n';
+    for (int i = 0; i < CR_N; i++) fwrite(blank.data(), 1, CR_W, g_crf);
+    fflush(g_crf);
+  }
+}
+#endif
+#ifdef T154_BRIDGE
+}  // namespace plat
+namespace bridge { void host_log(const char *tag, const char *msg); void host_crumb(const char *msg); }
+namespace plat {
+#endif
+void logmsg(const char *msg) {
+#ifdef T154_BRIDGE
+  t154::bridge::host_log("T154N", msg);                 // exe: console + systems.log, timestamped (host_main.cpp)
+  return;
+#endif
+  fprintf(stderr, "[T154N] %s\n", msg);
+#ifdef _MSFS_WASM
+  if (g_logf) { fprintf(g_logf, "%9.3f %s\n", t154::run_time(), msg); fflush(g_logf); }
+  else if (g_prelog.size() < 65536) { g_prelog += msg; g_prelog += '\n'; }
+#endif
+}
+bool crumbs_on() {
+#if defined(T154_BRIDGE)
+  return true;                                          // exe: in-memory ring, written to the log on a crash
+#elif defined(_MSFS_WASM)
+  return g_crf != nullptr;
+#else
+  return false;
+#endif
+}
+void crumbmsg(const char *msg) {
+#ifdef T154_BRIDGE
+  t154::bridge::host_crumb(msg);
+  return;
+#endif
+#ifdef _MSFS_WASM
+  if (!g_crf) return;
+  char line[CR_W + 1];
+  unsigned seq = ++g_crseq;
+  int n = snprintf(line, sizeof line, "%08u %9.3f %s", seq, t154::run_time(), msg);
+  if (n < 0) n = 0;
+  if (n > CR_W - 1) n = CR_W - 1;
+  memset(line + n, ' ', CR_W - 1 - n);
+  line[CR_W - 1] = '\n';
+  fseek(g_crf, CR_HDR + (long)((seq - 1) % CR_N) * CR_W, SEEK_SET);
+  fwrite(line, 1, CR_W, g_crf);
+  fflush(g_crf);
+#else
+  (void)msg;
+#endif
+}
+int evar_id(const char *name) { return (int)fsVarsGetEVarId(name); }
+double evar_get(int id, int unit) { double v = 0; if (id >= 0) fsVarsEVarGet((FsEVarId)id, (FsUnitId)unit, &v); return v; }
+double camera_state() {
+  static FsAVarId cam = -2; static FsUnitId en = -1;
+  if (cam == -2) { cam = fsVarsGetAVarId("CAMERA STATE"); en = fsVarsGetUnitId("Enum"); }
+  double cs = 0;
+  if (cam >= 0) { FsVarParamArray none; none.size = 0; none.array = nullptr; fsVarsAVarGet(cam, en, none, &cs); }
+  return cs;
+}
+}  // namespace plat
+}  // namespace t154
+
+// ---- gauges (names unchanged: panel.cfg only swaps wasm_module=) ---------------------------------------------------
+namespace {
+int g_fly = 0;
+bool g_booted = false;
+int g_busy = 0;
+void tick(float dt) {
+  if (g_busy) return;          // never re-enter (draw / update overlap)
+  g_busy = 1;
+  if (!g_booted) {
+    double cs = t154::plat::camera_state();
+    g_fly = (cs >= 2 && cs <= 10) ? g_fly + 1 : 0;
+    if (g_fly >= 90) {
+#ifdef _MSFS_WASM
+      t154::plat::diag_start();
+#endif
+      t154::crumb("boot begin"); t154::core_boot(); g_booted = true; t154::crumb("boot end");
+#if defined(_MSFS_WASM) || defined(T154_BRIDGE)
+      t154::plat::io_init();
+#endif
+ t154::log("native: boot (camera state %.0f)", cs); }
+  } else {
+#if defined(_MSFS_WASM) || defined(T154_BRIDGE)
+    t154::plat::io_poll();
+#endif
+    static unsigned fr = 0;
+    if (++fr <= 600 || fr % 60 == 0) t154::crumb("update %u begin", fr);
+    t154::core_frame(dt);
+    if (fr <= 600) t154::crumb("update %u end", fr);
+  }
+  int lv = t154::plat::lvar_id("T154N_STATE");
+  t154::plat::lvar_set(lv, g_booted ? 2 : 1);
+  g_busy = 0;
+}
+}  // namespace
+
+// ---- drawing / mouse hooks: the GFX stream (src/gfx) registers them with t154::gfx_register (t154.h) ---------------
+// gauge: 0 = tu154_panel, 1 = tu154_efb. Called only after boot (state exists); never re-entered with tick().
+namespace {
+bool g_gfx_init[2];
+void gfx_draw(int g, FsContext c, sGaugeDrawData *d) {
+  const t154::GfxHooks *h = t154::gfx_hooks();
+  if (!h || !g_booted || g_busy) return;
+  g_busy = 1;
+  if (!g_gfx_init[g]) { g_gfx_init[g] = true; t154::log("gauge %d: gfx init (ctx %llu)", g, (unsigned long long)c); if (h->init) h->init(g, (void *)(uintptr_t)c); }
+  static unsigned dn[2];
+  bool cr = ++dn[g] <= 600 || dn[g] % 60 == 0;
+  if (cr) t154::crumb("draw%d %u begin %dx%d", g, dn[g], d ? d->winWidth : 0, d ? d->winHeight : 0);
+  if (h->draw) h->draw(g, (void *)(uintptr_t)c, d);
+  if (cr) t154::crumb("draw%d %u end", g, dn[g]);
+  g_busy = 0;
+}
+void gfx_kill(int g, FsContext c) {
+  const t154::GfxHooks *h = t154::gfx_hooks();
+  t154::log("gauge %d: kill (gfx %s)", g, g_gfx_init[g] ? "live" : "none"); t154::crumb("gauge %d kill", g);
+  if (h && g_gfx_init[g]) { g_gfx_init[g] = false; if (h->kill) h->kill(g, (void *)(uintptr_t)c); }
+}
+void gfx_mouse(int g, FsContext c, float x, float y, unsigned f) {
+  const t154::GfxHooks *h = t154::gfx_hooks();
+  if (h && h->mouse && g_booted && !g_busy) h->mouse(g, (void *)(uintptr_t)c, x, y, f);
+}
+}  // namespace
+
+extern "C" {
+MSFS_CALLBACK bool tu154_panel_gauge_init(FsContext, sGaugeInstallData *) { t154::log("gauge 0: init"); t154::crumb("gauge 0 init"); return true; }
+MSFS_CALLBACK bool tu154_panel_gauge_update(FsContext, float dt) { tick(dt); return true; }
+MSFS_CALLBACK bool tu154_panel_gauge_draw(FsContext c, sGaugeDrawData *d) { gfx_draw(0, c, d); return true; }
+MSFS_CALLBACK bool tu154_panel_gauge_kill(FsContext c) { gfx_kill(0, c); return true; }
+MSFS_CALLBACK void tu154_panel_mouse_callback(FsContext c, float x, float y, unsigned int f) { gfx_mouse(0, c, x, y, f); }
+MSFS_CALLBACK bool tu154_efb_gauge_init(FsContext, sGaugeInstallData *) { t154::log("gauge 1: init"); t154::crumb("gauge 1 init"); return true; }
+MSFS_CALLBACK bool tu154_efb_gauge_update(FsContext, float) { return true; }
+MSFS_CALLBACK bool tu154_efb_gauge_draw(FsContext c, sGaugeDrawData *d) { gfx_draw(1, c, d); return true; }
+MSFS_CALLBACK bool tu154_efb_gauge_kill(FsContext c) { gfx_kill(1, c); return true; }
+MSFS_CALLBACK void tu154_efb_mouse_callback(FsContext c, float x, float y, unsigned int f) { gfx_mouse(1, c, x, y, f); }
+}

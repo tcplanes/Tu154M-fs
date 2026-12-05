@@ -1,0 +1,402 @@
+{
+ "_doc": "EXT exterior dataref map (gen_ext_map.py). Custom drefs -> contract L:vars with SimVar fallback while (L:T154_HOST_READY) is 0; sim drefs -> default RPN, overridden by contract/sim_dref_map.json.",
+ "sim/aircraft/parts/acf_gear_deploy[3]": {
+  "code": "(A:GEAR CENTER POSITION, percent over 100)"
+ },
+ "sim/aircraft/parts/acf_gear_deploy[4]": {
+  "code": "(A:GEAR CENTER POSITION, percent over 100)"
+ },
+ "sim/aircraft/parts/acf_gear_deploy[5]": {
+  "code": "(A:GEAR LEFT POSITION, percent over 100)"
+ },
+ "sim/aircraft/parts/acf_gear_deploy[6]": {
+  "code": "(A:GEAR RIGHT POSITION, percent over 100)"
+ },
+ "sim/cockpit2/controls/elevator_trim": {
+  "code": "(A:ELEVATOR TRIM PCT, percent over 100)"
+ },
+ "sim/cockpit2/switches/landing_lights_switch[4]": {
+  "code": "(A:LIGHT LANDING:1, bool)"
+ },
+ "sim/cockpit2/switches/landing_lights_switch[6]": {
+  "code": "(A:LIGHT TAXI:1, bool)"
+ },
+ "sim/cockpit2/switches/landing_lights_switch[7]": {
+  "code": "(A:LIGHT TAXI:1, bool)"
+ },
+ "sim/cockpit2/switches/landing_lights_switch[8]": {
+  "code": "(A:LIGHT TAXI:2, bool)"
+ },
+ "sim/cockpit2/switches/landing_lights_switch[9]": {
+  "code": "(A:LIGHT TAXI:2, bool)"
+ },
+ "sim/cockpit2/switches/navigation_lights_on": {
+  "code": "(A:LIGHT NAV ON, bool)"
+ },
+ "sim/cockpit2/switches/spot_light_on": {
+  "code": "(A:LIGHT RECOGNITION ON, bool)"
+ },
+ "sim/custom/anim/pax_door_3": {
+  "code": "(L:T154X_sim_custom_anim_pax_door_3)",
+  "lvar": "L:T154X_sim_custom_anim_pax_door_3",
+  "fallback": "0"
+ },
+ "sim/custom/eng_table_move": {
+  "code": "(L:T154X_sim_custom_eng_table_move)",
+  "lvar": "L:T154X_sim_custom_eng_table_move",
+  "fallback": "0"
+ },
+ "sim/custom/engines/nk_rotation_1": {
+  "code": "(L:T154X_sim_custom_engines_nk_rotation_1)",
+  "lvar": "L:T154X_sim_custom_engines_nk_rotation_1",
+  "fallback": "0"
+ },
+ "sim/custom/engines/nk_rotation_3": {
+  "code": "(L:T154X_sim_custom_engines_nk_rotation_3)",
+  "lvar": "L:T154X_sim_custom_engines_nk_rotation_3",
+  "fallback": "0"
+ },
+ "sim/custom/gauges/eng/oil_qty_cap": {
+  "code": "(L:T154X_sim_custom_gauges_eng_oil_qty_cap)",
+  "lvar": "L:T154X_sim_custom_gauges_eng_oil_qty_cap",
+  "fallback": "0"
+ },
+ "sim/custom/optimize": {
+  "code": "(L:T154X_sim_custom_optimize)",
+  "lvar": "L:T154X_sim_custom_optimize",
+  "fallback": "0"
+ },
+ "sim/custom/other/eng_seat_move": {
+  "code": "(L:T154X_sim_custom_other_eng_seat_move)",
+  "lvar": "L:T154X_sim_custom_other_eng_seat_move",
+  "fallback": "0"
+ },
+ "sim/custom/other/left_seat_move": {
+  "code": "(L:T154X_sim_custom_other_left_seat_move)",
+  "lvar": "L:T154X_sim_custom_other_left_seat_move",
+  "fallback": "0"
+ },
+ "sim/custom/other/left_seat_pos": {
+  "code": "(L:T154X_sim_custom_other_left_seat_pos)",
+  "lvar": "L:T154X_sim_custom_other_left_seat_pos",
+  "fallback": "0"
+ },
+ "sim/custom/other/navi_seat_move": {
+  "code": "(L:T154X_sim_custom_other_navi_seat_move)",
+  "lvar": "L:T154X_sim_custom_other_navi_seat_move",
+  "fallback": "0"
+ },
+ "sim/custom/other/radio_seat_move": {
+  "code": "(L:T154X_sim_custom_other_radio_seat_move)",
+  "lvar": "L:T154X_sim_custom_other_radio_seat_move",
+  "fallback": "0"
+ },
+ "sim/custom/other/right_seat_move": {
+  "code": "(L:T154X_sim_custom_other_right_seat_move)",
+  "lvar": "L:T154X_sim_custom_other_right_seat_move",
+  "fallback": "0"
+ },
+ "sim/custom/other/right_seat_pos": {
+  "code": "(L:T154X_sim_custom_other_right_seat_pos)",
+  "lvar": "L:T154X_sim_custom_other_right_seat_pos",
+  "fallback": "0"
+ },
+ "sim/custom/t154_camera/enable_walk": {
+  "code": "(L:T154X_sim_custom_t154_camera_enable_walk)",
+  "lvar": "L:T154X_sim_custom_t154_camera_enable_walk",
+  "fallback": "0"
+ },
+ "sim/custom/t154_camera/walk": {
+  "code": "(L:T154X_sim_custom_t154_camera_walk)",
+  "lvar": "L:T154X_sim_custom_t154_camera_walk",
+  "fallback": "0"
+ },
+ "sim/custom/t154cfg/hide_antenna": {
+  "code": "(L:T154X_sim_custom_t154cfg_hide_antenna)",
+  "lvar": "L:T154X_sim_custom_t154cfg_hide_antenna",
+  "fallback": "1"
+ },
+ "sim/custom/t154cfg/walk_icons": {
+  "code": "(L:T154X_sim_custom_t154cfg_walk_icons)",
+  "lvar": "L:T154X_sim_custom_t154cfg_walk_icons",
+  "fallback": "0"
+ },
+ "sim/custom/t154gnd/autoladd": {
+  "code": "(L:T154X_sim_custom_t154gnd_autoladd)",
+  "lvar": "L:T154X_sim_custom_t154gnd_autoladd",
+  "fallback": "0"
+ },
+ "sim/custom/t154gnd/ladd1": {
+  "code": "(L:T154X_sim_custom_t154gnd_ladd1)",
+  "lvar": "L:T154X_sim_custom_t154gnd_ladd1",
+  "fallback": "0"
+ },
+ "sim/custom/t154gnd/ladd2": {
+  "code": "(L:T154X_sim_custom_t154gnd_ladd2)",
+  "lvar": "L:T154X_sim_custom_t154gnd_ladd2",
+  "fallback": "0"
+ },
+ "sim/custom/t154gnd/ladder1": {
+  "code": "(L:T154X_sim_custom_t154gnd_ladder1)",
+  "lvar": "L:T154X_sim_custom_t154gnd_ladder1",
+  "fallback": "0"
+ },
+ "sim/custom/t154gnd/ladder2": {
+  "code": "(L:T154X_sim_custom_t154gnd_ladder2)",
+  "lvar": "L:T154X_sim_custom_t154gnd_ladder2",
+  "fallback": "0"
+ },
+ "sim/custom/t154gnd/snow_fuse": {
+  "code": "(L:T154X_sim_custom_t154gnd_snow_fuse)",
+  "lvar": "L:T154X_sim_custom_t154gnd_snow_fuse",
+  "fallback": "0"
+ },
+ "sim/custom/t154gnd/stremya1": {
+  "code": "(L:T154X_sim_custom_t154gnd_stremya1)",
+  "lvar": "L:T154X_sim_custom_t154gnd_stremya1",
+  "fallback": "0"
+ },
+ "sim/custom/t154gnd/stremya2": {
+  "code": "(L:T154X_sim_custom_t154gnd_stremya2)",
+  "lvar": "L:T154X_sim_custom_t154gnd_stremya2",
+  "fallback": "0"
+ },
+ "sim/flightmodel/controls/wing1l_fla1def": {
+  "code": "(A:TRAILING EDGE FLAPS LEFT PERCENT, percent over 100) 45 *"
+ },
+ "sim/flightmodel/controls/wing1r_fla1def": {
+  "code": "(A:TRAILING EDGE FLAPS RIGHT PERCENT, percent over 100) 45 *"
+ },
+ "sim/flightmodel/controls/wing2l_fla2def": {
+  "code": "(A:TRAILING EDGE FLAPS LEFT PERCENT, percent over 100) 40 *"
+ },
+ "sim/flightmodel/controls/wing2l_spo1def": {
+  "code": "(A:SPOILERS LEFT POSITION, percent over 100) #VMAX# *"
+ },
+ "sim/flightmodel/controls/wing2l_spo2def": {
+  "code": "(A:SPOILERS LEFT POSITION, percent over 100) #VMAX# *"
+ },
+ "sim/flightmodel/controls/wing2r_fla2def": {
+  "code": "(A:TRAILING EDGE FLAPS RIGHT PERCENT, percent over 100) 40 *"
+ },
+ "sim/flightmodel/controls/wing2r_spo1def": {
+  "code": "(A:SPOILERS RIGHT POSITION, percent over 100) #VMAX# *"
+ },
+ "sim/flightmodel/controls/wing2r_spo2def": {
+  "code": "(A:SPOILERS RIGHT POSITION, percent over 100) #VMAX# *"
+ },
+ "sim/flightmodel/controls/wing3l_ail1def": {
+  "code": "(A:AILERON LEFT DEFLECTION, degrees)"
+ },
+ "sim/flightmodel/controls/wing3r_ail1def": {
+  "code": "(A:AILERON RIGHT DEFLECTION, degrees) -1 *"
+ },
+ "sim/flightmodel/engine/ENGN_N1_[0]": {
+  "code": "(A:TURB ENG N1:1, percent)"
+ },
+ "sim/flightmodel/engine/ENGN_N1_[2]": {
+  "code": "(A:TURB ENG N1:3, percent)"
+ },
+ "sim/flightmodel2/controls/slat1_deploy_ratio": {
+  "code": "(A:LEADING EDGE FLAPS LEFT PERCENT, percent over 100)"
+ },
+ "sim/flightmodel2/engines/engine_rotation_angle_deg[0]": {
+  "code": "(E:SIMULATION TIME, seconds) sp0 l0 (O:XMLVAR_T154_FanT0) - 0 max 0.1 min (A:TURB ENG N1:1, percent) * 36 * (O:XMLVAR_T154_FanA0) + 360 % (>O:XMLVAR_T154_FanA0) l0 (>O:XMLVAR_T154_FanT0) (O:XMLVAR_T154_FanA0)",
+  "wrap": true
+ },
+ "sim/flightmodel2/engines/engine_rotation_angle_deg[2]": {
+  "code": "(E:SIMULATION TIME, seconds) sp0 l0 (O:XMLVAR_T154_FanT2) - 0 max 0.1 min (A:TURB ENG N1:3, percent) * 36 * (O:XMLVAR_T154_FanA2) + 360 % (>O:XMLVAR_T154_FanA2) l0 (>O:XMLVAR_T154_FanT2) (O:XMLVAR_T154_FanA2)",
+  "wrap": true
+ },
+ "sim/flightmodel2/gear/tire_rotation_angle_deg[0]": {
+  "code": "(A:WHEEL ROTATION ANGLE:0, degrees) 360 + 360 %",
+  "wrap": true
+ },
+ "sim/flightmodel2/gear/tire_rotation_angle_deg[1]": {
+  "code": "(A:WHEEL ROTATION ANGLE:1, degrees) 360 + 360 %",
+  "wrap": true
+ },
+ "sim/flightmodel2/gear/tire_rotation_angle_deg[2]": {
+  "code": "(A:WHEEL ROTATION ANGLE:2, degrees) 360 + 360 %",
+  "wrap": true
+ },
+ "sim/graphics/animation/windsock_phi": {
+  "code": "0"
+ },
+ "sim/graphics/animation/windsock_psi": {
+  "code": "0"
+ },
+ "sim/graphics/animation/windsock_the": {
+  "code": "0"
+ },
+ "swanim/sim/custom/gauges/eng/oil_qty_cap": {
+  "code": "(L:T154X_swanim_sim_custom_gauges_eng_oil_qty_cap)",
+  "lvar": "L:T154X_swanim_sim_custom_gauges_eng_oil_qty_cap",
+  "fallback": "0"
+ },
+ "swanim/sim/custom/t154gnd/refuel_panel_cap": {
+  "code": "(L:T154X_swanim_sim_custom_t154gnd_refuel_panel_cap)",
+  "lvar": "L:T154X_swanim_sim_custom_t154gnd_refuel_panel_cap",
+  "fallback": "0"
+ },
+ "tu154b2/custom/anim/apu_doors": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_apu_doors) } els{ (A:APU PCT RPM, percent over 100) 0.05 > (A:APU SWITCH, bool) or }",
+  "lvar": "L:T154_anim_apu_doors",
+  "fallback": "(A:APU PCT RPM, percent over 100) 0.05 > (A:APU SWITCH, bool) or"
+ },
+ "tu154b2/custom/anim/cargo_1": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_cargo_1) } els{ (A:INTERACTIVE POINT OPEN:3, percent over 100) }",
+  "lvar": "L:T154_anim_cargo_1",
+  "fallback": "(A:INTERACTIVE POINT OPEN:3, percent over 100)"
+ },
+ "tu154b2/custom/anim/cargo_2": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_cargo_2) } els{ (A:INTERACTIVE POINT OPEN:4, percent over 100) }",
+  "lvar": "L:T154_anim_cargo_2",
+  "fallback": "(A:INTERACTIVE POINT OPEN:4, percent over 100)"
+ },
+ "tu154b2/custom/anim/cockpit_window_left": {
+  "code": "(L:T154_anim_cockpit_window_left)",
+  "lvar": "L:T154_anim_cockpit_window_left",
+  "fallback": "0"
+ },
+ "tu154b2/custom/anim/cockpit_window_right": {
+  "code": "(L:T154_anim_cockpit_window_right)",
+  "lvar": "L:T154_anim_cockpit_window_right",
+  "fallback": "0"
+ },
+ "tu154b2/custom/anim/elev_anim_L": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_elev_anim_L) } els{ (A:ELEVATOR DEFLECTION, degrees) -1 * }",
+  "lvar": "L:T154_anim_elev_anim_L",
+  "fallback": "(A:ELEVATOR DEFLECTION, degrees) -1 *"
+ },
+ "tu154b2/custom/anim/elev_anim_R": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_elev_anim_R) } els{ (A:ELEVATOR DEFLECTION, degrees) -1 * }",
+  "lvar": "L:T154_anim_elev_anim_R",
+  "fallback": "(A:ELEVATOR DEFLECTION, degrees) -1 *"
+ },
+ "tu154b2/custom/anim/engine_caps": {
+  "code": "(L:T154_anim_engine_caps)",
+  "lvar": "L:T154_anim_engine_caps",
+  "fallback": "0"
+ },
+ "tu154b2/custom/anim/fuel_tanker": {
+  "code": "(L:T154_anim_fuel_tanker)",
+  "lvar": "L:T154_anim_fuel_tanker",
+  "fallback": "100"
+ },
+ "tu154b2/custom/anim/gear_blocks": {
+  "code": "(L:T154_anim_gear_blocks)",
+  "lvar": "L:T154_anim_gear_blocks",
+  "fallback": "0"
+ },
+ "tu154b2/custom/anim/lg/front_defl": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_lg_front_defl) } els{ (A:CONTACT POINT COMPRESSION:0, percent over 100) 3.9 * }",
+  "lvar": "L:T154_anim_lg_front_defl",
+  "fallback": "(A:CONTACT POINT COMPRESSION:0, percent over 100) 3.9 *"
+ },
+ "tu154b2/custom/anim/lg/front_pos": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_lg_front_pos) } els{ (A:GEAR CENTER POSITION, percent over 100) }",
+  "lvar": "L:T154_anim_lg_front_pos",
+  "fallback": "(A:GEAR CENTER POSITION, percent over 100)"
+ },
+ "tu154b2/custom/anim/lg/front_turn": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_lg_front_turn) } els{ (A:GEAR STEER ANGLE:0, degrees) }",
+  "lvar": "L:T154_anim_lg_front_turn",
+  "fallback": "(A:GEAR STEER ANGLE:0, degrees)"
+ },
+ "tu154b2/custom/anim/lg/main_pos_left": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_lg_main_pos_left) } els{ (A:GEAR LEFT POSITION, percent over 100) sp0 l0 0.999 < if{ l0 } els{ (A:CONTACT POINT COMPRESSION:1, percent over 100) -4.5 * 1 - } }",
+  "lvar": "L:T154_anim_lg_main_pos_left",
+  "fallback": "(A:GEAR LEFT POSITION, percent over 100) sp0 l0 0.999 < if{ l0 } els{ (A:CONTACT POINT COMPRESSION:1, percent over 100) -4.5 * 1 - }"
+ },
+ "tu154b2/custom/anim/lg/main_pos_right": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_lg_main_pos_right) } els{ (A:GEAR RIGHT POSITION, percent over 100) sp0 l0 0.999 < if{ l0 } els{ (A:CONTACT POINT COMPRESSION:2, percent over 100) -4.5 * 1 - } }",
+  "lvar": "L:T154_anim_lg_main_pos_right",
+  "fallback": "(A:GEAR RIGHT POSITION, percent over 100) sp0 l0 0.999 < if{ l0 } els{ (A:CONTACT POINT COMPRESSION:2, percent over 100) -4.5 * 1 - }"
+ },
+ "tu154b2/custom/anim/lg/main_rot_left": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_lg_main_rot_left) } els{ (A:GEAR LEFT POSITION, percent over 100) 0.9 < (A:CONTACT POINT COMPRESSION:1, percent over 100) 0.02 < or if{ -11 } els{ 0 } }",
+  "lvar": "L:T154_anim_lg_main_rot_left",
+  "fallback": "(A:GEAR LEFT POSITION, percent over 100) 0.9 < (A:CONTACT POINT COMPRESSION:1, percent over 100) 0.02 < or if{ -11 } els{ 0 }"
+ },
+ "tu154b2/custom/anim/lg/main_rot_right": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_lg_main_rot_right) } els{ (A:GEAR RIGHT POSITION, percent over 100) 0.9 < (A:CONTACT POINT COMPRESSION:2, percent over 100) 0.02 < or if{ -11 } els{ 0 } }",
+  "lvar": "L:T154_anim_lg_main_rot_right",
+  "fallback": "(A:GEAR RIGHT POSITION, percent over 100) 0.9 < (A:CONTACT POINT COMPRESSION:2, percent over 100) 0.02 < or if{ -11 } els{ 0 }"
+ },
+ "tu154b2/custom/anim/pax_door_1": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_pax_door_1) } els{ (A:INTERACTIVE POINT OPEN:0, percent over 100) }",
+  "lvar": "L:T154_anim_pax_door_1",
+  "fallback": "(A:INTERACTIVE POINT OPEN:0, percent over 100)"
+ },
+ "tu154b2/custom/anim/pax_door_2": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_pax_door_2) } els{ (A:INTERACTIVE POINT OPEN:1, percent over 100) }",
+  "lvar": "L:T154_anim_pax_door_2",
+  "fallback": "(A:INTERACTIVE POINT OPEN:1, percent over 100)"
+ },
+ "tu154b2/custom/anim/pax_door_3": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_pax_door_3) } els{ (A:INTERACTIVE POINT OPEN:2, percent over 100) }",
+  "lvar": "L:T154_anim_pax_door_3",
+  "fallback": "(A:INTERACTIVE POINT OPEN:2, percent over 100)"
+ },
+ "tu154b2/custom/anim/rudder_anim": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_rudder_anim) } els{ (A:RUDDER DEFLECTION, degrees) -1 * }",
+  "lvar": "L:T154_anim_rudder_anim",
+  "fallback": "(A:RUDDER DEFLECTION, degrees) -1 *"
+ },
+ "tu154b2/custom/anim/sensors_caps": {
+  "code": "(L:T154_anim_sensors_caps)",
+  "lvar": "L:T154_anim_sensors_caps",
+  "fallback": "0"
+ },
+ "tu154b2/custom/anim/spd_brk_inn_left": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_spd_brk_inn_left) } els{ (A:SPOILERS LEFT POSITION, percent over 100) 45 * }",
+  "lvar": "L:T154_anim_spd_brk_inn_left",
+  "fallback": "(A:SPOILERS LEFT POSITION, percent over 100) 45 *"
+ },
+ "tu154b2/custom/anim/spd_brk_inn_right": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_spd_brk_inn_right) } els{ (A:SPOILERS RIGHT POSITION, percent over 100) 45 * }",
+  "lvar": "L:T154_anim_spd_brk_inn_right",
+  "fallback": "(A:SPOILERS RIGHT POSITION, percent over 100) 45 *"
+ },
+ "tu154b2/custom/anim/wing_flx_left": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_wing_flx_left) } els{ (A:SIM ON GROUND, bool) if{ 0 } els{ (A:G FORCE, GForce) 0.9 * } }",
+  "lvar": "L:T154_anim_wing_flx_left",
+  "fallback": "(A:SIM ON GROUND, bool) if{ 0 } els{ (A:G FORCE, GForce) 0.9 * }"
+ },
+ "tu154b2/custom/anim/wing_flx_right": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_anim_wing_flx_right) } els{ (A:SIM ON GROUND, bool) if{ 0 } els{ (A:G FORCE, GForce) 0.9 * } }",
+  "lvar": "L:T154_anim_wing_flx_right",
+  "fallback": "(A:SIM ON GROUND, bool) if{ 0 } els{ (A:G FORCE, GForce) 0.9 * }"
+ },
+ "tu154b2/custom/lights/beacon_light_B": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_lights_beacon_light_B) } els{ (A:LIGHT BEACON ON, bool) (E:SIMULATION TIME, seconds) 1.2 % 0.15 < and }",
+  "lvar": "L:T154_lights_beacon_light_B",
+  "fallback": "(A:LIGHT BEACON ON, bool) (E:SIMULATION TIME, seconds) 1.2 % 0.15 < and"
+ },
+ "tu154b2/custom/lights/beacon_light_T": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_lights_beacon_light_T) } els{ (A:LIGHT BEACON ON, bool) (E:SIMULATION TIME, seconds) 0.6 + 1.2 % 0.15 < and }",
+  "lvar": "L:T154_lights_beacon_light_T",
+  "fallback": "(A:LIGHT BEACON ON, bool) (E:SIMULATION TIME, seconds) 0.6 + 1.2 % 0.15 < and"
+ },
+ "tu154b2/custom/lights/white_light_left": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_lights_white_light_left) } els{ (A:LIGHT NAV ON, bool) }",
+  "lvar": "L:T154_lights_white_light_left",
+  "fallback": "(A:LIGHT NAV ON, bool)"
+ },
+ "tu154b2/custom/lights/white_light_right": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_lights_white_light_right) } els{ (A:LIGHT NAV ON, bool) }",
+  "lvar": "L:T154_lights_white_light_right",
+  "fallback": "(A:LIGHT NAV ON, bool)"
+ },
+ "tu154b2/custom/sc/rev_eff_0": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_sc_rev_eff_0) } els{ (A:TURB ENG REVERSE NOZZLE PERCENT:1, percent over 100) }",
+  "lvar": "L:T154_sc_rev_eff_0",
+  "fallback": "(A:TURB ENG REVERSE NOZZLE PERCENT:1, percent over 100)"
+ },
+ "tu154b2/custom/sc/rev_eff_2": {
+  "code": "(L:T154_HOST_READY) if{ (L:T154_sc_rev_eff_2) } els{ (A:TURB ENG REVERSE NOZZLE PERCENT:3, percent over 100) }",
+  "lvar": "L:T154_sc_rev_eff_2",
+  "fallback": "(A:TURB ENG REVERSE NOZZLE PERCENT:3, percent over 100)"
+ }
+}

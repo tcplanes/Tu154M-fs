@@ -1,0 +1,19 @@
+Photo wallpapers of the laptop EFB, from Wikimedia Commons (free licences, resized and cropped).
+Licences: CC BY 2.0 / CC BY-SA 2.0 / 3.0 / 4.0 - credit the authors below; do not remove this file.
+The other wallpapers (Dawn, Aurora, Contours, Ribbons, Tu-154 blueprint, Blue) are generated for this aircraft.
+
+plaf_102_lhr: 102 Tupolev Tu-154M Polish Air Force LHR 5.02.jpg - Colin Cooke Photo - CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 - https://commons.wikimedia.org/wiki/File:102_Tupolev_Tu-154M_Polish_Air_Force_LHR_5.02.jpg
+plaf_102_waw: Polish Air Force Tupolev 154M Warsaw 102 (5867466108) (3).jpg - Korbio from Warsaw, Poland - CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0 - https://commons.wikimedia.org/wiki/File:Polish_Air_Force_Tupolev_154M_Warsaw_102_(5867466108)_(3).jpg
+plaf_syd: Polish Air Force Presidential transport Tupolev Tu-154 at Sydney Airport.jpg - YSSYguy at English Wikipedia - CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 - https://commons.wikimedia.org/wiki/File:Polish_Air_Force_Presidential_transport_Tupolev_Tu-154_at_Sydney_Airport.jpg
+gen_cockpit: TU-154 cockpit.jpg - Veronika.szappanos - CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 - https://commons.wikimedia.org/wiki/File:TU-154_cockpit.jpg
+gen_atlantic_sunrise: Sunrise, 40,000 feet above the North Atlantic - panoramio.jpg - peterk17700 - CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 - https://commons.wikimedia.org/wiki/File:Sunrise,_40,000_feet_above_the_North_Atlantic_-_panoramio.jpg
+gen_above_clouds: Above The Clouds (110289131).jpeg - Faldrian - CC BY 3.0 https://creativecommons.org/licenses/by/3.0 - https://commons.wikimedia.org/wiki/File:Above_The_Clouds_(110289131).jpeg
+afl_ra85643: Aeroflot Tupolev Tu-154M RA-85643 Mishin-1.jpg - Alexander Mishin - CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 - https://commons.wikimedia.org/wiki/File:Aeroflot_Tupolev_Tu-154M_RA-85643_Mishin-1.jpg
+afl_ra85642: 39au - Aeroflot Tupolev 154M; RA-85642@ZRH;09.09.1998 (4973902521).jpg - Aero Icarus from Zürich, Switzerland - CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0 - https://commons.wikimedia.org/wiki/File:39au_-_Aeroflot_Tupolev_154M;_RA-85642@ZRH;09.09.1998_(4973902521).jpg
+s7_ra85724: RA-85724 (2620586563).jpg - Björn Strey - CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0 - https://commons.wikimedia.org/wiki/File:RA-85724_(2620586563).jpg
+s7_takeoff: S7 Tupolev Tu-154M Misko.jpg - Gennady Misko - CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 - https://commons.wikimedia.org/wiki/File:S7_Tupolev_Tu-154M_Misko.jpg
+bel_ew85748_gva: EW-85748, Belavia, Tupolev Tu-154M (18456805484).jpg - Markus Eigenheer from Genève - CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0 - https://commons.wikimedia.org/wiki/File:EW-85748,_Belavia,_Tupolev_Tu-154M_(18456805484).jpg
+bel_ew85706: Belavia Tupolev Tu-154M EW-85706 (24504162013).jpg - Kambui - CC BY 2.0 https://creativecommons.org/licenses/by/2.0 - https://commons.wikimedia.org/wiki/File:Belavia_Tupolev_Tu-154M_EW-85706_(24504162013).jpg
+
+Livery wallpapers (wp_liv_*): made from this aircraft's own livery preview images (liveries/*/tu154_icon11.png,
+X-Plane renders of the installed repaints, painters as named in the livery folders, e.g. serg09); backgrounds generated.

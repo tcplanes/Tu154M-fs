@@ -1,0 +1,11 @@
+hold tu154b2/custom/anim/show_gns 4
+hold tu154b2/custom/switchers/ovhd/kln_on 1
+hold tu154b2/custom/elec/bus27_volt_right 27
+hold tu154b2/custom/elec/bus27_volt_left 27
+hold tu154b2/custom/uns/brt 1
+hold tu154b2/custom/uns2/brt 0.85
+frames 120
+shot 0 uns_boot.png 0 2040 1440 1056
+frames 400
+shot 0 uns_cdu.png 0 2040 1440 1056
+time 0 60

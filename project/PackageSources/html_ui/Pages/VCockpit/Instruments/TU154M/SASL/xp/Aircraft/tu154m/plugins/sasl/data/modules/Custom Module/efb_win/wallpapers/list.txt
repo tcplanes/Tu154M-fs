@@ -1,0 +1,21 @@
+wp_plaf_102_lhr.png|Siły Powietrzne RP Tu-154M 102
+wp_plaf_102_waw.png|Siły Powietrzne RP Tu-154M 102, Warszawa
+wp_plaf_syd.png|Polish Air Force Tu-154M, Sydney
+wp_gen_cockpit.png|Tu-154 cockpit
+wp_gen_atlantic_sunrise.png|Sunrise over the Atlantic
+wp_gen_above_clouds.png|Above the clouds
+wp1_dawn.png|Dawn
+wp2_aurora.png|Aurora
+wp3_contours.png|Contours
+wp5_ribbons.png|Ribbons
+wp7_blueprint.png|Tu-154 blueprint
+wp6_solid.png|Blue
+wp_liv_s7_ra85652.png|Sibir / S7 Tu-154M RA-85652
+wp_liv_sibir_ra85556.png|Sibir Tu-154B-2 RA-85556
+wp_liv_rp_101.png|Republic of Poland Tu-154M (livery)
+wp_afl_ra85643.png|Aeroflot Tu-154M RA-85643
+wp_afl_ra85642.png|Aeroflot Tu-154M RA-85642, Zürich 1998
+wp_s7_ra85724.png|S7 Airlines Tu-154M RA-85724
+wp_s7_takeoff.png|S7 Airlines Tu-154M
+wp_bel_ew85748_gva.png|Belavia Tu-154M EW-85748, Genève
+wp_bel_ew85706.png|Belavia Tu-154M EW-85706

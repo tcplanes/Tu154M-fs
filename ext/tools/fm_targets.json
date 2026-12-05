@@ -1,0 +1,223 @@
+{
+ "_doc": "Tu-154M targets for ext/tools/fm_check.py. Sources: RLE = xp154 docs/ENG limitations.pdf (Tu-154M flight manual sections 2/5), PT = xp154 docs 'Tu-154M Project Tupolev English Manual' 9.4 performance tables, ACF = xp154 tu154.acf, MEM = memories lb-real-cg / fm-reference-alignment (X-Plane model facts and book anchors). tol = allowed +- band (absolute unless 'tol_pct').",
+ "mtow_kg": {
+  "target": 100000,
+  "tol": 300,
+  "src": "RLE 2.2 max take-off mass"
+ },
+ "mlw_kg": {
+  "target": 80000,
+  "tol": 300,
+  "src": "RLE 2.2"
+ },
+ "mzfw_kg": {
+  "target": 74000,
+  "tol": 300,
+  "src": "RLE 2.2"
+ },
+ "oew_kg": {
+  "target": 54865,
+  "tol": 300,
+  "src": "ACF _m_empty (X-Plane empty mass, crew/galley as stations)"
+ },
+ "fuel_kg": {
+  "target": 39750,
+  "tol": 400,
+  "src": "ACF _m_fuel_max_tot (6 tanks, ratios 0.084/0.166/2x0.239/2x0.136)"
+ },
+ "cg_empty_pct_mac": {
+  "target": 45.0,
+  "tol": 0.3,
+  "src": "MEM lb-real-cg: _cgZ 73.104 ft = 45.0 % of MAC 5.2845 m, LEMAC 65.302 ft"
+ },
+ "cg_fwd_pct_mac": {
+  "target": 18.0,
+  "tol": 0.5,
+  "src": "RLE 2.5.3 landing forward limit"
+ },
+ "cg_aft_pct_mac": {
+  "target": 40.0,
+  "tol": 0.5,
+  "src": "RLE 2.5.3 aft limit incl. ferry clause (operational 32 %)"
+ },
+ "wing_area_m2": {
+  "target": 201.45,
+  "tol": 1.0,
+  "src": "Tu-154M"
+ },
+ "span_m": {
+  "target": 37.55,
+  "tol": 0.1,
+  "src": "Tu-154M"
+ },
+ "mac_m": {
+  "target": 5.2845,
+  "tol": 0.01,
+  "src": "MEM real MAC frame"
+ },
+ "vs_f0_slats0_80t_kmh": {
+  "target": 283.1,
+  "tol_pct": 3,
+  "src": "RLE approach speed 368 km/h (80 t, flaps 0 slats 0) / 1.3"
+ },
+ "vs_f0_slats22_80t_kmh": {
+  "target": 261.5,
+  "tol_pct": 3,
+  "src": "RLE 340 / 1.3"
+ },
+ "vs_f15_80t_kmh": {
+  "target": 221.5,
+  "tol_pct": 3,
+  "src": "RLE 288 / 1.3"
+ },
+ "vs_f28_80t_kmh": {
+  "target": 210.0,
+  "tol_pct": 3,
+  "src": "RLE 273 / 1.3"
+ },
+ "vs_f36_80t_kmh": {
+  "target": 206.2,
+  "tol_pct": 3,
+  "src": "RLE 268 / 1.3"
+ },
+ "vs_f45_80t_kmh": {
+  "target": 203.8,
+  "tol_pct": 3,
+  "src": "RLE 265 / 1.3 (acf Vso 110 kt = 204 km/h)"
+ },
+ "vapp_f45_60t_kmh": {
+  "target": 230,
+  "tol_pct": 3,
+  "src": "RLE approach speed table"
+ },
+ "vapp_f45_70t_kmh": {
+  "target": 247,
+  "tol_pct": 3,
+  "src": "RLE"
+ },
+ "vapp_f45_80t_kmh": {
+  "target": 265,
+  "tol_pct": 3,
+  "src": "RLE"
+ },
+ "vapp_f28_70t_kmh": {
+  "target": 255,
+  "tol_pct": 3,
+  "src": "RLE"
+ },
+ "vapp_f36_75t_kmh": {
+  "target": 260,
+  "tol_pct": 3,
+  "src": "RLE"
+ },
+ "v2_f28_100t_kmh": {
+  "target": 280,
+  "tol_pct": 3,
+  "src": "RLE take-off speeds (V2 = 1.2 Vs)"
+ },
+ "v2_f15_90t_kmh": {
+  "target": 305,
+  "tol_pct": 3,
+  "src": "RLE take-off speeds: flaps 15 V2 = 1.3 Vs(1g) (flaps 28: 1.2)"
+ },
+ "static_thrust_per_engine_kgf": {
+  "target": 10500,
+  "tol": 120,
+  "src": "real D-30KU-154 take-off thrust (user 15/11: engine calibration to real spec); X-Plane effective 11295"
+ },
+ "to_thrust_m025_ratio": {
+  "target": 0.82,
+  "tol": 0.02,
+  "src": "Torenbeek net take-off thrust lapse, bypass ratio 2.42 (D-30KU-154), gas-generator function G 0.9-1.0: 0.818-0.828 at M0.25 (was X-Plane TO_LAPSE 0.915)"
+ },
+ "max_cruise_thrust_11km_m080_kgf": {
+  "target": 2750,
+  "tol_pct": 5,
+  "src": "D-30KU-154 nominal (max cruise) 2750 kgf at H 11 km / M0.8, at the nominal physical N1 96.5 %"
+ },
+ "takeoff_dist_77t_m": {
+  "target": 1180,
+  "tol_pct": 5,
+  "src": "MEM book: 77.5 t, flaps 28, to 10.7 m"
+ },
+ "takeoff_dist_98t_m": {
+  "target": 1950,
+  "tol_pct": 5,
+  "src": "MEM book: 98 t"
+ },
+ "climb_time_80t_10100m_min": {
+  "target": 10.8,
+  "tol_pct": 5,
+  "src": "PT 9.4 climb table (nominal, IAS 550 km/h -> M0.8)"
+ },
+ "climb_time_98t_10100m_min": {
+  "target": 14.0,
+  "tol_pct": 5,
+  "src": "PT 9.4 climb table"
+ },
+ "climb_fuel_80t_10100m_kg": {
+  "target": 2220,
+  "tol_pct": 5,
+  "src": "PT 9.4 climb table"
+ },
+ "cruise_ld_m080_fl330_85t": {
+  "target": 13.5,
+  "tol": 1.0,
+  "src": "MEM: real L/D 13-14 at M0.8 (X-Plane model 15-16)"
+ },
+ "cruise_ff_m080_fl330_85t_kgh": {
+  "target": 4500,
+  "src": "real SFC ~0.70 x drag at L/D 13.5; RLE nomogram 4080 kg/h at 85 t FL397 M0.8; X-Plane model 4690 kg/h at M0.79 FL331",
+  "tol_pct": 5
+ },
+ "landing_ld_f45_gear_cl125": {
+  "target": 5.6,
+  "tol": 0.6,
+  "src": "MEM book: flaps 45 gear down glide L/D 5.6 at Cy 1.25"
+ },
+ "vmo_kt": {
+  "target": 324,
+  "tol": 1,
+  "src": "RLE 600 km/h below 7000 m (575 above: host warning)"
+ },
+ "mmo": {
+  "target": 0.86,
+  "tol": 0.001,
+  "src": "RLE"
+ },
+ "climb_fuel_98t_10100m_kg": {
+  "target": 3060,
+  "tol_pct": 5,
+  "src": "PT 9.4 climb table"
+ },
+ "alpha_stall_f0_slats0_deg": {
+  "target": 11.07,
+  "tol": 0.5,
+  "src": "AUASP clean band (12 indicated); clean CLmax AoA"
+ },
+ "alpha_stall_f0_slats22_deg": {
+  "target": 13.07,
+  "tol": 2.5,
+  "src": "AUASP slats band 14 indicated = clean +2 deg; MSFS cannot exceed stallalpha (clean) -> documented gap, wide tol"
+ },
+ "alpha_stall_f15_deg": {
+  "target": 13.07,
+  "tol": 2.5,
+  "src": "AUASP slats/flaps<25 band 14 indicated; MSFS interpolates toward stallalpha_ff -> documented gap, wide tol"
+ },
+ "alpha_stall_f28_deg": {
+  "target": 11.07,
+  "tol": 0.5,
+  "src": "AUASP flaps>=25 band 12 indicated (= clean)"
+ },
+ "alpha_stall_f36_deg": {
+  "target": 10.83,
+  "tol": 0.5,
+  "src": "AUASP flaps>=25 band minus 0.03 deg/deg TE beyond 28 (DATCOM slotted-flap order)"
+ },
+ "alpha_stall_f45_deg": {
+  "target": 10.56,
+  "tol": 0.5,
+  "src": "AUASP flaps>=25 band minus 0.03 deg/deg TE beyond 28"
+ }
+}

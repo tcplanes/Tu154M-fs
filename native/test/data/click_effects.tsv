@@ -1,0 +1,19 @@
+# TEST stream: intended click effects that are not cross-writes, and rows that are not cockpit L:var clicks (N/A).
+# Guard covers (closing a cover moves its switch to the safe position) come from swanim_list.gen.h automatically.
+# row name (contract/ckpt_drefs.csv)	L:var it may move | N/A | close | pre <dataref>=<value> (precondition set by code)	reason / source
+t154_efb/vol_up	T154_sounds_voulme	command target: sounds_voulme (sys/clicks/cmd_xtlua.cpp:646, tu154 efb volume command)
+t154_efb/vol_dn	T154_sounds_voulme	command target: sounds_voulme (sys/clicks/cmd_xtlua.cpp:646, tu154 efb volume command)
+sim/FMS/CDU_popup	N/A	X-Plane UI only (popup window), no tu154 handler, no MSFS equivalent
+sim/view/flashlight_wht	N/A	X-Plane UI only (view flashlight), no tu154 handler, no MSFS equivalent
+sim/custom/t154_efb/popup_8	close	close spot: tu154 tu154_cockpit.obj:22430 ATTR_manip_toggle button 0 0 (always writes 0; T154.ipad.lua opens popup 8) -> tested with the popup open
+sim/custom/t154_efb/cable_connect	pre sim/custom/t154_efb/enabled=1	EFB port battery_logic (from T154.ipad.lua): cable forced to 0 while the EFB is not enabled; the cable spot is only reachable with the EFB out
+sim/custom/other/left_seat_move_start	T154X_sim_custom_other_left_seat_pos	seat move resets the seat position (sys/xt/t154_zmisc3.cpp seats_move, tu154 T154.zmisc3)
+sim/custom/other/right_seat_move_start	T154X_sim_custom_other_right_seat_pos	seat move resets the seat position (sys/xt/t154_zmisc3.cpp seats_move, tu154 T154.zmisc3)
+sim/custom/t154gnd/rp_main_sw	T154_payload_tank_1	refuel panel main switch distributes the planned fuel into the tanks (T154.gnd refuel panel)
+sim/custom/t154gnd/rp_main_sw	T154_payload_tank_2L	refuel panel (as above)
+sim/custom/t154gnd/rp_main_sw	T154_payload_tank_2R	refuel panel (as above)
+sim/custom/t154gnd/rp_main_sw	T154_payload_tank_3L	refuel panel (as above)
+sim/custom/t154gnd/rp_main_sw	T154_payload_tank_3R	refuel panel (as above)
+sim/custom/t154gnd/rp_main_sw	T154_payload_tank_4	refuel panel (as above)
+tu154b2/custom/buttons/eng/neutral_gas	pre tu154b2/custom/switchers/airbleed/heat_close_cap=1	button under the cap: forced to 0 while the cap is closed (sys/xt/t154_btwo.cpp fire_system, tu154 T154.btwo)
+sim/custom/anim/rise_chair_arm_eng_start	pre sim/custom/other/eng_seat_move=1	the arm target follows the arm while the engineer seat is home (sys/xt/t154_zmisc3.cpp seats_move); reachable with the seat moved

@@ -1,0 +1,9 @@
+# BR-VIEW gate diff: is a static panel area identical after 1 draw vs panel draws interleaved with EFB draws (exe)?
+frames 30
+shot 0 rs_a.png
+rtime 1 3
+shot 0 rs_b.png
+rtime 0 3
+rtime 1 3
+rtime 0 3
+shot 0 rs_c.png

@@ -1,0 +1,15 @@
+# Aircraft version - the single source of truth. Read at every aircraft load by
+# plugins/sasl/data/modules/Custom Module/aircraft_version.lua and shown on the loading screen, in the laptop EFB
+# (Settings > About and the sign-in screen) and written to the SASL log (SASLLog.txt).
+#
+# Scheme: semantic versioning MAJOR.MINOR.PATCH + build date (YYYY-MM-DD)
+#   PATCH  (1.0.0 -> 1.0.1): bug fixes only
+#   MINOR  (1.0.1 -> 1.1.0): new features / systems, nothing breaks for the user
+#   MAJOR  (1.1.0 -> 2.0.0): big changes that need new settings / saved states (or a new 3D cockpit)
+# Pre-release: append -RCn (release candidate n), e.g. 4.0.0-RC2; drop it for the final release (1.0.0). RC = release candidate.
+# To bump: change "version" (and set "build" to today's date), then reload the aircraft. Nothing else to edit.
+# "base" is the upstream release this build was made from (skunkcrafts_updater.cfg says 3.2.1); informational only.
+name=Tu-154M
+version=4.0.0-RC7
+build=2026-11-17
+base=Tu-154M v3.2.1

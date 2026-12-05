@@ -1,0 +1,11 @@
+-- TEST scenario (ELEC): cold & dark -> batteries -> GPU -> GPU off -> batteries off. Both sides; ~1 min sim.
+local P = SC.dofile("lib/phases.lua")
+SC.trace_every(3)
+P.cold_dark()
+P.batteries()
+P.gpu()
+P.gpu_off()
+SC.mark("batteries_off")
+SC.switches({ ["eng/bat1_on"] = 0, ["eng/bat2_on"] = 0, ["eng/bat3_on"] = 0, ["eng/bat4_on"] = 0 })
+SC.frame(SC.secs(5))
+SC.check("elec.all_off", SC.g("tu154b2/custom/elec/bus27_volt_left") < 1, string.format("27V L %.1f", SC.g("tu154b2/custom/elec/bus27_volt_left")))

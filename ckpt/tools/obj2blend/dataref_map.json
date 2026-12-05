@@ -1,0 +1,97 @@
+{
+ "_doc": "X-Plane dataref -> MSFS RPN that yields the SAME value in X-Plane units. Keys are exact dataref strings (with [index]); a key ending in [*] matches any index and {i} / {i1} in the code are replaced by the index / index+1. 'wrap': loop animation; 'lag': ANIM_LAG; 'const': value used when no SimVar exists. Gear index = XP gear index (0 nose, 1 left, 2 right) = MSFS contact point index. Engines: XP [0] = MSFS :1.",
+ "sim/aircraft/parts/acf_gear_deploy[0]": {
+  "code": "(A:GEAR CENTER POSITION, percent over 100)"
+ },
+ "sim/aircraft/parts/acf_gear_deploy[1]": {
+  "code": "(A:GEAR LEFT POSITION, percent over 100)"
+ },
+ "sim/aircraft/parts/acf_gear_deploy[2]": {
+  "code": "(A:GEAR RIGHT POSITION, percent over 100)"
+ },
+ "sim/flightmodel/parts/tire_vrt_def_veh[*]": {
+  "code": "(A:CONTACT POINT COMPRESSION:{i}, percent over 100) #VMAX# *",
+  "note": "XP metres of deflection; MSFS 0..1 of max compression"
+ },
+ "sim/flightmodel/parts/tire_prop_rot[*]": {
+  "code": "(A:WHEEL ROTATION ANGLE:{i}, degrees) 360 + 360 %",
+  "wrap": true
+ },
+ "sim/flightmodel/parts/tire_speed_now[*]": {
+  "code": "(A:GROUND VELOCITY, meters per second)"
+ },
+ "sim/flightmodel2/gear/tire_steer_actual_deg[0]": {
+  "code": "(A:GEAR STEER ANGLE:0, degrees)"
+ },
+ "sim/flightmodel2/controls/flap1_deploy_ratio": {
+  "code": "(A:TRAILING EDGE FLAPS LEFT PERCENT, percent over 100)"
+ },
+ "sim/flightmodel2/controls/slat1_deploy_ratio": {
+  "code": "(A:LEADING EDGE FLAPS LEFT PERCENT, percent over 100)"
+ },
+ "sim/flightmodel2/wing/speedbrake1_deg[0]": {
+  "code": "(A:SPOILERS LEFT POSITION, percent over 100) #VMAX# *"
+ },
+ "sim/flightmodel2/wing/speedbrake1_deg[1]": {
+  "code": "(A:SPOILERS RIGHT POSITION, percent over 100) #VMAX# *"
+ },
+ "sim/flightmodel2/engines/N1_percent[*]": {
+  "code": "(A:TURB ENG N1:{i1}, percent)"
+ },
+ "sim/flightmodel2/engines/thrust_reverser_deploy_ratio[*]": {
+  "code": "(A:TURB ENG REVERSE NOZZLE PERCENT:{i1}, percent over 100)"
+ },
+ "sim/flightmodel2/misc/gforce_normal": {
+  "code": "(A:G FORCE, GForce)",
+  "lag": 60
+ },
+ "sim/flightmodel/forces/lift_path_axis": {
+  "code": "(A:G FORCE, GForce) (A:TOTAL WEIGHT, kilograms) * 9.81 * (A:SIM ON GROUND, bool) ! *",
+  "lag": 60
+ },
+ "sim/cockpit2/electrical/bus_volts[*]": {
+  "code": "(A:ELECTRICAL MAIN BUS VOLTAGE, volts)"
+ },
+ "sim/cockpit2/ice/ice_window_heat_on_window[*]": {
+  "code": "(A:WINDSHIELD DEICE SWITCH, bool)",
+  "verify": "SYS may own window heat"
+ },
+ "sim/flightmodel2/position/groundspeed": {
+  "code": "(A:GROUND VELOCITY, meters per second)"
+ },
+ "sim/time/total_running_time_sec": {
+  "code": "(E:SIMULATION TIME, seconds)"
+ },
+ "sim/time/local_time_sec": {
+  "code": "(E:SIMULATION TIME, seconds) 0.1 %",
+  "wrap": true
+ },
+ "sim/cockpit2/switches/generic_lights_switch[98]": {
+  "code": "0",
+  "const": 0,
+  "note": "XP light-cone aim helper in e2x_ext_lights, default 0"
+ },
+ "sim/cockpit2/switches/generic_lights_switch[99]": {
+  "code": "1",
+  "const": 1,
+  "note": "XP12 'always lit' helper (range 0..1e8)"
+ },
+ "sim/flightmodel2/lights/beacon_brightness_ratio[*]": {
+  "code": "(A:LIGHT BEACON ON, bool)"
+ },
+ "sim/flightmodel2/lights/strobe_brightness_ratio[*]": {
+  "code": "(A:LIGHT STROBE ON, bool)"
+ },
+ "sim/flightmodel2/lights/nav_lights_brightness_ratio[*]": {
+  "code": "(A:LIGHT NAV ON, bool)"
+ },
+ "sim/flightmodel2/lights/landing_lights_brightness_ratio[*]": {
+  "code": "(A:LIGHT LANDING ON, bool)"
+ },
+ "sim/flightmodel2/lights/taxi_lights_brightness_ratio[*]": {
+  "code": "(A:LIGHT TAXI ON, bool)"
+ },
+ "sim/flightmodel2/lights/generic_lights_brightness_ratio[21]": {
+  "code": "(A:LIGHT LOGO ON, bool)"
+ }
+}

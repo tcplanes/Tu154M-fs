@@ -1,0 +1,50 @@
+{
+ "_doc": "fm_tune_1204.js values (04/12 night flight tests). Iteration log in Documents/Tu154M_MSFS/docs/FLIGHT_TESTS_1204.md",
+ "files": {
+  "flight_model.cfg": {
+   "AERODYNAMICS": {
+    "lift_coef_aoa_table": "-3.1416:0.000, -1.5708:0.000, -0.3491:-0.800, -0.1745:-0.590, 0.0000:-0.006, 0.0873:0.284, 0.1745:0.574, 0.2094:0.690, 0.2443:0.950, 0.2705:1.000, 0.2967:0.940, 0.3491:0.780, 0.5236:0.700, 1.5708:0.000, 3.1416:0.000",
+    "lift_coef_ground_effect_mach_table": "0.054:1.03,0.1:1.02,0.2:1.01,0.3:1.005,0.4:1.003,0.5:1.002,0.6:1.001,0.7:1.0,0.8:1.0,0.9:1.0,1:1",
+    "lift_coef_flaps": "0.988",
+    "drag_coef_zero_lift_mach_tab": "0.00:0.0000, 0.70:0.0001, 0.76:0.0008, 0.80:0.0018, 0.84:0.0030, 0.86:0.0060, 0.88:0.0110, 0.90:0.0200, 0.95:0.0450"
+   },
+   "FLIGHT_TUNING": {
+    "induced_drag_scalar": "1.85",
+    "parasite_drag_scalar": "1.10"
+   },
+   "FLAPS.0": {
+    "lift_scalar": "1.0000",
+    "flaps-position.2": "15, 227, 0.7200, 1.4651, 1, 0, 0, 1",
+    "flaps-position.3": "28, 194, 0.9215, 1.1123, 1, 0, 0, 1",
+    "flaps-position.4": "36, 178, 0.9500, 0.9622, 1, 0, 0, 1",
+    "flaps-position.5": "45, 162, 0.9734, 0.8178, 1, 0, 0, 1"
+   },
+   "FLAPS.1": {
+    "flaps-position.1": "22, 229, 0.0267, 0.1822, 1, 0, 0, 1",
+    "flaps-position.2": "22, 227, 0.0267, 0.1822, 1, 0, 0, 1",
+    "flaps-position.3": "22, 194, 0.0267, 0.1822, 1, 0, 0, 1",
+    "flaps-position.4": "22, 178, 0.0267, 0.1822, 1, 0, 0, 1",
+    "flaps-position.5": "22, 162, 0.0267, 0.1822, 1, 0, 0, 1"
+   }
+  },
+  "engines.cfg": {
+   "TURBINEENGINEDATA": {
+    "fuel_flow_controller_p": "0.5",
+    "fuel_flow_controller_i": "0.04",
+    "static_thrust": "24903",
+    "n1_and_mach_on_thrust_table": "0:0:0.1:0.2:0.3:0.4:0.6:0.8:0.9, 0:0.0000:0.0000:0.0000:0.0000:0.0000:0.0000:0.0000:0.0000, 20:0.0325:0.0209:0.0093:0.0000:-0.0093:-0.0186:-0.0232:-0.0232, 40:0.0744:0.0604:0.0465:0.0372:0.0279:0.0186:0.0139:0.0139, 60:0.1394:0.1255:0.1115:0.0999:0.0883:0.0744:0.0697:0.0669, 70:0.2231:0.2068:0.1906:0.1766:0.1627:0.1394:0.1301:0.1255, 80:0.3666:0.3487:0.3311:0.3192:0.2696:0.2463:0.2324:0.2231, 90:0.6200:0.6055:0.5924:0.5300:0.4601:0.4230:0.3997:0.3858, 95:0.8100:0.7905:0.7727:0.6900:0.5903:0.5438:0.5345:0.5182, 100:1.0000:0.9193:0.8502:0.7970:0.7204:0.6646:0.6693:0.6507, 105:1.1000:1.0094:0.9318:0.8715:0.7855:0.7204:0.7204:0.6990, 110:1.1800:1.0826:0.9990:0.9338:0.8413:0.7669:0.7576:0.7344",
+    "reverser_available": "1.75"
+   },
+   "GENERALENGINEDATA": {
+    "min_throttle_limit": "-1.0"
+   }
+  }
+ },
+ "_it4": "flap/slat values back to the generator (night-1 f28 baseline was flown with flaps failed at 45); f45 drag 0.82->1.0 (L/D 6.5 vs book 5.6); clean CL 0..12 deg -0.03; parasite 1.22 (L/D max 18.3 vs 16.5)",
+ "_it5": "it4 sim: clean OK (Vs 280, L/D 16.5); f28 CL +0.12 at low aoa (level CL 0.90 @0.3, XP 0.78) -> lift 0.9215->0.903, drag 0.95; f45 CLmax 2.25/Vs 184 -> lift 0.82; ground effect back to generator (it2 boost caused self lift-off at 233 km/h)",
+ "_it6": "it4/it5: flap-position scalars had no visible effect (f28/f45 identical) -> positions back to generator, section FLAPS.0 lift_scalar 1.2732->1.0; cruise FL330 M0.81 L/D 10.2 (book 12.4), sweep fit CD0 0.025 k 0.037 vs book 0.019/0.048 -> parasite 1.22->0.95, induced 1.45->1.85",
+ "_it7": "it6 sim: FLAPS.0 lift_scalar 1.0 works (f28 CL 1.336@9 = XP 1.344, f45g Vs 200.7 vs book 203.5, LOF 239.9 @933 m aoa 3.8 vs XP 254.5/904/3.7); induced scalar ~no effect (k 0.038 both runs); cruise FL330 M0.81 89 t L/D 13.8 (book 12.4), clean L/Dmax 18.8 -> parasite 0.95->1.10",
+ "_it8": "1:1 pass vs XP flight-log table: clean CL -0.035 (0.463@5 vs XP 0.434), GE 1.15->1.03 (LOF 239 vs XP 254.5 at same aoa), cruise L/D 13.6 vs 12.4 -> Mach table +0.0026 at M0.80",
+ "_it9": "it8 sim: clean+f45g = XP, VR at 766 m vs XP 676 (accel -13%), cruise M0.79 L/D 10.8 (book 12.4) -> static 23149->24903 (XP acf) with low-Mach lapse softened (M0.1/0.2/0.3 x1.035/1.077/1.13 abs, rows 90+; 80 half) and M0.4+ absolute thrust unchanged; Mach table 0.80 0.0034->0.0018. Reversers: exe reverse mode (fns.cpp propmode).",
+ "_it10": "it9 batch flew with the middle spoilers latched out (speedbrake_ratio 1 from reverse auto-deploy, xp154 logic: pilot stows) -> it9 lift/drag/takeoff void; it10 = it9 FM + reverse: min_throttle_limit -1.0 (exe lever -100 x cmd), reverser_available 1->1.3; rev.js now stows the speedbrake"
+}
