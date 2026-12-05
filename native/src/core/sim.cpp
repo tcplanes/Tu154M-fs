@@ -28,6 +28,8 @@ struct Res {
   long stamp = -1;
   double val = 0;
   double lastw = NAN;   // last value sent to MSFS (writes are change-only: no K: event spam)
+  long lastws = -100000;   // frame of that send: an unchanged value is re-sent after ~2 s (05/12 native: MSFS changed
+                          // engine 2 stop lever / RUD on its own after load and the change-only cache never corrected it)
   std::string kev;      // K: event name with the index substituted
   std::string name;
 };
@@ -133,8 +135,9 @@ static void wr(Res &r, double v) {
   r.written = true;
   r.val = v; r.stamp = gStamp;   // visible to readers for the rest of this frame (X-Plane write semantics)
   if (r.fset) { r.fset(r.idx < 0 ? 0 : r.idx, v); return; }   // fn rows own their MSFS writes (change-only themselves)
-  if (!s || r.hasfn || v == r.lastw) return;
-  r.lastw = v;
+  if (!s || r.hasfn) return;
+  if (v == r.lastw && (r.wv < 0 || gStamp - r.lastws < 120)) return;   // A:var rows re-assert; K: rows stay change-only
+  r.lastw = v; r.lastws = gStamp;
   if (r.wv >= 0) { plat::avar_set(r.wv, r.wu, r.index, v * s->wk + s->wo); return; }
   if (!r.kev.empty()) {
     char code[200];

@@ -82,11 +82,14 @@ void register_system(const System &s);
 
 // ---- drawing (GFX stream: one static GfxHooks, registered from a static ctor; ctx = FsContext, data = sGaugeDrawData*)
 // gauge 0 = tu154_panel, 1 = tu154_efb.
+// ctx is the 64-bit FsContext: NEVER pass it through a pointer (wasm32 void* = 32 bit). 05/12: the truncated context
+// went into NVGparams.userPtr -> fsRenderCreate / Flush on a context id that is not ours -> sim crash on its threads.
+typedef unsigned long long GfxCtx;
 struct GfxHooks {
-  void (*init)(int gauge, void *ctx);
-  void (*draw)(int gauge, void *ctx, void *draw_data);
-  void (*kill)(int gauge, void *ctx);
-  void (*mouse)(int gauge, void *ctx, float x, float y, unsigned flags);
+  void (*init)(int gauge, GfxCtx ctx);
+  void (*draw)(int gauge, GfxCtx ctx, void *draw_data);
+  void (*kill)(int gauge, GfxCtx ctx);
+  void (*mouse)(int gauge, GfxCtx ctx, float x, float y, unsigned flags);
 };
 void gfx_register(const GfxHooks *h);
 const GfxHooks *gfx_hooks();

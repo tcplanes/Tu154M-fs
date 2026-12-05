@@ -11,6 +11,12 @@
 #include <cstring>
 #include <string>
 #include "core_int.h"
+#ifdef _MSFS_WASM
+#include "sc_wasm.h"
+// 01/12 lesson: WASI environ_get from MSFS crashed the module. The wasm has no environment: every getenv() tunable
+// (T154_DAMP_P, T154_BRK_K, ...) takes its built-in default and the environ imports disappear.
+extern "C" char *getenv(const char *) { return nullptr; }
+#endif
 
 namespace t154 {
 namespace plat {
@@ -41,7 +47,11 @@ void avar_set(int id, int unit, int index, double v) {
   FsVarParamVariant p;
   fsVarsAVarSet((FsAVarId)id, (FsUnitId)unit, params(index, p), v);
 }
-void calc(const char *code) { FLOAT64 f = 0; SINT32 i = 0; PCSTRINGZ s = nullptr; execute_calculator_code(code, &f, &i, &s); }
+void calc(const char *code) {
+#ifdef _MSFS_WASM
+  if (t154::wsc::calc_intercept(code)) return;   // watched key event: sent below the masking group (msfs_sc.cpp)
+#endif
+  FLOAT64 f = 0; SINT32 i = 0; PCSTRINGZ s = nullptr; execute_calculator_code(code, &f, &i, &s); }
 const char *calc_str(const char *code) { FLOAT64 f = 0; SINT32 i = 0; PCSTRINGZ s = nullptr; execute_calculator_code(code, &f, &i, &s); return s ? s : ""; }
 // ---- diagnostics files (02/12, after the first sim crashes): \work\native_log.txt = every log line, flushed;
 // \work\native_crumb.txt = ring of the last CR_N steps, each written + flushed when it happens (survives a sim crash).
@@ -58,6 +68,22 @@ static void copy_file(const char *from, const char *to) {
   FILE *o = fopen(to, "wb");
   if (o) { char b[4096]; size_t n; while ((n = fread(b, 1, sizeof b, i)) > 0) fwrite(b, 1, n, o); fclose(o); }
   fclose(i);
+}
+// bisect switches (05/12 sim crashes): words in \work\native_flags.txt - nosc nonav notcas nofiles nodraw
+bool flag(const char *name) {
+#ifdef _MSFS_WASM
+  static std::string fl; static bool rd = false;
+  if (!rd) {
+    rd = true;
+    FILE *f = fopen("\\work\\native_flags.txt", "rb");
+    const bool got = f != nullptr;
+    if (f) { char b[512]; size_t n = fread(b, 1, sizeof b - 1, f); b[n] = 0; fl = b; fclose(f); }
+    t154::log("native: bisect flags file %s: '%s'", got ? "read" : "absent", fl.c_str());
+  }
+  return fl.find(name) != std::string::npos;
+#else
+  (void)name; return false;
+#endif
 }
 void diag_start() {
   if (g_logf) return;
@@ -98,7 +124,8 @@ bool crumbs_on() {
 #if defined(T154_BRIDGE)
   return true;                                          // exe: in-memory ring, written to the log on a crash
 #elif defined(_MSFS_WASM)
-  return g_crf != nullptr;
+  static const bool off = flag("nocrumb");   // 05/12 bisect: no crash-trail file writes at all
+  return g_crf != nullptr && !off;
 #else
   return false;
 #endif
@@ -178,29 +205,39 @@ bool g_gfx_init[2];
 void gfx_draw(int g, FsContext c, sGaugeDrawData *d) {
   const t154::GfxHooks *h = t154::gfx_hooks();
   if (!h || !g_booted || g_busy) return;
+#ifdef _MSFS_WASM
+  static const bool nodraw = t154::plat::flag("nodraw");
+  if (nodraw) return;
+#endif
   g_busy = 1;
-  if (!g_gfx_init[g]) { g_gfx_init[g] = true; t154::log("gauge %d: gfx init (ctx %llu)", g, (unsigned long long)c); if (h->init) h->init(g, (void *)(uintptr_t)c); }
+  if (!g_gfx_init[g]) { g_gfx_init[g] = true; t154::log("gauge %d: gfx init (ctx %llu)", g, (unsigned long long)c); if (h->init) h->init(g, (t154::GfxCtx)c); }
   static unsigned dn[2];
   bool cr = ++dn[g] <= 600 || dn[g] % 60 == 0;
   if (cr) t154::crumb("draw%d %u begin %dx%d", g, dn[g], d ? d->winWidth : 0, d ? d->winHeight : 0);
-  if (h->draw) h->draw(g, (void *)(uintptr_t)c, d);
+  if (h->draw) h->draw(g, (t154::GfxCtx)c, d);
   if (cr) t154::crumb("draw%d %u end", g, dn[g]);
   g_busy = 0;
 }
 void gfx_kill(int g, FsContext c) {
   const t154::GfxHooks *h = t154::gfx_hooks();
   t154::log("gauge %d: kill (gfx %s)", g, g_gfx_init[g] ? "live" : "none"); t154::crumb("gauge %d kill", g);
-  if (h && g_gfx_init[g]) { g_gfx_init[g] = false; if (h->kill) h->kill(g, (void *)(uintptr_t)c); }
+  if (h && g_gfx_init[g]) { g_gfx_init[g] = false; if (h->kill) h->kill(g, (t154::GfxCtx)c); }
 }
 void gfx_mouse(int g, FsContext c, float x, float y, unsigned f) {
   const t154::GfxHooks *h = t154::gfx_hooks();
-  if (h && h->mouse && g_booted && !g_busy) h->mouse(g, (void *)(uintptr_t)c, x, y, f);
+  if (h && h->mouse && g_booted && !g_busy) h->mouse(g, (t154::GfxCtx)c, x, y, f);
 }
 }  // namespace
 
 extern "C" {
 MSFS_CALLBACK bool tu154_panel_gauge_init(FsContext, sGaugeInstallData *) { t154::log("gauge 0: init"); t154::crumb("gauge 0 init"); return true; }
-MSFS_CALLBACK bool tu154_panel_gauge_update(FsContext, float dt) { tick(dt); return true; }
+MSFS_CALLBACK bool tu154_panel_gauge_update(FsContext, float dt) {
+#ifdef _MSFS_WASM
+  if (t154::wsc::paused()) dt = 0;   // as the exe: a paused sim runs the systems with dt 0
+#endif
+  tick(dt);
+  return true;
+}
 MSFS_CALLBACK bool tu154_panel_gauge_draw(FsContext c, sGaugeDrawData *d) { gfx_draw(0, c, d); return true; }
 MSFS_CALLBACK bool tu154_panel_gauge_kill(FsContext c) { gfx_kill(0, c); return true; }
 MSFS_CALLBACK void tu154_panel_mouse_callback(FsContext c, float x, float y, unsigned int f) { gfx_mouse(0, c, x, y, f); }
@@ -209,4 +246,16 @@ MSFS_CALLBACK bool tu154_efb_gauge_update(FsContext, float) { return true; }
 MSFS_CALLBACK bool tu154_efb_gauge_draw(FsContext c, sGaugeDrawData *d) { gfx_draw(1, c, d); return true; }
 MSFS_CALLBACK bool tu154_efb_gauge_kill(FsContext c) { gfx_kill(1, c); return true; }
 MSFS_CALLBACK void tu154_efb_mouse_callback(FsContext c, float x, float y, unsigned int f) { gfx_mouse(1, c, x, y, f); }
+#ifdef _MSFS_WASM
+// MSFS 2024 mouse handlers (SDK update-callbacks): exporting these makes the sim ignore the legacy XXX_mouse_callback,
+// whose MSFS signature is (float, float, unsigned) WITHOUT a context - ours above took a ctx first (exe emulation only).
+static void gauge_mouse(int g, FsContext c, float x, float y, int f) {
+  static const bool off = t154::plat::flag("nogaugemouse");
+  static int n = 0;
+  if (!(f & (1 << 22)) && ++n <= 60) t154::log("mouse: gauge %d flags 0x%x at %.0f,%.0f%s", g, (unsigned)f, x, y, off ? " (ignored: nogaugemouse)" : "");   // moves (bit 22) not logged
+  if (!off) gfx_mouse(g, c, x, y, (unsigned)f);
+}
+MSFS_CALLBACK void tu154_panel_gauge_mouse_handler(FsContext c, float x, float y, int f) { gauge_mouse(0, c, x, y, f); }
+MSFS_CALLBACK void tu154_efb_gauge_mouse_handler(FsContext c, float x, float y, int f) { gauge_mouse(1, c, x, y, f); }
+#endif
 }

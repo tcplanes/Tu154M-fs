@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+namespace t154 { namespace plat { bool flag(const char *name); } }
 
 namespace t154 {
 namespace g {
@@ -148,14 +149,15 @@ static int nvfont(int f) {
   }
   Fnt &m = v[f];
   if (m.st != A_READY) { gDeferred++; return -1; }
-  // fontstash keeps the buffer it is given: each context gets its own malloc'd copy (freeData = 1). The bytes stay
-  // here (a few TTFs) so a second context needs no re-read.
+  // fontstash keeps the buffer it is given: each context gets its own malloc'd copy that is NEVER freed (a few TTFs).
+  // freeData must be 0 in MSFS: NanoVG runs in the simulator, freeData = 1 made it free() a block of wasm memory with
+  // its own heap -> heap corruption, sim crash on a render / worker thread a few frames later (05/12 tu154m-fs-native).
   unsigned char *copy = (unsigned char *)malloc(m.data.size());
   if (!copy) return -1;
   memcpy(copy, m.data.data(), m.data.size());
   char name[16];
   snprintf(name, sizeof name, "f%d", f);
-  int id = nvgCreateFontMem(gVg, name, copy, (int)m.data.size(), 1);
+  int id = nvgCreateFontMem(gVg, name, copy, (int)m.data.size(), 0);
   if (id < 0) { m.failed[gSlot] = true; log("gfx: font undecodable %s", m.path.c_str()); return -1; }
   m.nv[gSlot] = id;
   t154::log("gfx: font slot %d id %d %s", gSlot, id, m.path.c_str()); t154::crumb("font slot%d id%d", gSlot, id);
@@ -254,10 +256,19 @@ void arc_line(float x, float y, float r, float a0, float sweep, Col c, float lw)
   nvgStrokeWidth(gVg, lw); nvgStrokeColor(gVg, C(c)); nvgStroke(gVg);
 }
 
+// 05/12 sim-crash bisect: words in \work\native_flags.txt (wasm only)
+static bool gflag(const char *n) {
+#ifdef _MSFS_WASM
+  return ::t154::plat::flag(n);
+#else
+  (void)n; return false;
+#endif
+}
 // ---- textures ----------------------------------------------------------------------------------------------------------
 // draw texture part (tx, ty, tw, th: texture px, y up from the bottom) into x, y, w, h of the current space
 static void blit(int img, float x, float y, float w, float h, const float *sub, Col c) {
-  if (c.a <= 0 || w == 0 || h == 0) return;
+  static const bool fNoImg = gflag("noimg");
+  if (fNoImg || c.a <= 0 || w == 0 || h == 0) return;
   auto &v = imgs();
   if (img <= 0 || img >= (int)v.size()) return;
   float s[4];
@@ -325,7 +336,8 @@ static bool face(int f, float size) {
   return true;
 }
 void text(int f, float x, float y, const char *s, float size, Col c, int align, bool bold, bool italic) {
-  if (!s || !*s || c.a <= 0 || size <= 0 || size > 400) return;
+  static const bool fNoText = gflag("notext");
+  if (fNoText || !s || !*s || c.a <= 0 || size <= 0 || size > 400) return;
   nvgSave(gVg);
   if (!face(f, size)) { nvgRestore(gVg); return; }
   nvgTranslate(gVg, x, y);
@@ -432,7 +444,8 @@ float btext_w(int bf, const char *s) {
   return w;
 }
 void btext(int bf, float x, float y, const char *s, Col c, int align) {
-  if (!s || c.a <= 0) return;
+  static const bool fNoText = gflag("notext");
+  if (fNoText || !s || c.a <= 0) return;
   const BFont *Fp = bf_get(bf);
   if (!Fp) return;
   const BFont &F = *Fp;

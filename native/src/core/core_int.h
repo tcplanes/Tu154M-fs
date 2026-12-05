@@ -41,6 +41,7 @@ void avar_set(int id, int unit, int index, double v);
 void calc(const char *code);                   // calculator code (K: events "(>K:...)")
 const char *calc_str(const char *code);        // calculator code returning a string ("" if none); valid until the next call
 void logmsg(const char *msg);                  // console + (sim, after boot) \work\native_log.txt, flushed
+bool flag(const char *name);                   // \work\native_flags.txt contains the word (wasm bisect switches; false elsewhere)
 bool crumbs_on();                              // crash trail active (sim, after boot)
 void crumbmsg(const char *msg);                // one ring line of \work\native_crumb.txt, flushed
 double camera_state();                        // A:CAMERA STATE (load gate)

@@ -38,6 +38,14 @@ The aircraft is made of two parts that work together:
 **Without the systems app running, the cockpit is dead.** Screens stay black and switches do nothing. Start it each
 time you fly (see [Starting the systems app](#starting-the-systems-app)).
 
+### Native package (MSFS 2024, no systems app)
+
+**`tu154m-fs-native`** (`Tu154M-fs-native_<release>_MSFS2024.zip`) is a second, separate package for MSFS 2024 only.
+Every system runs inside the simulator in a WebAssembly gauge, so there is **no systems app to start**. Copy the folder
+`tu154m-fs-native` into your Community folder and pick **Tupolev Tu-154M native (tcplanes)**. It can be installed next
+to `tu154m-fs`. Not in the native package yet: the shared cockpit and the systems app key bindings. The normal package's
+variant shows *REQUIRES EXTERNAL EXE RUNNING* in the aircraft selector so the two are easy to tell apart.
+
 ## Liveries and paint kit
 
 One livery comes with the aircraft: **Blank**, a plain white base for your own designs, also as **Blank [PL cockpit]** with the beige Polish cockpit.

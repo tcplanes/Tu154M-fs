@@ -1,116 +1,30 @@
-// Tu-154M native - MSFS inputs that are not variables (CORE stream, wasm only; the desk twin has no MSFS key events):
-//  - hardware throttle / gear key events (register_key_event_handler_EX1): the core writes the throttle lever SimVar every
-//    frame, so a hardware axis is only visible as its key event (02/12 lesson) -> t154::hw_throttle / hw_gear (src/sim).
-//  - TCAS traffic: one SimConnect client asks once per second for every aircraft within 40 nm -> t154::tcas_traffic.
-// T154_BRIDGE (Tu154M_Systems.exe, BRIDGE.md): only the key hook is compiled; TCAS + package files come from bridge/*.
-#ifdef _MSFS_WASM   // exe: bridge/sc_keys.cpp + sc_tcas.cpp (BR-SC) provide io_init / io_poll
-#include <MSFS/MSFS.h>
-#include <MSFS/Legacy/gauges.h>
-#include <MSFS/MSFS_WindowsTypes.h>
-#include <MSFS/Types/MSFS_EventsEnum.h>
+// Tu-154M native - package files for the wasm gauge (CORE stream, wasm only; the exe reads files in bridge/files_net.cpp).
+// Hardware keys, pause, TCAS and the simulator nav data live in msfs_sc.cpp / nav_wasm.cpp (one in-sim SimConnect link).
+// read_file(): "nav/..." = the simulator's navigation database (nav_wasm.cpp, delivered when ready); "work/..." = the
+// module's writable \work\ folder; everything else = the package's SASL tree through the asynchronous MSFS file API.
 #ifdef _MSFS_WASM
+#include <MSFS/MSFS.h>
 #include <MSFS/MSFS_IO.h>
-#include <SimConnect.h>
-#endif
 #include <cstring>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <deque>
 #include <string>
+#include <vector>
 #include "core_int.h"
+#include "sc_wasm.h"
 
-namespace {
-void hw_key(ID32 ev, UINT32 d0, UINT32, UINT32, UINT32, UINT32, PVOID) {
-  const double sv = (double)(int32_t)d0;
-  const double ax = (sv + 16384.0) / 32768.0;   // -16384..16384 axis
-  const double ab = sv / 16383.0;               // 0..16383 absolute
-  using t154::hw_throttle; using t154::hw_throttle_step; using t154::hw_throttle_key;
-  switch (ev) {
-  case KEY_THROTTLE_SET: hw_throttle_key(-1, ab); break;
-  case KEY_THROTTLE1_SET: hw_throttle_key(0, ab); break;
-  case KEY_THROTTLE2_SET: hw_throttle_key(1, ab); break;
-  case KEY_THROTTLE3_SET: hw_throttle_key(2, ab); break;
-  case KEY_AXIS_THROTTLE_SET: case KEY_THROTTLE_AXIS_SET_EX1: hw_throttle(-1, ax); break;
-  case KEY_AXIS_THROTTLE1_SET: case KEY_THROTTLE1_AXIS_SET_EX1: hw_throttle(0, ax); break;
-  case KEY_AXIS_THROTTLE2_SET: case KEY_THROTTLE2_AXIS_SET_EX1: hw_throttle(1, ax); break;
-  case KEY_AXIS_THROTTLE3_SET: case KEY_THROTTLE3_AXIS_SET_EX1: hw_throttle(2, ax); break;
-  case KEY_THROTTLE_FULL: hw_throttle_key(-1, 1); break;
-  case KEY_THROTTLE_CUT: t154::hw_throttle_cut(); break;
-  case KEY_THROTTLE_REVERSE_THRUST_TOGGLE: t154::hw_reverse(-1); break;
-  case KEY_THROTTLE_REVERSE_THRUST_HOLD: t154::hw_reverse(sv != 0 ? 2 : 0); break;
-  case KEY_SET_THROTTLE_REVERSE_THRUST_ON: case KEY_SET_THROTTLE1_REVERSE_THRUST_ON: case KEY_SET_THROTTLE3_REVERSE_THRUST_ON: t154::hw_reverse(1); break;
-  case KEY_SET_THROTTLE_REVERSE_THRUST_OFF: case KEY_SET_THROTTLE1_REVERSE_THRUST_OFF: case KEY_SET_THROTTLE3_REVERSE_THRUST_OFF: t154::hw_reverse(0); break;
-  case KEY_TOGGLE_THROTTLE1_REVERSE_THRUST: case KEY_TOGGLE_THROTTLE3_REVERSE_THRUST: t154::hw_reverse(-1); break;
-  case KEY_THROTTLE_INCR: case KEY_INCREASE_THROTTLE: hw_throttle_step(-1, 0.05); break;
-  case KEY_THROTTLE_DECR: case KEY_DECREASE_THROTTLE: hw_throttle_step(-1, -0.05); break;
-  case KEY_THROTTLE_INCR_SMALL: hw_throttle_step(-1, 0.01); break;
-  case KEY_THROTTLE_DECR_SMALL: hw_throttle_step(-1, -0.01); break;
-  case KEY_THROTTLE1_FULL: hw_throttle_key(0, 1); break; case KEY_THROTTLE2_FULL: hw_throttle_key(1, 1); break; case KEY_THROTTLE3_FULL: hw_throttle_key(2, 1); break;
-  case KEY_THROTTLE1_CUT: hw_throttle_key(0, 0); break; case KEY_THROTTLE2_CUT: hw_throttle_key(1, 0); break; case KEY_THROTTLE3_CUT: hw_throttle_key(2, 0); break;
-  case KEY_THROTTLE1_INCR: hw_throttle_step(0, 0.05); break; case KEY_THROTTLE2_INCR: hw_throttle_step(1, 0.05); break; case KEY_THROTTLE3_INCR: hw_throttle_step(2, 0.05); break;
-  case KEY_THROTTLE1_DECR: hw_throttle_step(0, -0.05); break; case KEY_THROTTLE2_DECR: hw_throttle_step(1, -0.05); break; case KEY_THROTTLE3_DECR: hw_throttle_step(2, -0.05); break;
-  case KEY_AXIS_LEFT_BRAKE_SET: t154::hw_brake(0, ax); break;
-  case KEY_AXIS_RIGHT_BRAKE_SET: t154::hw_brake(1, ax); break;
-  case KEY_BRAKES: t154::hw_brake_key(-1); break;
-  case KEY_BRAKES_LEFT: t154::hw_brake_key(0); break;
-  case KEY_BRAKES_RIGHT: t154::hw_brake_key(1); break;
-  case KEY_PARKING_BRAKES: t154::hw_park(-1); break;
-  case KEY_PARKING_BRAKE_SET: t154::hw_park(sv != 0 ? 1 : 0); break;
-  case KEY_GEAR_UP: t154::hw_gear(1); break;
-  case KEY_GEAR_DOWN: t154::hw_gear(2); break;
-  case KEY_GEAR_TOGGLE: t154::hw_gear(3); break;
-  default:
-    if (ev >= KEY_THROTTLE_10 && ev <= KEY_THROTTLE_90) hw_throttle_key(-1, (ev - KEY_THROTTLE_10 + 1) / 10.0);
-  }
-}
-
-#ifdef _MSFS_WASM
-HANDLE g_tr = 0;
-bool g_tr_tried = false;
-double g_tr_req = -10;
-t154::Traffic g_trn[20];
-int g_trc = 0;
+// package folder of the gauge files below html_ui/Pages/VCockpit/Instruments/ (tu154m-fs-native: TU154N, so both packages
+// can be installed side by side without their html_ui files overriding each other)
+#if defined(T154_NATIVE_PKG) && !defined(T154_INSTR_DIR)
+#define T154_INSTR_DIR "TU154N"
 #endif
-}  // namespace
+#ifndef T154_INSTR_DIR
+#define T154_INSTR_DIR "TU154M"
+#endif
 
 namespace t154 {
-namespace plat {
-void io_init() {
-  static bool done = false;
-  if (done) return;
-  done = true;
-  register_key_event_handler_EX1((GAUGE_KEY_EVENT_HANDLER_EX1)hw_key, nullptr);
-}
-#ifdef _MSFS_WASM
-void files_poll();
-void io_poll() {
-  files_poll();
-  if (!g_tr_tried) {
-    g_tr_tried = true;
-    if (FAILED(SimConnect_Open(&g_tr, "T154N_TCAS", nullptr, 0, 0, 0))) { g_tr = 0; log("native: TCAS SimConnect open failed"); return; }
-    SimConnect_AddToDataDefinition(g_tr, 1, "PLANE LATITUDE", "degrees", SIMCONNECT_DATATYPE_FLOAT64);
-    SimConnect_AddToDataDefinition(g_tr, 1, "PLANE LONGITUDE", "degrees", SIMCONNECT_DATATYPE_FLOAT64);
-    SimConnect_AddToDataDefinition(g_tr, 1, "PLANE ALTITUDE", "meters", SIMCONNECT_DATATYPE_FLOAT64);
-    SimConnect_AddToDataDefinition(g_tr, 1, "VERTICAL SPEED", "feet per minute", SIMCONNECT_DATATYPE_FLOAT64);
-  }
-  if (!g_tr) return;
-  double now = run_time();
-  if (now - g_tr_req >= 1.0) { g_tr_req = now; SimConnect_RequestDataOnSimObjectType(g_tr, 1, 1, 74080, SIMCONNECT_SIMOBJECT_TYPE_AIRCRAFT); }
-  SIMCONNECT_RECV *p = nullptr;
-  DWORD cb = 0;
-  for (int guard = 0; guard < 80 && SUCCEEDED(SimConnect_GetNextDispatch(g_tr, &p, &cb)) && p; guard++) {
-    if (p->dwID == SIMCONNECT_RECV_ID_SIMOBJECT_DATA_BYTYPE &&
-        cb >= sizeof(SIMCONNECT_RECV_SIMOBJECT_DATA_BYTYPE) - sizeof(DWORD) + sizeof(Traffic)) {
-      auto *d = (SIMCONNECT_RECV_SIMOBJECT_DATA_BYTYPE *)p;
-      if (d->dwentrynumber <= 1) g_trc = 0;
-      if (g_trc < 20) memcpy(&g_trn[g_trc++], &d->dwData, sizeof(Traffic));
-      if (d->dwentrynumber >= d->dwoutof) tcas_traffic(g_trn, g_trc);
-    }
-    p = nullptr;
-  }
-}
-}  // namespace plat
-
 // ---- package files: asynchronous MSFS file API, one request at a time (the 01/12 freeze came from synchronous reads) ---
 // 02/12 17:30 sim crash (0xc000001d right after a burst of failed opens, all in one millisecond): MSFS may run the open /
 // read callbacks SYNCHRONOUSLY inside fsIOOpen / fsIORead. The old queue recursed from those callbacks (next prefix, next
@@ -129,7 +43,7 @@ char *g_fbuf = nullptr;
 size_t g_fsize = 0;
 const char *PRE[] = {"./", "", "/", ".\\", "\\"};   // "./" = package root (the vfs form MSFS accepts), the rest as before
 const int NPRE = 5;
-const char *BASE = "html_ui/Pages/VCockpit/Instruments/TU154M/SASL/";
+const char *BASE = "html_ui/Pages/VCockpit/Instruments/" T154_INSTR_DIR "/SASL/";
 inline unsigned tok_of(void *ud) { return (unsigned)(uintptr_t)ud; }
 void f_close() { if (g_fh) { fsIOClose(g_fh); g_fh = 0; } }
 void f_read(FsIOFile f, char *, int, int n, void *ud) {
@@ -177,23 +91,56 @@ bool f_step() {
   default: return false;   // F_OPENING / F_READING: wait for the callback
   }
 }
+// nav/ (simulator database) and work/ requests: delivered from files_poll() too, never inside read_file()
+struct MemReq { std::string rel; FileDone done; void *ud; };
+std::vector<MemReq> g_navwait, g_workq;
+void deliver(const MemReq &r, const char *data, size_t len) { r.done(r.rel.c_str(), data, data ? len : 0, r.ud); }
+void mem_poll() {
+  if (!g_workq.empty()) {
+    std::vector<MemReq> q; q.swap(g_workq);
+    for (const MemReq &r : q) {
+      std::string p = "\\work\\" + r.rel.substr(5);
+      FILE *f = fopen(p.c_str(), "rb");
+      if (!f) { p = "work/" + r.rel.substr(5); f = fopen(p.c_str(), "rb"); }
+      if (!f) { deliver(r, nullptr, 0); continue; }
+      std::string s; char b[8192]; size_t n;
+      while ((n = fread(b, 1, sizeof b, f)) > 0) s.append(b, n);
+      fclose(f);
+      deliver(r, s.c_str(), s.size());
+    }
+  }
+  if (!g_navwait.empty()) {
+    std::vector<MemReq> still, ready;
+    std::vector<std::string> data;
+    std::vector<int> ok;
+    for (MemReq &r : g_navwait) {
+      std::string d;
+      int st = wsc::nav_resolve(r.rel, &d);
+      if (!st) { still.push_back(r); continue; }
+      ready.push_back(r); ok.push_back(st == 1); data.push_back(std::move(d));   // std::string: NUL-terminated, no copy
+    }
+    g_navwait.swap(still);
+    for (size_t i = 0; i < ready.size(); i++) deliver(ready[i], ok[i] ? data[i].c_str() : nullptr, ok[i] ? data[i].size() : 0);
+  }
+}
 }  // namespace
 
 namespace plat {
-void files_poll() { for (int guard = 0; guard < 64 && f_step(); guard++) {} }
+void files_poll() {
+  static const bool nofiles = flag("nofiles");
+  mem_poll();
+  if (!nofiles) for (int guard = 0; guard < 64 && f_step(); guard++) {}
+}
 }  // namespace plat
 
 void read_file(const char *rel, FileDone done, void *ud) {
   if (!rel || !done) return;
   std::string r(rel);
   if (r.compare(0, 4, "/XP/") == 0) r = "xp/" + r.substr(4);   // X-Plane absolute paths of the packaged xp tree
-  for (char &c : r) if (c == '\\') c = '/';
+  for (char &c : r) if (c == 92) c = '/';
+  if (r.compare(0, 4, "nav/") == 0) { g_navwait.push_back({r, done, ud}); return; }
+  if (r.compare(0, 5, "work/") == 0) { g_workq.push_back({r, done, ud}); return; }
   g_fq.push_back({r, done, ud});   // started by files_poll() from the update callback
 }
 }  // namespace t154
-#else
-void io_poll() {}   // bridge: TCAS (bridge/sc_tcas.cpp) and files (bridge/files_net.cpp) run in the host
-}  // namespace plat
-}  // namespace t154
 #endif  // _MSFS_WASM
-#endif

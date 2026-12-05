@@ -12998,7 +12998,7 @@
   "tu154b2/custom/failures/failures_enabled": {
    "type": "i",
    "src": "plugins/sasl/data/modules/Custom Module/dataref_creator_3.lua:1",
-   "def": 1,
+   "def": 0,
    "id": "D_failures_failures_enabled"
   },
   "tu154b2/custom/failures/flap_fail_left": {

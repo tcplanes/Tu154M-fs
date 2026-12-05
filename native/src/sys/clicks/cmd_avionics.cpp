@@ -108,7 +108,7 @@ HND(uns_nav_src_toggle) {
 }
 // uns_core.lua (v1): tu154/uns/key/<KEY>, tu154/uns2/key/<KEY> -> core.key(k, u) at BEGIN
 struct V1Ud { int unit; char name[8]; };
-static V1Ud V1K[2][64];
+static V1Ud V1K[2][72];   // 17 + 26 + 10 + 12 = 65 keys (64 overflowed into key_names: key 1 broke)
 HND(uns_v1_key) {
   (void)duration;
   V1Ud *k = (V1Ud *)ud;
@@ -183,7 +183,7 @@ static void uns_init() {
   // v1 (uns_core.lua core.KEYS)
   static const char *V1[] = {"DATA", "NAV", "VNAV", "DTO", "LIST", "PREV", "HOLD", "FPL", "PERF", "TUNE", "MENU", "NEXT",
                              "BACK", "DEL", "DOT", "SLASH", "ENTER"};
-  static char v1n[2][64][32];
+  static char v1n[2][72][32];
   for (int u = 0; u < 2; u++) {
     int n = 0;
     auto add = [&](const char *k) {

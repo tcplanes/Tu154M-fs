@@ -11,8 +11,10 @@
 #include <cstring>
 #include <chrono>
 #include <vector>
+#include <string>
 #include "screens.h"
 #include "../core/sc_hooks.h"
+namespace t154 { namespace plat { bool flag(const char *name); } }
 
 namespace t154 {
 namespace pmp { bool pm_click(float x, float y, bool down); }
@@ -147,6 +149,14 @@ static void touch_poll() {
   gTouchArea = -1;
 }
 
+// 05/12 sim-crash bisect: words in \work\native_flags.txt (wasm only)
+static bool gflag(const char *n) {
+#ifdef _MSFS_WASM
+  return ::t154::plat::flag(n);
+#else
+  (void)n; return false;
+#endif
+}
 static int gBg = 0;
 struct Ctx { NVGcontext *vg = nullptr; };
 static Ctx gCtx[2];
@@ -169,12 +179,17 @@ void draw_gauge(int gauge, NVGcontext *vg, int w, int h) {
   g::begin(vg, gauge, w, h, LW, LH);
   double tA = clock_ms();
   // 1. clear to transparent white (X-Plane panel texture alpha 0 = white)
+  static const bool fEmpty = gflag("drawempty"), fNoClear = gflag("noclear"), fNoBg = gflag("nobg"), fNoScr = gflag("noscr"),
+                    fNoDev = gflag("nodev"), fSkip = gflag("skip_");
+  if (!fNoClear) {
   nvgSave(vg);
   nvgGlobalCompositeOperation(vg, NVG_COPY);
   nvgBeginPath(vg); nvgRect(vg, 0, 0, LW, LH); nvgFillColor(vg, nvgRGBAf(1, 1, 1, 0)); nvgFill(vg);
   nvgRestore(vg);
+  }
+  if (fEmpty) { g::end(); gFrames[gauge]++; return; }
   // 2. Panel.png (packaged crop: visible part 3072 x 2048 at the origin)
-  if (gauge == PANEL) {
+  if (gauge == PANEL && !fNoBg) {
     if (!gBg) gBg = g::image("panel_bg.png", g::ASSETS);
     g::tex(gBg, 0, 0, 3072, 2048);
   }
@@ -182,7 +197,8 @@ void draw_gauge(int gauge, NVGcontext *vg, int w, int h) {
   // 3. + 4. Plane Maker instruments and SASL screens (registry order)
   for (size_t i = 0; i < screens().size(); i++) {
     const Screen &s = screens()[i];
-    if (s.gauge != gauge || !s.draw) continue;
+    if (s.gauge != gauge || !s.draw || fNoScr) continue;
+    if (fSkip && gflag((std::string("skip_") + s.name + " ").c_str())) continue;
     double t0 = clock_ms();
     if (gFrames[gauge] < 600) t154::crumb("draw%d scr %s", gauge, s.name);
     g::save(); s.draw(); g::restore(); g::unclip();
@@ -191,7 +207,8 @@ void draw_gauge(int gauge, NVGcontext *vg, int w, int h) {
   // 5. devices in their rects
   double tB = clock_ms();
   for (auto &r : kRects) {
-    if (r.gauge != gauge || !r.d || !r.d->draw || dev_hidden(r)) continue;
+    if (r.gauge != gauge || !r.d || !r.d->draw || dev_hidden(r) || fNoDev) continue;
+    if (fSkip && gflag((std::string("skip_") + r.d->id + " ").c_str())) continue;
     const Device &d = *r.d;
     if (gFrames[gauge] < 600) t154::crumb("draw%d dev %s", gauge, d.id);
     g::save();
@@ -216,8 +233,8 @@ void draw_gauge(int gauge, NVGcontext *vg, int w, int h) {
 using namespace t154;
 using namespace t154::scr;
 
-static void gfx_init(int gauge, void *vctx) {
-  FsContext ctx = (FsContext)(uintptr_t)vctx;
+static void gfx_init(int gauge, GfxCtx vctx) {
+  FsContext ctx = (FsContext)vctx;
   if (gauge < 0 || gauge > 1) return;
   init_all();
   if (!gCtx[gauge].vg) {
@@ -230,9 +247,11 @@ static void gfx_init(int gauge, void *vctx) {
   if (gLvMs[gauge] < 0) gLvMs[gauge] = t154::lvar_id(gauge ? "T154N_GFX_EFB_MS" : "T154N_GFX_PANEL_MS");
 }
 
-static void gfx_draw(int gauge, void *ctx, void *dd) {
+static void gfx_draw(int gauge, GfxCtx ctx, void *dd) {
   sGaugeDrawData *d = (sGaugeDrawData *)dd;
   if (gauge < 0 || gauge > 1) return;
+  static const bool fNoPanel = gflag("nopanel"), fNoEfb = gflag("noefb");
+  if (gauge == 0 ? fNoPanel : fNoEfb) return;
   if (!gCtx[gauge].vg) gfx_init(gauge, ctx);
   NVGcontext *vg = gCtx[gauge].vg;
   if (!vg) return;
@@ -245,7 +264,7 @@ static void gfx_draw(int gauge, void *ctx, void *dd) {
   t154::lvar_set(gLvMs[gauge], gDrawMs[gauge]);
 }
 
-static void gfx_kill(int gauge, void *) {
+static void gfx_kill(int gauge, GfxCtx) {
   if (gauge < 0 || gauge > 1 || !gCtx[gauge].vg) return;
   g::forget_slot(gauge);   // image / font ids die with the context (02/12 render-thread crash)
   nvgDeleteInternal(gCtx[gauge].vg);
@@ -253,7 +272,7 @@ static void gfx_kill(int gauge, void *) {
 }
 
 // EFB pop-out window: gauge px, y down -> the device under the cursor (orientation picks land / port)
-static void gfx_mouse(int gauge, void *, float x, float y, unsigned int flags) {
+static void gfx_mouse(int gauge, GfxCtx, float x, float y, unsigned int flags) {
   if (gauge != EFB) return;
   static const Device *held = nullptr;
   static float hx, hy;
@@ -266,7 +285,19 @@ static void gfx_mouse(int gauge, void *, float x, float y, unsigned int flags) {
     if (r.gauge != EFB || !r.d || dev_hidden(r)) continue;
     if (x >= r.x && x < r.x + r.w && py >= r.y && py < r.y + r.h) { dv = r.d; dx = (x - r.x) * r.d->w / r.w; dy = (py - r.y) * r.d->h / r.h; break; }
   }
-  if (flags & MOUSE_LEFTSINGLE) { if (dv) { held = dv; hx = dx; hy = dy; mouse_dev(dv, CURSOR, dx, dy, 0); mouse_dev(dv, DOWN, dx, dy, 0); } }
+  // MSFS 2024 order (SDK gauge_mouse_handler): LEFTDRAG = button down (repeated while held), LEFTRELEASE = up, THEN
+  // LEFTSINGLE (after the down/up). The exe emulation sends LEFTSINGLE as the press. 05/12: pressing on LEFTSINGLE in the
+  // sim put the press after the release -> every tablet action needed a second click.
+  auto press = [&] { held = dv; hx = dx; hy = dy; mouse_dev(dv, CURSOR, dx, dy, 0); mouse_dev(dv, DOWN, dx, dy, 0); };
+#ifdef _MSFS_WASM
+  static bool down = false;   // physical button state from the sim's LEFTDRAG / LEFTRELEASE
+  if (flags & MOUSE_LEFTSINGLE) return;   // arrives after the release: the click was already handled
+  if ((flags & MOUSE_LEFTDRAG) && !down) { down = true; if (dv) press(); return; }
+  if (flags & MOUSE_LEFTRELEASE) down = false;
+  if (false) {}
+#else
+  if (flags & MOUSE_LEFTSINGLE) { if (dv) press(); }
+#endif
   else if (flags & MOUSE_LEFTRELEASE) { if (held) mouse_dev(held, UP, dv == held ? dx : hx, dv == held ? dy : hy, 0); held = nullptr; }
   else if (flags & (MOUSE_LEFTDRAG | MOUSE_MOVE)) {
     if (held && dv == held) { hx = dx; hy = dy; mouse_dev(held, DRAG, dx, dy, 0); }

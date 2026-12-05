@@ -142,11 +142,18 @@ static void default_fuel() {
   double tot = 0;
   for (int i = 0; i < 6; i++) tot += sim("sim/flightmodel/weight/m_fuel", i);
   if (!gnd || run_time() < 5) { since = -1; return; }
-  if (tot >= 300) { done = true; log("fuel: start load %.0f kg kept", tot); return; }
-  if (since < 0) since = run_time();
-  if (run_time() - since < 2) return;
+  // 05/12 native: MSFS spreads a fuel load set in its own UI over ITS tank layout -> tank 1 (feed, m_fuel[0]) far below
+  // the book amount -> FUEL 2500 lamp at power-up with 20 t aboard. The total is kept, the split becomes the book one.
+  double TOTAL = 15000;
+  if (tot >= 300) {
+    double b[6]; lb_distribute(tot, b);
+    if (std::fabs(sim("sim/flightmodel/weight/m_fuel", 0) - b[0]) < 200) { done = true; log("fuel: start load %.0f kg kept (book split)", tot); return; }
+    TOTAL = tot;
+  } else {
+    if (since < 0) since = run_time();
+    if (run_time() - since < 2) return;
+  }
   done = true;
-  const double TOTAL = 15000;
   double o[6];   // tk order: 1, 4, 2L, 2R, 3L, 3R
   lb_distribute(TOTAL, o);
   double s = 0;
@@ -161,7 +168,7 @@ static void default_fuel() {
   sim_set("sim/flightmodel/weight/m_fuel", o[2], 3);
   sim_set("sim/flightmodel/weight/m_fuel", o[5], 4);
   sim_set("sim/flightmodel/weight/m_fuel", o[4], 5);
-  log("fuel: tanks empty at start -> default load %.0f kg (T1 %.0f, T2 %.0f/%.0f, T3 %.0f/%.0f, T4 %.0f)", TOTAL, o[0], o[2], o[3], o[4], o[5], o[1]);
+  log(tot >= 300 ? "fuel: MSFS start load %.0f kg redistributed (T1 %.0f, T2 %.0f/%.0f, T3 %.0f/%.0f, T4 %.0f)" : "fuel: tanks empty at start -> default load %.0f kg (T1 %.0f, T2 %.0f/%.0f, T3 %.0f/%.0f, T4 %.0f)", TOTAL, o[0], o[2], o[3], o[4], o[5], o[1]);
 }
 static void update() {
   default_fuel();

@@ -73,10 +73,15 @@ inline void starter_watchdog(int i, double now) {
   static double last[3] = {-9, -9, -9};
   if (starter_held(i) || efb_engine_cranking(i)) return;
   if (sim("sim/flightmodel2/engines/starter_is_running", i) < 0.5) return;
-  if (now - last[i] < 1) return;
+  static int n[3];
+  // 05/12 native: something outside the module (hardware / another add-on - see the "starter event" log lines) kept
+  // re-engaging engine 2's starter and the 1 s release made it "have a stroke". After 3 releases that did not hold,
+  // only every 30 s.
+  if (now - last[i] < (n[i] >= 3 ? 30 : 1)) return;
   last[i] = now;
   char c[96]; snprintf(c, sizeof c, "0 (>K:SET_STARTER%d_HELD) 0 (>K:STARTER%d_SET)", i + 1, i + 1); plat::calc(c);
-  log("start: engine %d starter engaged with no start running - released", i + 1);
+  ++n[i];
+  if (n[i] == 1 || n[i] == 10 || n[i] % 100 == 0) log("start: engine %d starter engaged with no start running - released (%d times)", i + 1, n[i]);
 }
 
 }}  // namespace t154::eu
