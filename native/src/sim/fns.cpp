@@ -336,24 +336,36 @@ void eng_tick() {
 // so it is a matter of the N1/N2 reading on the engineer panel"). When combustion starts on a cranking engine MSFS
 // restarts its rotation from 0 and spins it up again. Every module reads these: from the light-off on, the reading keeps
 // the value it had on the starter and keeps rising at a start pace (0.6 %/s) until MSFS passes it (or 60 s).
+// 06/12 (user, MSFS 2020 native RC-27: "motoring, then introducing the fuel, the N1 jumps to zero still"; their log:
+// starter N2 20.4 %, fuel in -> MSFS N2 0.5 % with COMBUSTION still 0, then +1 %/s, combustion flagged ~30 s later): the
+// hold no longer waits for the combustion flag. Any drop faster than a spool-down (> 1.5 % in one read and > 8 %/s) of a
+// rotating engine is held; while the engine is cranking or burning the held value rises 0.6 %/s, otherwise it runs down
+// at 4 %/s. It ends when MSFS passes it (or after 60 s). Each hold is logged (raw / held / combustion / starter).
 AV N1A{"TURB ENG N1", "percent"};
-struct EngCont { double pre = 0, hold = 0, t0 = -9, tl = -9; bool lit = false; };
+struct EngCont { double out = -1, hold = 0, t0 = -9, tl = -9, tlog = -9; };
 EngCont gN1C[3], gN2C[3];
 double eng_cont(EngCont &h, double raw, int i) {
   const double t = run_time();
-  const bool burning = COMB.get(i + 1) > 0.5;
   if (t != h.tl) {
     const double dt = h.tl < 0 ? 0 : std::fmin(0.5, std::fmax(0.0, t - h.tl));
     h.tl = t;
-    if (!burning) { h.pre = raw; h.hold = 0; h.lit = false; }
-    else {
-      if (!h.lit) { h.lit = true; h.t0 = t; }
-      if (h.hold == 0 && t - h.t0 < 8 && h.pre > 5 && raw < h.pre - 1.5) h.hold = h.pre;   // the MSFS restart drop
-      if (h.hold > 0) {
-        h.hold += 0.6 * dt;
-        if (raw >= h.hold || t - h.t0 > 60) h.hold = 0;
+    const bool burning = COMB.get(i + 1) > 0.5;
+    const bool starting = burning || STARTER_ACT.get(i + 1) > 0.5 || ENGW[i].crank;
+    const char *nm = &h == &gN1C[i] ? "N1" : "N2";
+    if (h.hold > 0) {
+      h.hold = std::fmax(0.0, h.hold + (starting ? 0.6 : -4.0) * dt);
+      if (raw >= h.hold || t - h.t0 > 60 || h.hold <= 0) {
+        log("engine %d %s hold ends after %.0f s: MSFS %.1f, held %.1f", i + 1, nm, t - h.t0, raw, h.hold);
+        h.hold = 0;
+      } else if (t - h.tlog >= 2) {
+        h.tlog = t;
+        log("engine %d %s held %.1f (MSFS %.1f, combustion %d, starter %d)", i + 1, nm, h.hold, raw, (int)burning, (int)starting);
       }
+    } else if (h.out > 5 && dt > 0 && raw < h.out - 1.5 && (h.out - raw) / std::fmax(dt, 1.0 / 60) > 8) {
+      h.hold = h.out; h.t0 = h.tlog = t;
+      log("engine %d %s drop held: MSFS %.1f -> %.1f in %.2f s (combustion %d, starter %d)", i + 1, nm, h.out, raw, dt, (int)burning, (int)starting);
     }
+    h.out = h.hold > 0 ? std::fmax(raw, h.hold) : raw;
   }
   return h.hold > 0 ? std::fmax(raw, h.hold) : raw;
 }

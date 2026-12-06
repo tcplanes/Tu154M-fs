@@ -11,6 +11,7 @@
 #include "../sys/avx/avx_screens.h"
 #include "../sys/avx/uns_pg.h"
 #include "../sys/clicks/clicks_state.h"
+#include "mapview.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -694,7 +695,17 @@ static void page_map(const MfdScreen &S, const clicks::MfdState &M) {
   proj_set(POS.lat, POS.lon, gg.x, gg.y, ppn, (POS.hdg_mag + POS.magvar) * D2R, true);
   if (m_wxi.v() > 0) { g::arc(gg.x, gg.y, 0, 1200, 150, 240, BLACK); g::arc(gg.x, gg.y, gg.r, 1200, 30, 120, BLACK); }
   else g::rect(0, 0, MW, MH, BLACK);
-  if (m_terr.v() == 1) { terr_cells(S, M); terr_masks(gg); }
+  if (m_terr.v() == 1) {
+    // MSFS terrain (MapView ALTITUDE relative to the aircraft, north up, radius = half width): heading up about the
+    // aircraft symbol; the AVX cell picture stays the fallback (desk, no MapView)
+    mapview::TerrCfg tc; tc.range_nm = rng;
+    int img = POS.valid ? mapview::terr(tc) : 0;
+    if (img > 0) {
+      float tb = B * (float)(M.terr_brt > 0 ? M.terr_brt : 1);
+      mapview::draw(img, gg.x, gg.y, 2 * gg.r, 2 * gg.r, -(float)(POS.hdg_mag + POS.magvar), g::rgba(tb, tb, tb, 1));
+    } else terr_cells(S, M);
+    terr_masks(gg);
+  }
   if (M.rings) {
     if (arc) {
       float pts[2 * 24]; int n = 0;

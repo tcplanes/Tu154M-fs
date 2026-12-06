@@ -1,10 +1,11 @@
 // Tu-154M native GFX: main_panel/wxr_kav.lua draw() (colour WX radar CRT of the GTN750+KAV layout, kav_mode == 1):
 // vector stroke text with phosphor bloom, range rings / sector, faceplate tint, raster, vignette, glare, tube mask.
 // Display state as wxr_kav.lua update() (mode / range / power / 3 s warm-up timer, display only). The X-Plane
-// EFIS weather-radar picture under it and the xp_* radar dataref writes of update() are not GFX (no MSFS
-// counterpart drawn here; logic = AVX).
+// EFIS weather-radar picture under it = the MSFS MapView weather radar in WX / WX+T (mapview.cpp, 06/12); the xp_*
+// radar dataref writes of update() are not GFX (logic = AVX).
 #include "screens.h"
 #include "../sys/avx/avx_screens.h"
+#include "mapview.h"
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -193,6 +194,16 @@ static void draw() {
   g::arc(OX, OY, 0, 1000, 150, 240, FACE);
   g::arc(OX, OY, Re, 1000, 30, 120, FACE);
   g::unclip();
+  if (mode == 3 || mode == 4) {   // MSFS weather returns (MapView HORIZONTAL: apex bottom centre, radius = height)
+    mapview::WxCfg wc;
+    wc.range_nm = rng; wc.tilt_deg = tilt_sel.v(); wc.gain = gain_sel.v(); wc.stab = stab.v() != 0; wc.cone_deg = 120;
+    int img = mapview::wxr(wc);
+    if (img > 0) {
+      g::clip(TX0, TY0, TX1 - TX0, TY1 - TY0);
+      mapview::draw(img, OX, OY + Re / 2, 2 * Re, Re, 0);
+      g::unclip();
+    }
+  }
   for (int k = 1; k <= 4; k++) beam_arc(Re * k / 4, 30, 120, P_CYAN);
   const float edges[2] = {30, 150};
   for (float a : edges) {

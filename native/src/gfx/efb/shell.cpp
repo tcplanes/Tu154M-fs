@@ -267,7 +267,7 @@ static void draw_taskbar() {
   rect(0, y, G.W, 1, rgba(1, 1, 1, 0.06f));
   bool so = start_menu() == 1;
   if (so) rect(0, y, 64, TASKBAR_H, C.bar_sel);
-  glyph(GL_start, 16, y + 14, 32, so ? C.accent : C.white);
+  win_logo(20, y + 18, 24, so ? C.accent : C.white);   // 06/12 user: letter T instead of the Windows start glyph
   hit(0, y, 64, TASKBAR_H, [](const Hit &, float, float) { set_start_menu(1 - start_menu()); SH.power_menu = false; });
   float sx = 64, sw = G.W > G.H ? 300 : 0;
   if (sw > 0) {

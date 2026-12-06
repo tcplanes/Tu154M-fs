@@ -13,6 +13,7 @@
 #include <vector>
 #include <string>
 #include "screens.h"
+#include "mapview.h"
 #include "../core/sc_hooks.h"
 namespace t154 { namespace plat { bool flag(const char *name); } }
 
@@ -260,12 +261,14 @@ static void gfx_draw(int gauge, GfxCtx ctx, void *dd) {
   int w = d && d->winWidth > 0 ? d->winWidth : (gauge ? 1536 : 4096);
   int h = d && d->winHeight > 0 ? d->winHeight : (gauge ? 1536 : 3096);
   draw_gauge(gauge, vg, w, h);
+  t154::mapview::end_frame(gauge, vg);
   gDrawMs[gauge] = clock_ms() - t0;
   t154::lvar_set(gLvMs[gauge], gDrawMs[gauge]);
 }
 
 static void gfx_kill(int gauge, GfxCtx) {
   if (gauge < 0 || gauge > 1 || !gCtx[gauge].vg) return;
+  t154::mapview::kill_slot(gauge, gCtx[gauge].vg);
   g::forget_slot(gauge);   // image / font ids die with the context (02/12 render-thread crash)
   nvgDeleteInternal(gCtx[gauge].vg);
   gCtx[gauge].vg = nullptr;

@@ -485,10 +485,10 @@ void spinner(float cx, float cy, float r, Col c) {
     }
   }
 }
-static const float PANES[4][8] = {{0, 0.13f, 0.46f, 0.066f, 0.46f, 0.485f, 0, 0.485f}, {0.5f, 0.06f, 1, 0, 1, 0.485f, 0.5f, 0.485f},
-                                  {0, 0.515f, 0.46f, 0.515f, 0.46f, 0.934f, 0, 0.87f}, {0.5f, 0.515f, 1, 0.515f, 1, 1, 0.5f, 0.94f}};
+// 06/12 user: no Windows logo on the tablet - a plain letter T (s x s box, y down): full-width bar + centred stem
 void win_logo(float x, float y, float s, Col c) {
-  for (auto &q : PANES) { float p[8]; for (int k = 0; k < 8; k += 2) { p[k] = x + q[k] * s; p[k + 1] = y + q[k + 1] * s; } poly(p, 4, c); }
+  rect(x, y, s, s * 0.22f, c);
+  rect(x + s * 0.37f, y + s * 0.22f, s * 0.26f, s * 0.78f, c);
 }
 
 }  // namespace efbg

@@ -208,3 +208,39 @@ end
 SC.check("start.light_reset_reading", r0 > 20 and lit2 and lo2 > r0 - 2 and rawlo < 5,
 	fmt("reading at fuel-in %.1f, lowest reading after %.1f (MSFS raw low %.1f), reached idle %s", r0, lo2, rawlo, tostring(lit2)))
 MSFS.W.lightReset = nil
+
+-- ---- 06/12 user (MSFS 2020 native RC-27: "motoring, and then introducing the fuel, the N1 jumps to zero still"; log:
+-- starter N2 20.4 %, fuel in -> MSFS N2 0.5 % with COMBUSTION 0, +1 %/s, combustion at ~30 %): the module readings and
+-- both tachometer needles stay continuous although the combustion flag comes long after the drop
+SC.mark("fuel_reset_2020")
+MSFS.W.fuelReset2020 = true
+SC.set("sim/cockpit2/engine/actuators/mixture_ratio", 0, 0)
+SC.frame(SC.secs(70))
+SC.set(SW .. "eng/starter_eng_select", 1)
+SC.frame(30)
+SC.button(BT .. "eng/starter_start", 30)
+SC.frame(SC.secs(30))
+local q = { n2 = "sim/flightmodel/engine/ENGN_N2_", n1 = "sim/flightmodel/engine/ENGN_N1_", hi = "tu154b2/custom/gauges/engine/rpm_high_1", lo = "tu154b2/custom/gauges/engine/rpm_low_1" }
+local at, low, fall = {}, {}, {}
+for k, d in pairs(q) do at[k] = g(d, 0); low[k] = 999; fall[k] = 0 end
+local prev = {}
+for k, d in pairs(q) do prev[k] = g(d, 0) end
+for _, m in ipairs({ 0.1, 0.3, 0.5, 0.7, 0.9, 1 }) do SC.set("sim/cockpit2/engine/actuators/mixture_ratio", m, 0); SC.frame(4) end
+local rawlo3, idle3, comb_t = 999, false, nil
+for f = 1, SC.secs(80) do
+	SC.frame(1)
+	rawlo3 = math.min(rawlo3, SC.getA("TURB ENG N2:1", "percent") or 0)
+	if not comb_t and (SC.getA("GENERAL ENG COMBUSTION:1", "bool") or 0) > 0.5 then comb_t = f / 30 end
+	for k, d in pairs(q) do
+		local v = g(d, 0)
+		if not idle3 then low[k] = math.min(low[k], v); fall[k] = math.max(fall[k], (prev[k] - v) * 30) end
+		prev[k] = v
+	end
+	if g(q.n2, 0) > 58 then idle3 = true end
+end
+local ok3 = rawlo3 < 5 and idle3 and comb_t and comb_t > 10
+for k in pairs(q) do if not (low[k] > at[k] - 2 and fall[k] < 8) then ok3 = false end end
+SC.check("start.fuel_reset_2020_reading", ok3,
+	fmt("MSFS raw low %.1f, combustion after %.0f s, idle %s; at fuel-in / lowest / max fall %%/s: N2 %.1f/%.1f/%.1f N1 %.1f/%.1f/%.1f needle HP %.1f/%.1f/%.1f LP %.1f/%.1f/%.1f",
+		rawlo3, comb_t or -1, tostring(idle3), at.n2, low.n2, fall.n2, at.n1, low.n1, fall.n1, at.hi, low.hi, fall.hi, at.lo, low.lo, fall.lo))
+MSFS.W.fuelReset2020 = nil

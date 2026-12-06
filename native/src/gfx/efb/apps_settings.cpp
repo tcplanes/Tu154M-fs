@@ -363,7 +363,7 @@ static float st_about(float x, float y, float w) {
   text(x, y + 20, L(TX_st_about), 30, false, TL, C.text);
   y += 70;
   win_logo(x, y, 70, C.accent);
-  text(x + 96, y + 20, "Windows 10 Pro", 26, false, TL, C.text);
+  text(x + 96, y + 20, "Tu System", 26, false, TL, C.text);
   text(x + 96, y + 54, L(TX_st_about_ver), 17, false, TL, C.text2);
   y += 110;
   float rw = fminf(w, 640);

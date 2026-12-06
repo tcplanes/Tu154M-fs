@@ -51,8 +51,9 @@ module.exports = function elec2020(text) {
   // 05/12 user ("cockpit way too bright" in MSFS 2020): powered panel / pedestal / glareshield / cabin circuits switch the
   // ~60 cockpit lightdefs on at full in MSFS 2020 (its LIGHT POTENTIOMETERs ignore the systems app); leave them unpowered
   // as in RC-20 (exterior lights, radios, starters, pumps keep their circuits)
-  const CKPT = /^CIRCUIT_(LIGHT_PANEL|LIGHT_PEDESTAL|LIGHT_GLARESHIELD|LIGHT_CABIN|INST_LIGHTS)$/;
-  const circuits = of('circuit').filter(c => !CKPT.test(c.f.Type));
+  // 06/12 user (MSFS 2020 night lighting dead): the native package dims them through LIGHT_POTENTIOMETER_SET calculator
+  // code (works in 2020; the exe's SimConnect events could not carry the index) -> keep the cockpit circuits again
+  const circuits = of('circuit');
   circuits.forEach((c, i) => {
     const t = c.f.Type;
     idx[t] = (idx[t] || 0) + 1;
