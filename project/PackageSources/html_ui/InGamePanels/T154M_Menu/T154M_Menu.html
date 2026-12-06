@@ -17,7 +17,6 @@
   <link rel="stylesheet" href="./T154M_Menu.css"/>
   <script type="text/javascript" src="./T154M_Version.js"></script>
   <script type="text/javascript" src="./T154M_Menu.js"></script>
-  <script type="text/javascript" src="./T154M_Share.js"></script>
 </head>
 <body class="border-box">
 <ingamepanel-t154m>
@@ -37,7 +36,6 @@
     <button data-tab="ac"><i><svg viewBox="0 0 24 24"><path d="M12 2c1 0 1.5 1 1.5 2.5V10l8 4.5v2l-8-2.5v5l2.5 2v1.5L12 21l-4 1.5V21l2.5-2v-5l-8 2.5v-2l8-4.5V4.5C10.5 3 11 2 12 2z"/></svg></i><span>Aircraft</span></button>
     <button data-tab="ck"><i><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4M7 9h4M7 12h6"/></svg></i><span>Cockpit</span></button>
     <button data-tab="snd"><i><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></i><span>Sound</span></button>
-    <button data-tab="sc"><i><svg viewBox="0 0 24 24"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M12 20c0-3 2-5 4-5 3 0 6 2 6 5"/></svg></i><span>Shared</span></button>
     <button data-tab="set"><i><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></i><span>Settings</span></button>
     <button data-tab="info"><i><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.5v.5"/></svg></i><span>Info</span></button>
   </nav>
@@ -188,97 +186,13 @@
       </div>
     </section>
 
-    <!-- ===================== SHARED COCKPIT (T154M_Share.js, L:T154SC_*) ===================== -->
-    <section class="page" id="p_sc">
-      <div class="seg sc-sub" id="sc_sub"><button data-v="session" class="on">Session</button><button data-v="avatar">Avatar</button><button data-v="server">Server</button></div>
-      <div class="sc-tab" data-sct="session">
-      <div class="card">
-        <div class="card-h"><h3>Shared cockpit</h3><b id="sc_state" class="badge">-</b></div>
-        <div class="row"><label>Session code</label><b id="sc_code" class="badge">-</b></div>
-        <div class="row"><label>Your role</label><b id="sc_role">-</b></div>
-        <div class="row"><label>Link</label><span id="sc_link" class="hint">-</span></div>
-        <div class="row" id="sc_err_row"><label>Message</label><span id="sc_err" class="hint"></span></div>
-        <div id="sc_crew_box"><div class="card-h sub"><h4>Crew</h4><span class="hint" id="sc_members">-</span></div><div id="sc_crew" class="sc-crew"></div></div>
-      </div>
-      <div class="card" id="sc_ctl">
-        <div class="card-h"><h3>Controls</h3><span class="hint">green = you - red = the other pilot - click to ask</span></div>
-        <div class="sc-tiles">
-          <button class="sc-tile" id="sc_t_yoke"><b>YOKE</b><span id="sc_t_yoke_s">-</span></button>
-          <button class="sc-tile" id="sc_t_thr"><b>THROTTLES</b><span id="sc_t_thr_s">-</span></button>
-        </div>
-        <div class="sc-ask" id="sc_ask"><span id="sc_ask_t"></span><div><button class="btn primary" id="sc_give_ok">GIVE</button><button class="btn" id="sc_keep">KEEP</button></div></div>
-        <div class="hint" id="sc_decl"></div>
-      </div>
-      <div class="card" id="sc_start">
-        <div class="card-h"><h3>Start or join</h3><span class="hint">host = your aircraft is the reference</span></div>
-        <div class="row"><button class="btn primary big" id="sc_host">Host a session</button></div>
-        <div class="row"><label>Join with code</label><b id="sc_entry" class="badge">______</b></div>
-        <div class="sc-pad" id="sc_pad"></div>
-        <div class="row"><button class="btn big" id="sc_join">Join as crew</button></div>
-      </div>
-      <div class="card" id="sc_live">
-        <div class="card-h"><h3>In session</h3></div>
-        <div class="row"><button class="btn big" id="sc_resync">Resync from host</button><button class="btn danger big" id="sc_leave">Leave session</button></div>
-      </div>
-      </div>
-      <div class="sc-tab" data-sct="server" style="display:none">
-      <div class="card">
-        <div class="card-h"><h3>Server</h3><span class="hint">used until the systems app closes - never saved</span></div>
-        <div class="row"><label>Your name</label><div class="inp wide"><input id="sc_f_name" maxlength="22" spellcheck="false" placeholder="Pilot"/></div><button class="btn" data-f="1">Set</button></div>
-        <div class="row"><label>Mode</label><div class="seg" id="sc_mode"><button data-v="0">Remote server</button><button data-v="1">Locally hosted</button></div></div>
-        <div id="sc_m_remote">
-        <div class="row"><label>Relay server</label><div class="inp wide"><input id="sc_f_host" maxlength="60" spellcheck="false" placeholder="server name"/></div><button class="btn" data-f="2">Set</button></div>
-        <div class="row"><label>Relay port</label><div class="inp"><input id="sc_f_port" maxlength="5" spellcheck="false" placeholder="port"/></div><button class="btn" data-f="3">Set</button></div>
-        <div class="hint">Remote: everyone connects to a relay server hosted somewhere. Enter the relay server and port your crew uses, then host or join on the Session tab. Nothing is stored: after restarting the systems app, enter the details again. Every crew member needs the same relay and the same release (see Info).</div>
-        </div>
-        <div id="sc_m_local" style="display:none">
-        <div class="row"><label>Port</label><div class="inp"><input id="sc_f_lport" maxlength="5" spellcheck="false" placeholder="47154"/></div><button class="btn" data-f="6">Set</button></div>
-        <div class="row"><label>Host's IP (crew)</label><div class="inp wide"><input id="sc_f_lip" maxlength="60" spellcheck="false" placeholder="e.g. 192.168.0.10"/></div><button class="btn" data-f="5">Set</button></div>
-        <div class="row"><label>Hosting</label><b id="sc_hosting" class="badge">-</b></div>
-        <div class="hint">Locally hosted: the host's systems app runs the server. <b>Host:</b> press Host on the Session tab and give the crew your IP address (shown above) and the session code. Allow Tu154M_Systems.exe through the Windows firewall when asked; crew outside your network need TCP on this port forwarded to your PC in your router and your public IP address. <b>Crew:</b> enter the host's IP address (and the port, if the host changed it), then join on the Session tab.</div>
-        </div>
-      </div>
-      </div>
-      <div class="sc-tab" data-sct="avatar" style="display:none">
-      <div class="card">
-        <div class="card-h"><h3>Avatar</h3><span class="hint" id="sc_myseat">-</span></div>
-        <div class="sc-av">
-          <canvas id="sc_prev" width="200" height="236"></canvas>
-          <div class="sc-avc">
-            <div class="row"><label>Look</label><div class="seg small" id="sc_look"><button data-v="0">Mst - sweater</button><button data-v="1">Beard - sweater</button><button data-v="2">Mst - shirt</button><button data-v="3">Beard - shirt</button></div></div>
-            <div class="row"><label>Skin</label><div class="sc-sw" id="sc_skin"></div></div>
-            <div class="row"><label>Hair</label><div class="sc-sw" id="sc_hair"></div></div>
-            <div class="row"><label>Name tag</label><div class="sc-sw" id="sc_tag"></div></div>
-          </div>
-        </div>
-        <div class="row"><label>Seat</label><div class="seg small" id="sc_seat"><button data-v="0">Auto</button><button data-v="1">Captain</button><button data-v="2">F/O</button><button data-v="3">Navigator</button><button data-v="4">Engineer</button></div></div>
-        <div class="row"><label>Name tags above the crew</label><div class="seg small" id="sc_tags"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
-        <div class="row"><button class="btn big" id="sc_paint_open">Paint clothing...</button></div>
-      </div>
-      <div class="card" id="sc_paint">
-        <div class="card-h"><h3>Clothing painter</h3><span class="hint" id="sc_p_state">-</span></div>
-        <div class="sc-ptools">
-          <div class="seg small" id="sc_tool"><button data-v="pen" class="on">Pen</button><button data-v="erase">Eraser</button><button data-v="fill">Fill</button><button data-v="pick">Pick</button><button data-v="text">Text</button></div>
-          <div class="seg small" id="sc_size"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></div>
-        </div>
-        <div class="sc-canvas"><canvas id="sc_cv" width="384" height="384"></canvas><div class="sc-cvl"><span>FRONT</span><span>BACK (seen from behind)</span></div></div>
-        <div class="sc-pal" id="sc_pal"></div>
-        <div class="sc-mix" id="sc_mix"></div>
-        <div class="row"><label>Text</label><div class="inp wide"><input id="sc_txt" maxlength="10" spellcheck="false" placeholder="TEXT"/></div><span class="hint">Text tool: click to stamp</span></div>
-        <div class="row"><button class="btn" id="sc_undo">Undo</button><button class="btn" id="sc_mirror">Front -&gt; back</button><button class="btn" id="sc_tpl">Template</button><button class="btn danger" id="sc_clear">Clear</button></div>
-        <div class="row"><label>Design code</label><div class="inp wide"><input id="sc_code_io" spellcheck="false" placeholder="tsd1:..."/></div><button class="btn" id="sc_export">Export</button><button class="btn" id="sc_import">Import</button></div>
-        <div class="hint">The same design codes as the X-Plane shared cockpit. The design is saved on this PC and sent to the crew.</div>
-      </div>
-      </div>
-    </section>
-
     <!-- ===================== INFO ===================== -->
     <section class="page" id="p_info">
       <div class="card">
         <div class="card-h"><h3>Version</h3><b id="inf_state" class="badge">-</b></div>
         <div class="row"><label>Aircraft package</label><b id="inf_pkg">-</b></div>
-        <div class="row"><label>Systems app</label><b id="inf_exe">-</b></div>
-        <div class="hint" id="inf_hint">The version is the commit the release was built from. Both must show the same version, and every shared cockpit crew member needs the same version.</div>
+        <div class="row"><label>Systems module</label><b id="inf_exe">-</b></div>
+        <div class="hint" id="inf_hint">The version is the commit the release was built from.</div>
       </div>
       <div class="card">
         <div class="card-h"><h3>Tu154M-fs</h3><span class="hint">tcplanes</span></div>

@@ -288,13 +288,13 @@ void test_poll(double now) {
   }
   if (now - g_tlast < 1) return;
   g_tlast = now;
-  FILE *f = fopen("\work\native_cmd.txt", "rb");
+  FILE *f = fopen("\\work\\native_cmd.txt", "rb");
   if (!f) return;
   std::string all; char buf[1024]; size_t n;
   while ((n = fread(buf, 1, sizeof buf, f)) > 0) all.append(buf, n);
   fclose(f);
   if (all.empty()) return;
-  f = fopen("\work\native_cmd.txt", "wb"); if (f) fclose(f);
+  f = fopen("\\work\\native_cmd.txt", "wb"); if (f) fclose(f);
   size_t pos = 0;
   while (pos < all.size()) {
     size_t e = all.find_first_of("\r\n", pos); if (e == std::string::npos) e = all.size();
@@ -360,6 +360,13 @@ void io_poll() {
         au("COM STATUS", 1, "enum"), au("COM STATUS", 2, "enum"), au("COM SPACING MODE", 1, "enum"), au("COM SPACING MODE", 2, "enum"),
         au("NAV ACTIVE FREQUENCY", 1, "MHz"), au("NAV ACTIVE FREQUENCY", 2, "MHz"), au("NAV AVAILABLE", 1, "bool"), au("NAV AVAILABLE", 2, "bool"),
         au("NAV DME", 1, "nautical miles"), au("NAV DME", 2, "nautical miles"), au("ELECTRICAL MAIN BUS VOLTAGE", 1, "volts"), au("AVIONICS MASTER SWITCH", 1, "bool"));
+    { // 06/12: COM1 through the module's own A:var path in each unit spelling (unit id < 0 = name unknown to the sim)
+      static const char *const kU[] = {"kHz", "KHz", "kilohertz", "MHz", "megahertz", "enum", "Enum"};
+      const int av = plat::avar_id("COM ACTIVE FREQUENCY"), sp = plat::avar_id("COM SPACING MODE");
+      char b[400]; int o = 0;
+      for (const char *u : kU) { const int id = plat::unit_id(u); o += snprintf(b + o, sizeof b - o, " %s=%d:%.3f", u, id, plat::avar_get(u[0] == 'e' || u[0] == 'E' ? sp : av, id, 1)); }
+      log("native: unit probe (COM1 freq / spacing)%s", b);
+    }
     log("native: module radios com %.0f/%.0f kHz nav %.0f/%.0f (10 kHz) power com %g/%g nav %g/%g",
         sim("sim/cockpit2/radios/actuators/com1_frequency_hz_833"), sim("sim/cockpit2/radios/actuators/com2_frequency_hz_833"),
         sim("sim/cockpit2/radios/actuators/nav1_frequency_hz"), sim("sim/cockpit2/radios/actuators/nav2_frequency_hz"),

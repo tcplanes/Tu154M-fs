@@ -1,4 +1,0 @@
-# Optional per-entry overrides of sc_map.csv: carry a sync.cfg entry on a native SimVar instead of its L:var.
-# Empty by design: the HOST WASM owns every Tu-154 system and exports the L:T154* names (contract/lvar_name.py) and the
-# L:T154S_* sim mirror (contract/sc_sim_mirror.csv). Add rows only for state the HOST leaves to MSFS natively.
-xp_source,simvar,unit,setter,set_scale,xp_scale,notes

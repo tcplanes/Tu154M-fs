@@ -36,8 +36,7 @@ properties) allows, and what was chosen:
 - VERIFY in the sim: many Sounds on one WwiseEvent. If that fails, `--no-share` also turns the voices off; the
   alternatives then are a Wwise project (needs the editor) or a few own-slot channels for the most important callouts
   only (V1 / VR / gear / flaps).
-- not possible: EFB callout volume (`voice_gain`), cutting a phrase short. Crew voices stay off in a shared cockpit
-  (SASL `ismaster == 0`, as in X-Plane).
+- not possible: EFB callout volume (`voice_gain`), cutting a phrase short.
 - 12 files referenced by voice_tables.lua are missing in tu154-M too (copilot flaps_*, navigator tablo): silent as there.
 
 ## Limits / VERIFY in the sim

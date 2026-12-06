@@ -119,8 +119,7 @@
     ["Fuel truck", "", "ST_SVC_0", C.SERVICE, 0], ["Catering", "", "ST_SVC_1", C.SERVICE, 1],
     ["Pitot / sensor covers", "", "ST_SVC_2", C.SERVICE, 2], ["Engine covers", "", "ST_SVC_3", C.SERVICE, 3]];
   const EFBOPTS = [["Laptop on its mount", "shown in the cockpit", "ST_EFB_SHOWN", C.EFB_SHOWN, 0]];   // 04/12 user: iPad + loading screen options removed (no effect in MSFS)
-  const CKOPTS = [["Crew avatars", "the other crew members as figures in their seats (shared cockpit)", "ST_AVATARS", C.AVATARS, 0],
-    ["Show yokes", "hide them to reach the HSI knobs and lower panel", "ST_YOKES", C.YOKES, 0],
+  const CKOPTS = [["Show yokes", "hide them to reach the HSI knobs and lower panel", "ST_YOKES", C.YOKES, 0],
     ["Cabin main lights", "", "ST_CABIN_LIGHT_0", C.CABIN_LIGHT, 0], ["Cabin side lights", "", "ST_CABIN_LIGHT_1", C.CABIN_LIGHT, 1],
     ["Cabin standby lights", "", "ST_CABIN_LIGHT_2", C.CABIN_LIGHT, 2]];
   const SNDOPTS = [["Crew callouts and checklists", "voice of the crew", "ST_CREW_VO", C.CREW_VO, 0]];

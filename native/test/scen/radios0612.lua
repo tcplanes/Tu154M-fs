@@ -64,3 +64,15 @@ SC.frame(SC.secs(2))
 c2 = SC.getA("COM ACTIVE FREQUENCY:2", "kHz") or 0
 SC.check("radio.kontur_com2_step", math.abs(c2 - 127975) < 1, fmt("MSFS COM2 %.0f kHz, vhfnew khz %g, parts %g / %g", c2, g("sim/custom/radios/vhfnew_2_khz"), g("sim/cockpit2/radios/actuators/com2_frequency_Mhz"), g("sim/cockpit2/radios/actuators/com2_frequency_khz")))
 SC.set("tu154b2/custom/b2/kontur_on", 0)
+
+-- ---- 06/12 user: holding a VHF tuning knob repeats the step (vhf_hold.cpp, L:T154R_* held flags from fix_vhf_hold.js)
+local h0 = g("sim/cockpit2/radios/actuators/com1_frequency_hz_833")
+SC.lset("T154R_t154_vhf_com1_fine_up", 1)
+SC.frame(SC.secs(2))
+SC.lset("T154R_t154_vhf_com1_fine_up", 0)
+SC.frame(SC.secs(1))
+local h1 = g("sim/cockpit2/radios/actuators/com1_frequency_hz_833")
+local h2v = h1
+SC.frame(SC.secs(1))
+h2v = g("sim/cockpit2/radios/actuators/com1_frequency_hz_833")
+SC.check("radio.hold_repeat", h1 ~= h0 and h2v == h1, fmt("com1 %.0f -> %.0f after a 2 s hold, %.0f 1 s after release", h0, h1, h2v))

@@ -11,6 +11,7 @@
 #include <cstdio>
 #include <cstdint>
 #include <cstring>
+#include <cctype>
 #include <string>
 #include <vector>
 #include "core_int.h"
@@ -23,6 +24,24 @@ extern "C" char *getenv(const char *) { return nullptr; }
 
 namespace t154 {
 namespace plat {
+// 06/12 user (native 2020 + 2024: "radios still do not work"; log: MSFS COM 124.850, module read 0, COM spacing flipping
+// every 3 s): the SDK unit lookup (fsVarsGetUnitId / get_units_enum) is stricter than SimConnect and the calculator, so
+// unit names the contract shares with the exe ("kHz", "enum") came back invalid and every read in them was 0. A name that
+// does not resolve is retried with its MSFS spelling / case variants; one that still fails is logged once.
+template <class F> static long unit_lookup(const char *u, F look) {
+  long r = (long)look(u);
+  if (r >= 0) return r;
+  static const char *const kAlias[][2] = {{"kHz", "kilohertz"}, {"khz", "kilohertz"}, {"KHz", "kilohertz"}, {"MHz", "megahertz"},
+    {"mhz", "megahertz"}, {"Hz", "hertz"}, {"enum", "Enum"}, {"bool", "Bool"}, {"number", "Number"}, {"percent", "Percent"}};
+  for (auto &a : kAlias) if (!strcmp(u, a[0])) { r = (long)look(a[1]); if (r >= 0) return r; }
+  std::string v(u);
+  for (char &c : v) c = (char)tolower((unsigned char)c);
+  r = (long)look(v.c_str()); if (r >= 0) return r;
+  v[0] = (char)toupper((unsigned char)v[0]);
+  r = (long)look(v.c_str()); if (r >= 0) return r;
+  t154::log("native: unit '%s' unknown to the simulator - reads / writes in it give 0", u);
+  return r;
+}
 #ifdef T154_MSFS2020
 // 06/12 MSFS 2020 native: no fsVars API in 2020 - legacy gauges.h calls (L: named variables, A: aircraft_varget) and
 // calculator code for A: writes and E: reads (names / units kept per id to build the code).
@@ -46,7 +65,7 @@ int avar_id(const char *name) {
 int unit_id(const char *unit) {
   int i = intern(g_uname, unit ? unit : "number");
   if ((int)g_uenum.size() <= i) g_uenum.resize(i + 1, -1);
-  g_uenum[i] = get_units_enum(g_uname[i].c_str());
+  g_uenum[i] = (ENUM)unit_lookup(g_uname[i].c_str(), [](const char *n) { return get_units_enum(n); });
   return i;
 }
 double avar_get(int id, int unit, int index) {
@@ -70,7 +89,7 @@ int lvar_id(const char *name) { return (int)fsVarsRegisterLVar(name); }
 double lvar_get(int id) { double v = 0; if (id >= 0) fsVarsLVarGet((FsLVarId)id, num(), &v); return v; }
 void lvar_set(int id, double v) { if (id >= 0) fsVarsLVarSet((FsLVarId)id, num(), v); }
 int avar_id(const char *name) { return (int)fsVarsGetAVarId(name); }
-int unit_id(const char *unit) { return unit ? (int)fsVarsGetUnitId(unit) : (int)num(); }
+int unit_id(const char *unit) { return unit ? (int)unit_lookup(unit, [](const char *n) { return fsVarsGetUnitId(n); }) : (int)num(); }
 static FsVarParamArray params(int index, FsVarParamVariant &p) {
   p.type = FsVarParamTypeInteger;
   p.intValue = (unsigned)index;
@@ -83,7 +102,11 @@ double avar_get(int id, int unit, int index) {
   double v = 0;
   if (id < 0) return 0;
   FsVarParamVariant p;
-  fsVarsAVarGet((FsAVarId)id, (FsUnitId)unit, params(index, p), &v);
+  const FsVarError e = fsVarsAVarGet((FsAVarId)id, (FsUnitId)unit, params(index, p), &v);
+  if (e != 0) {   // 06/12: rejected reads were silent 0s (radios) - log the first few (avar id, unit id, index, error)
+    static int n = 0;
+    if (n < 12) { ++n; t154::log("native: A:var read rejected (id %d unit %d index %d, error %u)", id, unit, index, (unsigned)e); }
+  }
   return v;
 }
 void avar_set(int id, int unit, int index, double v) {

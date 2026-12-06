@@ -1,7 +1,0 @@
-# core_frame	kind	name	value  - HOST cockpit clicks (must show on the slave)
-520	L	T154_switchers_eng_apu_start_mode	1
-# RC-21 avatar test: the host sits in the captain's pilot view, then walks 1 m back and looks 30 deg right
-100	A	CAMERA VIEW TYPE AND INDEX	1
-100	A	CAMERA VIEW TYPE AND INDEX:1	2
-450	A	MOCK EYE OFF Z	-3.2808
-450	A	MOCK EYE ANG Y	0.5236

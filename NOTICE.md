@@ -13,8 +13,9 @@ Upstream works this is based on (GPL-3.0):
 What the Tu154M-fs contributors changed (2026), in short:
 - Converted the X-Plane aircraft to Microsoft Flight Simulator 2024: exterior and cockpit models (OBJ -> glTF,
   `ext/tools`, `ckpt/tools`, post-passes in `tools/*.js`), textures, sounds, flight model and configuration files.
-- Rewrote the aircraft systems (SASL / XTLua Lua) in C++ as the external `Tu154M_Systems.exe` (`native/`), plus a
-  shared-cockpit mode (`native/`, `sc/`), an EFB, a toolbar panel and controller key bindings.
+- Rewrote the aircraft systems (SASL / XTLua Lua) in C++ (`native/`), running inside the simulator as a wasm
+  module, plus an EFB and a toolbar panel. (Up to RC-26 they also ran as the external `Tu154M_Systems.exe`;
+  that code is in the git tag `last-standalone-exe`.)
 - Reworked cockpit parts (UNS-1, MFD-640, KAV-485, engineer panel), and replaced
   non-free fonts with free or own fonts (`native/tools/gen_free_fonts.js`).
 - Dated changes: see the git history of this repository and the release notes.

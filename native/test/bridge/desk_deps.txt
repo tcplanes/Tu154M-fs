@@ -1,7 +1,0 @@
-# BR-TEST: desk sources the mock exe needs (build_bridge.js --mock), repo-relative to native/. Lua: test/bridge/lua51_unity.cpp
-test/desk/store.cpp
-test/desk/world.cpp
-test/desk/twin.cpp
-test/desk/render.cpp
-test/desk/avx_probe.cpp
-test/desk/rpn.cpp

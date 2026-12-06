@@ -4,6 +4,7 @@
 // what the aircraft wrote; the sim map's "local" class). lo = 1: once written, the native value stays authoritative.
 // Lookups never allocate after the first call of a site: sim("literal") is cached by the string's address (+ index);
 // sim_h() gives a handle for init-time binding (ELEC-1 / AF-5 / ENG-7 / ENV-2 / SND-3 / AVX-6).
+#include <cstdlib>
 #include "core_int.h"
 #include <cstring>
 #include <cstdio>
@@ -40,6 +41,16 @@ static std::unordered_map<std::string, Res> &resM() { static std::unordered_map<
 #define gRows rowsM()
 #define gRes resM()
 struct Res;
+// 06/12 user (native 2020 + 2024 radios dead, log: MSFS COM 124.850, module 0): 32 contract rows name a FIXED index in the
+// simvar ("COM ACTIVE FREQUENCY:1"). SimConnect (exe) parses that suffix; the wasm var APIs do not - 2024 rejected the name,
+// 2020 read index 0 (= 0). A literal ":<n>" suffix is split off into the var index here.
+static void literal_index(std::string &v, int &index) {
+  size_t p = v.rfind(':');
+  if (p == std::string::npos || p + 1 >= v.size()) return;
+  for (size_t k = p + 1; k < v.size(); k++) if (v[k] < '0' || v[k] > '9') return;
+  index = atoi(v.c_str() + p + 1);
+  v.resize(p);
+}
 static Res &resolve_slow(const char *name, int idx);
 struct PKey { const char *p; int i; bool operator==(const PKey &o) const { return p == o.p && i == o.i; } };
 struct PHash { size_t operator()(const PKey &k) const { return std::hash<const void *>()(k.p) ^ ((size_t)k.i * 0x9E3779B97F4A7C15ull); } };
@@ -79,6 +90,7 @@ static Res &resolve_slow(const char *name, int idx) {
       size_t p = v.find(":{i}");
       if (p != std::string::npos) { v.resize(p); r.index = sidx; }
       else if (v.find("{i}") != std::string::npos) v = subst(s.rvar, sidx);
+      else literal_index(v, r.index);
       r.av = plat::avar_id(v.c_str());
       r.au = plat::unit_id(s.runit);
     }
@@ -87,6 +99,7 @@ static Res &resolve_slow(const char *name, int idx) {
       size_t p = v.find(":{i}");
       if (p != std::string::npos) { v.resize(p); r.index = sidx; }
       else if (v.find("{i}") != std::string::npos) v = subst(s.wvar, sidx);
+      else literal_index(v, r.index);
       r.wv = plat::avar_id(v.c_str());
       r.wu = plat::unit_id(s.wunit);
     }
