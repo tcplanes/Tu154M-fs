@@ -444,16 +444,18 @@ double regular_talk() {
     VV.reverse_on_said = 0.0;
   }
   VV.flaps_count = VV.flaps_count + passed_time;
-  if (std::fabs(VV.flaps_diff) != 0.0) {
+  // HAND-EDIT 06/12 (GitHub #4, keep when regenerating): MSFS flap angles jitter by tiny amounts after a retraction; any
+  // non-zero diff reset flaps_count and with it the flaps_0 / 15 / 28 ... said flags -> "flaps and slats retracted" twice.
+  if (std::fabs(VV.flaps_diff) > 0.02) {
     VV.flaps_count = 0.0;
   }
-  if (!(VV.flaps_ext_said) && VV.flaps_diff > 0.0001 && std::fabs(VV.flaps_last_L - VV.flaps_last_R) < 1.0) {
+  if (!(VV.flaps_ext_said) && VV.flaps_diff > 0.02 && std::fabs(VV.flaps_last_L - VV.flaps_last_R) < 1.0) {
     VV.flaps_ext_said = 1.0;
     VV.flaps_retr_said = 0.0;
     double num = find_empty();
     put(num, PH(NAV, "flaps_extending"), 2.0);
   }
-  if (!(VV.flaps_retr_said) && VV.flaps_diff < -0.0001 && std::fabs(VV.flaps_last_L - VV.flaps_last_R) < 1.0 && flight_status != 8.0) {
+  if (!(VV.flaps_retr_said) && VV.flaps_diff < -0.02 && std::fabs(VV.flaps_last_L - VV.flaps_last_R) < 1.0 && flight_status != 8.0) {
     VV.flaps_retr_said = 1.0;
     VV.flaps_ext_said = 0.0;
     double num = find_empty();

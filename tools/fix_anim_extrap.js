@@ -27,8 +27,9 @@ const oi = args.indexOf('--only');
 const ONLY = oi >= 0 ? new RegExp(args[oi + 1]) : null;
 // 04/12 user ("cannot switch this to pos": PNP-right indication selector stuck at AZ-II): multi-position selectors whose
 // positions go past the converter's [-2..3] swanim range froze at position 3 (X-Plane extrapolates the rotation).
-// These switch anims ARE extended (digit wheels / ARK / turn handle are not in the list).
-const SW_EXTEND = /^XP_swanim_tu154b2_custom_switchers_(airbleed_sys_temp_select|console_absu_speed_mode|console_nvu_param_sel|console_nvu_turn_sel|eng_bus115_amp_sel|eng_bus115_volt_sel|eng_bus27_volt_sel|eng_bus36_volt_sel|eng_fire_place_sel|eng_fire_sensor_sel|ovhd_transponder_mode|spu_1_source)$/;
+// These switch anims ARE extended (digit wheels / turn handle are not in the list). 06/12 GitHub #9: ARK hundreds drum
+// (1..17) and ones knob (0..9) stopped at 4 / 3 -> added. 06/12 user: MSRP date / flight-number wheels "only scrolled up to 3" -> added.
+const SW_EXTEND = /^XP_swanim_tu154b2_custom_switchers_(airbleed_sys_temp_select|console_absu_speed_mode|console_nvu_param_sel|console_nvu_turn_sel|eng_bus115_amp_sel|eng_bus115_volt_sel|eng_bus27_volt_sel|eng_bus36_volt_sel|eng_fire_place_sel|eng_fire_sensor_sel|ovhd_transponder_mode|spu_1_source|ovhd_ark_[12]_(hundr|ones)_(left|right)|eng_msrp_(date|month|year)_(one|ten)|eng_msrp_route_(one|ten|hun))$/;
 const ROT_EXT_DEG = 540, ROT_STEP_DEG = 30, TRANS_EXT = 10;
 
 const GLTF = path.join(dir, 'x0_TU154M_2024_interior.gltf'), BIN = path.join(dir, 'x0_TU154M_2024_interior.bin');

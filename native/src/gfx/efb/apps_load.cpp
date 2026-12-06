@@ -37,7 +37,8 @@ static const Zone ZONES[5] = {{"zone_1", "I", 18}, {"zone_2", "II", 44}, {"zone_
 struct TankDef { const char *name, *label; float cap; int fuel_idx; };
 static const TankDef TANKS[6] = {{"tank_3L", "3L", 5405, 5}, {"tank_2L", "2L", 9500, 3}, {"tank_1", "1", 3300, 0},
                                  {"tank_4", "4", 6595, 1}, {"tank_2R", "2R", 9500, 2}, {"tank_3R", "3R", 5405, 4}};
-static D zone_id[5], tank_id[6], m_fuel[6], m_st[9];
+static D zone_id[5], tank_id[6];
+static SimH m_fuel[6], m_st[9];   // 06/12 GitHub #5: sim rows - as EFB slots (dr) the page showed 0 kg in every tank
 static bool ids_ok = false;
 static void ids() {
   if (ids_ok) return;
@@ -45,8 +46,8 @@ static void ids() {
   char b[96];
   for (int i = 0; i < 5; i++) { snprintf(b, sizeof b, "tu154b2/custom/payload/%s", ZONES[i].name); zone_id[i] = dr(b); }
   for (int i = 0; i < 6; i++) { snprintf(b, sizeof b, "tu154b2/custom/payload/%s", TANKS[i].name); tank_id[i] = dr(b); }
-  for (int i = 0; i < 6; i++) { snprintf(b, sizeof b, "sim/flightmodel/weight/m_fuel[%d]", i); m_fuel[i] = dr(b); }
-  for (int i = 0; i < 9; i++) { snprintf(b, sizeof b, "sim/flightmodel/weight/m_stations[%d]", i); m_st[i] = dr(b); }
+  for (int i = 0; i < 6; i++) m_fuel[i] = sim_h("sim/flightmodel/weight/m_fuel", i);
+  for (int i = 0; i < 9; i++) m_st[i] = sim_h("sim/flightmodel/weight/m_stations", i);
 }
 static double SIMV(const char *n) { return sim(n); }   // draw-time sim reads (not in update())
 static const double LIM_ZFW = 74000, LIM_TOW = 100000, LIM_LW = 80000;
@@ -278,7 +279,7 @@ static float load_fuel(float w) {
     text(px, py - 9, TANKS[i].label, 17, true, TC, C.text);
     text(px, py + 11, fnum(get(tank_id[i])), 14, false, TC, C.text2);
     snprintf(tips[i], sizeof tips[i], "%s %s: %s / %s %s  (%s %s)", L(TX_ld_tank), TANKS[i].label, fnum(get(tank_id[i])), fnum(TANKS[i].cap), L(TX_kg),
-             L(TX_ld_fuel_onboard), fnum(get(m_fuel[TANKS[i].fuel_idx])));
+             L(TX_ld_fuel_onboard), fnum(sim(m_fuel[TANKS[i].fuel_idx])));
     hit(px - 40, py - 22, 80, 44).tip = tips[i];
   }
   text(40, y + dh - 16, L(TX_ld_tank_legend), 15, false, TL, C.text3);
@@ -289,7 +290,7 @@ static float load_fuel(float w) {
     card(tx, y, tw, 138, nullptr);
     text(tx + tw / 2, y + 22, fmt("%s %s", L(TX_ld_tank), TANKS[i].label), 17, true, TC, C.text);
     text(tx + tw / 2, y + 50, fnum(get(tank_id[i])), 20, true, TC, C.accent);
-    text(tx + tw / 2, y + 74, fmt("%s %s", fnum(get(m_fuel[TANKS[i].fuel_idx])), L(TX_ld_fuel_onboard_s)), 13, false, TC, C.text3);
+    text(tx + tw / 2, y + 74, fmt("%s %s", fnum(sim(m_fuel[TANKS[i].fuel_idx])), L(TX_ld_fuel_onboard_s)), 13, false, TC, C.text3);
     TSTEP[i] = Step{tank_id[i], 25, 0, TANKS[i].cap};
     BtnOpt o; o.glyph = GL_minus; o.gs = 18; o.rep = true; o.id = hid("tm", i);
     Hit *a = button(tx + 8, y + 90, tw / 2 - 12, 38, "", step_dec, 0, 0, o); if (a) a->p = &TSTEP[i];
@@ -322,9 +323,15 @@ static float load_fuel(float w) {
   float mh = mac_card(rx, ry, rw);
   double plan = 0;
   for (int i = 0; i < 6; i++) plan += get(tank_id[i]);
-  WRow rows[4] = {vrow(L(TX_ld_fuel_planned), fnum(plan), L(TX_kg), &C.accent), vrow(L(TX_ld_fuel_onboard), fnum(SIMV("sim/flightmodel/weight/m_fuel_total")), L(TX_kg)),
+  // GitHub #5 (06/12): below 33 t the plan puts CG ballast fuel into tank 4 on top of the requested amount (book
+  // practice); it is now shown, so the planned total no longer looks like a wrong load.
+  const double ballast = plan - get(tank_id[3]) < 33100 ? get(tank_id[3]) : 0;   // tank 4 holds real fuel only once 1..3 are full
+  const int ln = lang();
+  WRow rows[5] = {vrow(L(TX_ld_fuel_planned), fnum(plan), L(TX_kg), &C.accent),
+                  vrow(ln == 0 ? "в т.ч. балласт (бак 4)" : ln == 2 ? "w tym balast (zbiornik 4)" : "incl. ballast (tank 4)", fnum(ballast), L(TX_kg)),
+                  vrow(L(TX_ld_fuel_onboard), fnum(SIMV("sim/flightmodel/weight/m_fuel_total")), L(TX_kg)),
                   wrow(L(TX_ld_r_tow), get(TEFB("takeoff_weight")), LIM_TOW), wrow(L(TX_ld_r_lw), lb_lw(), LIM_LW)};
-  float sh = summary_card(rx, ry + mh + 16, rw, rows, 4);
+  float sh = summary_card(rx, ry + mh + 16, rw, rows, 5);
   return fmaxf(y + 262, ry + mh + 16 + sh) + 20;
 }
 
@@ -382,8 +389,8 @@ static float load_sheet(float w) {
   ids();
   float cw = w - 40, y = 16;
   double st[9], tk[6];
-  for (int i = 0; i < 9; i++) st[i] = get(m_st[i]);
-  for (int i = 0; i < 6; i++) tk[i] = get(m_fuel[i]);
+  for (int i = 0; i < 9; i++) st[i] = sim(m_st[i]);
+  for (int i = 0; i < 6; i++) tk[i] = sim(m_fuel[i]);
   Live lv; lb_live(lv);
   double empty = SIMV("sim/aircraft/weight/acf_m_empty"), gross = SIMV("sim/flightmodel/weight/m_total"), fuel = SIMV("sim/flightmodel/weight/m_fuel_total");
   double dow = empty + st[2] + st[3], cab1 = st[4] + st[5], cab2 = st[6] + st[7] + st[8], traffic = st[0] + st[1] + cab1 + cab2, zfw = gross - fuel;

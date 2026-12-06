@@ -3,14 +3,21 @@
 // Kept as xp154 behaves:
 //  - simConfigData.data and the sim/custom/t154cfg/simconfig string are modelled as a struct + "valid" flag; the only
 //    strings this script ever holds are "null" (json.encode(simConfigData.data.values), which is nil) and the encoded
-//    defaults, so hasSimConfig() "decodes" those two. After the first option command the data decodes to nil and later
-//    option commands raise a Lua error (no effect) until the livery is reloaded, like in xp154.
+//    defaults, so hasSimConfig() "decodes" those two. (xp154: after the first option command the data decoded to nil and later
+//    option commands were dropped until the livery was reloaded - fixed 06/12, GitHub #8, see push_sim_config.)
 //  - there is no per-livery T154_config.dat in MSFS (no acf_livery_path file): aircraft_simConfig always takes the
 //    defaults branch. The livery path is constant, so livery_change() runs once (first check: livery_path is nil).
 //  - sim/custom/b2/avionics_kln|gps and tu154b2/custom/lights/{left,right}_pkp_set do not exist (no creator in xp154): XTLua
 //    reads them as 0 and drops writes, so they are left out.
 #include "xt.h"
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
+// 06/12 GitHub #8 (EFB Realism / Ground services options could not be changed): xp154's pushSimConfig encodes nil, so
+// after the first option command every later one was dropped (data_ok false) - now the current options are encoded and
+// kept. MSFS has no per-livery T154_config.dat: Save writes work/t154cfg.txt, loaded at the next flight.
+namespace t154 { namespace efb { FILE *open_work(const char *name, const char *mode); } }
 
 namespace t154 {
 namespace xt {
@@ -78,13 +85,43 @@ void set_loaded_configs() {
   xs(D_simc_t154cfg_newsimconfig, 0);
 }
 void done_new_sim_config() { xs(D_simc_t154cfg_newsimconfig, 0); }
-void push_sim_config() {   // pushSimConfig(simConfigData["data"]["values"]) = pushSimConfig(nil)
-  put_str(S_NULL);
+void push_sim_config() {   // xp154 pushed nil here (options dead after the first change, GitHub #8): the live options
+  put_str(S_JSON, &data);
   xs(D_simc_t154cfg_newsimconfig, 1);
   run_after_time(done_new_sim_config, 1);
 }
-void aircraft_sim_config() {   // no T154_config.dat: defaults
-  put_str(S_JSON, &DEF);
+bool load_saved(Cfg &c) {
+  FILE *f = efb::open_work("t154cfg.txt", "r");
+  if (!f) return false;
+  c = DEF;
+  char line[96];
+  while (fgets(line, sizeof line, f)) {
+    char *eq = strchr(line, '=');
+    if (!eq) continue;
+    *eq = 0;
+    const int v = atoi(eq + 1);
+    const char *k = line;
+    if (!strcmp(k, "ground")) c.ground = v >= 0 && v <= 2 ? v : 0;
+    else if (!strcmp(k, "autoladder")) c.autoladder = v != 0;
+    else if (!strcmp(k, "antenna")) c.antenna = v != 0;
+    else if (!strcmp(k, "sync_baro")) c.sync_baro = v >= 0 && v <= 2 ? v : 0;
+    else if (!strcmp(k, "sync_lights")) c.sync_lights = v >= 0 && v <= 2 ? v : 0;
+    else if (!strcmp(k, "ear")) c.ear = v != 0;
+    else if (!strcmp(k, "slow")) c.slow = v != 0;
+    else if (!strcmp(k, "brake")) c.brake = v != 0;
+    else if (!strcmp(k, "ppd")) c.ppd = v != 0;
+    else if (!strcmp(k, "door")) c.door = v != 0;
+    else if (!strcmp(k, "apu")) c.apu = v != 0;
+    else if (!strcmp(k, "walk")) c.walk = v != 0;
+  }
+  fclose(f);
+  return true;
+}
+void aircraft_sim_config() {   // no T154_config.dat: the options saved from the EFB, else the defaults
+  static Cfg saved;
+  if (!load_saved(saved)) saved = DEF;
+  else log("t154cfg: saved aircraft options loaded");
+  put_str(S_JSON, &saved);
   run_after_time(set_loaded_configs, 3);
 }
 void livery_change() {
@@ -134,7 +171,16 @@ void cmd_kontur(int phase, double) {   // v2 cockpit only (xp154 2026-11-15)
     push_sim_config();
   }
 }
-void cmd_save(int, double) {}   // writes T154_config.dat into the X-Plane livery folder: no such file in MSFS
+void cmd_save(int phase, double) {   // X-Plane: T154_config.dat in the livery folder; MSFS: work/t154cfg.txt (GitHub #8)
+  if (phase != 0 || !data_ok) return;
+  FILE *f = efb::open_work("t154cfg.txt", "w");
+  if (!f) { log("t154cfg: cannot write t154cfg.txt"); return; }
+  fprintf(f, "ground=%d\nautoladder=%d\nantenna=%d\nsync_baro=%d\nsync_lights=%d\near=%d\nslow=%d\nbrake=%d\nppd=%d\ndoor=%d\napu=%d\nwalk=%d\n",
+          data.ground, data.autoladder, data.antenna, data.sync_baro, data.sync_lights, data.ear, data.slow, data.brake, data.ppd,
+          data.door, data.apu, data.walk);
+  fclose(f);
+  log("t154cfg: aircraft options saved");
+}
 
 // ---- callbacks ----
 void chunk() {

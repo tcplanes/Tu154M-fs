@@ -24,7 +24,16 @@ static int rnd(int a, int b) {
 }
 
 void lb_distribute(double total, double o[6]) {
-  if (total < 12750) { o[0] = 3300; o[1] = 0; o[2] = o[3] = 1500; o[4] = o[5] = 3225; return; }
+  // GitHub #5 (06/12): below 12 750 kg every request loaded 12 750 kg. The book split is continued down instead: tank 1
+  // first (3300), then tanks 3 up to 1725 each, then tanks 2 and 3 together (the 12 750 point is unchanged).
+  if (total < 12750) {
+    auto r25 = [](double v) { return std::floor(std::fmax(0.0, v) / 25) * 25; };
+    o[0] = r25(std::fmin(3300.0, total)); o[1] = 0;
+    double rem = std::fmax(0.0, total - o[0]);
+    if (rem <= 3450) { o[2] = o[3] = 0; o[4] = o[5] = r25(rem / 2); }
+    else { double q = r25((rem - 3450) / 4); o[2] = o[3] = q; o[4] = o[5] = q + 1725; }
+    return;
+  }
   if (total > 39750) { o[0] = 3300; o[1] = 6595; o[2] = o[3] = 9500; o[4] = o[5] = 5405; return; }
   if (total < 21550) { double q = std::ceil(((total - 6750) / 4) / 25) * 25; o[0] = 3300; o[1] = 0; o[2] = o[3] = q; o[4] = o[5] = q + 1725; return; }
   if (total < 33150) { double q = std::ceil(((total - 14150) / 2) / 25) * 25; o[0] = 3300; o[1] = 0; o[2] = o[3] = q; o[4] = o[5] = 5405; return; }
@@ -97,12 +106,14 @@ static void lb_slow_target() {
 
 // station masses of the planned load (load_panel lb_station_masses) -> m_stations, CG slider, planned tanks -> m_fuel
 void lb_load_now() {
+  // GitHub #5 (06/12, "fuel/loading doesn't load the amount it tells you"): the planned tanks shown on the FUEL page are
+  // loaded as they are. xp154 re-split the calculator's fc_full whenever the plan differed from it, so a preset (15 / 20 /
+  // 25 t), the custom amount or a hand-edited tank was replaced by the calculator figure at LOAD NOW. The calculator
+  // amount is used only when nothing is planned.
   double fc = get(fc_full);
-  if (fc > 0) {
-    double planned = 0;
-    for (int i = 0; i < 6; i++) planned += get(tk[i]);
-    if (std::fabs(planned - fc - lb_ballast(fc)) > 150) lb_set_fuel(fc);
-  }
+  double planned = 0;
+  for (int i = 0; i < 6; i++) planned += get(tk[i]);
+  if (fc > 0 && planned < 100) lb_set_fuel(fc);
   double st[9] = {get(c1), get(c2), get(crew) * 80, get(cabin) * 80 + get(kitch) + get(various),
                   get(z[0]) * 75, get(z[1]) * 75, get(z[2]) * 75, get(z[3]) * 75, get(z[4]) * 75};
   for (int i = 0; i < 9; i++) sim_set("sim/flightmodel/weight/m_stations", st[i], i);

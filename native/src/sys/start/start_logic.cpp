@@ -136,6 +136,7 @@ static void update() {
         failstart[sel] = failstart[sel] > 1 + fmax2(-20, out_temp) / 20 ? 1 : 0;
         ign(sel, start_mode);
         eng_start_time[sel] = time_now;
+        log("start: engine %d sequence begins (mode %g, N2 %.1f, stop lever %.2f)", sel + 1, start_mode, rpm[sel], stop[sel]);
         for (int e = 0; e < 3; e++) {
           eng_starting[e] = e == sel;
           eng_starting_air[e] = false;
@@ -151,13 +152,23 @@ static void update() {
     if (eng_starting[e] && !eng_starting_air[e] && pwr[e]) {
       const double t = time_now - eng_start_time[e];
       if (t > 2 && t <= START_SEQ_TIME) starter_cmd(e, true);
-      if (rpm[e] > RPM_APD_OFF || t > START_SEQ_TIME) {
+      // 06/12 user (MSFS 2020: motoring, then fuel -> the engine ran down instead of lighting): the sequence ends on N2
+      // only for a burning engine; a cranking one is never past ~26 % on the starter (a sim that spins the starter
+      // higher must not end the start before the fuel goes in). The 56 s limit stays.
+      // and only after it has burned 3 s: ending the sequence in the light-off frame dropped the start fuel feed while a
+      // dragged stop lever was still short of fully open -> starved light-off put out again (N2 to 0)
+      static double lit_t[3] = {-1, -1, -1};
+      if (burn[e] > 0) { if (lit_t[e] < 0) lit_t[e] = time_now; } else lit_t[e] = -1;
+      if ((rpm[e] > RPM_APD_OFF && lit_t[e] >= 0 && time_now - lit_t[e] >= 3) || t > START_SEQ_TIME) {
+        log("start: engine %d sequence ends after %.0f s (%s), N2 %.1f, burning %g, stop lever %.2f", e + 1, t,
+            t > START_SEQ_TIME ? "56 s limit" : "N2 above 34 %", rpm[e], burn[e], stop[e]);
         starter_cmd(e, false);
         if (e < 2) ign(e, 0);   // xp154: engine 3 leaves ignition to the 35 s cut below
         eng_starting[e] = false;
       }
       if (t > 35) ign(e, 0);
       if (rpm[e] >= RPM_FOR_FUEL_IN) put(kFuelIn[e], start_mode * stop[e]);
+      if (stop_button && eng_starting[e]) log("start: engine %d sequence stopped (stop button / selector) after %.0f s", e + 1, t);
       if (stop_button) {
         starter_cmd(e, false);
         eng_starting[e] = false;
@@ -181,6 +192,13 @@ static void update() {
   }
   for (int e = 0; e < 3; e++)
     if (stop[e] == 0) put(kFuelIn[e], 0);
+  // 06/12: the light-off itself (sim/fns.cpp start_light_request): fuel in = fuel start running, N2 >= 16 %, not starved
+  // (fuel_engines decided the X-Plane fuel pump failures earlier this frame: stop lever, fire valve, pressure, RT-12)
+  for (int e = 0; e < 3; e++) {
+    static const char *const kPmp[3] = {"sim/operation/failures/rel_fuepmp0", "sim/operation/failures/rel_fuepmp1", "sim/operation/failures/rel_fuepmp2"};
+    const bool starved = sim(kPmp[e]) == 6;
+    start_light_request(e, eng_starting[e] && start_mode != 0 && !starved && rpm[e] >= RPM_FOR_FUEL_IN, starved);
+  }
   for (int e = 0; e < 3; e++)
     if (!eng_starting[e] && !eng_starting_air[e]) { starter_cmd(e, false); starter_watchdog(e, time_now); }
 
@@ -224,7 +242,11 @@ static void update() {
       overtemp[e] = overtemp[e] - passed / 20;
       if (overtemp[e] < 0) overtemp[e] = 0;
     }
-    start_rpm[e] = start_rpm[e] + a / M_rot * passed;
+    // 06/12 user (MSFS: N1/N2 "back to 0" at fuel-in, later "jumped up to operational power"): in X-Plane this write
+    // moves the real engine, so the model stays on it. In MSFS the write only lasts the frame and MSFS keeps its own
+    // N2: the model integrated on its own (stale from an earlier start) and the gauges showed it until the start ended.
+    // Each frame now steps from the N2 MSFS holds.
+    start_rpm[e] = rpm[e] + a / M_rot * passed;
     sim_set("sim/flightmodel/engine/ENGN_N2_", start_rpm[e], e);
     for (int o = 0; o < 3; o++)
       if (o != e) start_rpm[o] = rpm[o];

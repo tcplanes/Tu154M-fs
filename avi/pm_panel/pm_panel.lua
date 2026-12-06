@@ -105,9 +105,12 @@ local function draw_led(e, v)
 	if #s > n then s = s:sub(-n) end
 	local cw, ch = 32.4 * t.w / 512, t.h / 6
 	local w = e.w / n
+	-- 06/12 (MSRP/ITV clock digits): a slot wider than the glyph aspect gets the glyph at natural width, centred
+	local gw = math.min(w, e.h * cw / ch)
+	local dx = (w - gw) / 2
 	for k = 1, n do
 		local d = tonumber(s:sub(k, k))
-		if d then gl.drawTexturePart(t.id, e.x + (k - 1) * w, e.y, w, e.h, d * cw, t.h - ch, cw, ch) end
+		if d then gl.drawTexturePart(t.id, e.x + (k - 1) * w + dx, e.y, gw, e.h, d * cw, t.h - ch, cw, ch) end
 	end
 end
 

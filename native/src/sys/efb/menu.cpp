@@ -26,8 +26,9 @@ enum Cmd {
 };
 
 static int l_cmd, l_arg, l_arg2;
+static SimH door[7];   // 06/12 GitHub #9: sim rows (sim_h), not EFB slots - doors from the toolbar menu moved nothing
 static D z[5], c1, c2, kitch, cabin, tk[6], slow_btn, smooth, pax_req, cargo_req, fuel_req, nofuel, tow, cax[4],
-    door[7], gpu, chocks, lad1, lad2, svc[4], look, look_busy, shown, ipad, cab_l[3], vol, crew_vo,
+    gpu, chocks, lad1, lad2, svc[4], look, look_busy, shown, ipad, cab_l[3], vol, crew_vo,
     show_gns, uns3d, sync_baro, sync_lights, pedals, spread, real[6], gveh, hide_ladder, hide_ant,
     di_type, di_start, di_time, di_hold, di_was;
 static SimH h_gs, h_ongnd;
@@ -107,16 +108,18 @@ static void unpack_fltno(double v, char out[8]) {
 void ground_preset(int k) {
   switch (k) {
     case 0:
-      for (D d : {chocks, gpu, door[4], lad1}) set(d, 1);
+      for (D d : {chocks, gpu, lad1}) set(d, 1);
+      sim_set(door[4], 1);
       toast(L(TX_app_ground), L(TX_gs_p_arrive_done), GL_check); break;
     case 1:
-      for (D d : {chocks, gpu, door[4], lad1, door[2], door[3], door[6], svc[1], svc[0]}) set(d, 1);
+      for (D d : {chocks, gpu, lad1, svc[1], svc[0]}) set(d, 1);
+      for (int k : {4, 2, 3, 6}) sim_set(door[k], 1);
       toast(L(TX_app_ground), L(TX_gs_p_turn_done), GL_check); break;
     case 2:
       run_command_name("t154_efb/x/gnd_remove_all", BEGIN); run_command_name("t154_efb/x/gnd_remove_all", END);
       toast(L(TX_app_ground), L(TX_gs_p_depart_done), GL_check); break;
     default:
-      for (D d : door) set(d, 0);
+      for (SimH d : door) sim_set(d, 0);
       for (D d : {svc[1], svc[0], lad1, lad2}) set(d, 0);
       for (D d : {chocks, svc[2], svc[3], gpu}) set(d, 1);
       toast(L(TX_app_ground), L(TX_gs_p_night_done), GL_moon); break;
@@ -144,7 +147,7 @@ static void run(int c, double a, double b) {
     case M_STARTUP: if (startup_can_apply()) startup_apply((int)a); break;
     case M_STARTUP_CANCEL: startup_cancel(); break;
     case M_STARTUP_DEFAULT: startup_set_default((int)a); break;
-    case M_DOOR: if (ib >= 0 && ib < 7) set(door[ib], a != 0); break;
+    case M_DOOR: if (ib >= 0 && ib < 7) sim_set(door[ib], a != 0); break;
     case M_GPU: set(gpu, a != 0); break;
     case M_CHOCKS: set(chocks, a != 0); break;
     case M_STAIRS: set(ib == 2 ? lad2 : lad1, a != 0); break;
@@ -231,7 +234,7 @@ static void collect() {
   V[n++] = startup_busy(); V[n++] = startup_kind(); V[n++] = floor(startup_progress() * 100 + 0.5) / 100; V[n++] = startup_default();
   V[n++] = startup_can_apply(); V[n++] = startup_engines_running(); V[n++] = startup_apu_running(); V[n++] = startup_batteries();
   V[n++] = startup_on_ground() && startup_stopped();
-  for (int i = 0; i < 7; i++) V[n++] = get(door[i]) > 0.5;
+  for (int i = 0; i < 7; i++) V[n++] = sim(door[i]) > 0.5;
   V[n++] = get(gpu) > 0.5; V[n++] = get(chocks) > 0.5; V[n++] = get(lad1) > 0.5; V[n++] = get(lad2) > 0.5;
   for (int i = 0; i < 4; i++) V[n++] = get(svc[i]) > 0.5;
   V[n++] = get(look); V[n++] = get(look_busy) == 1; V[n++] = AVATARS; V[n++] = get(shown) == 1; V[n++] = get(ipad) == 1; V[n++] = pack_fltno();
@@ -262,7 +265,7 @@ static void init() {
   smooth = dr("sim/custom/start_smooth_loading"); pax_req = dr("sim/custom/pax_req"); cargo_req = dr("sim/custom/cargo_req"); fuel_req = dr("sim/custom/fuel_req");
   nofuel = e("nofuel_weight"); tow = e("takeoff_weight");
   cax[0] = e("cax_nf"); cax[1] = e("cax_to"); cax[2] = e("cax_cr"); cax[3] = e("cax_ld");
-  for (int i = 0; i < 7; i++) { snprintf(b, sizeof b, "sim/cockpit2/switches/custom_slider_on[%d]", i); door[i] = dr(b); }
+  for (int i = 0; i < 7; i++) door[i] = sim_h("sim/cockpit2/switches/custom_slider_on", i);
   gpu = an("gpu_present"); chocks = an("gear_blocks"); lad1 = an("ladder_1_call"); lad2 = an("ladder_2_call");
   svc[0] = an("fuel_tanker_call"); svc[1] = an("catering_call"); svc[2] = an("sensors_caps"); svc[3] = an("engine_caps");
   look = dr("tu154b2/custom/cockpit/look"); look_busy = dr("tu154b2/custom/cockpit/look_switching");

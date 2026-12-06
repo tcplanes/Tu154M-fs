@@ -68,6 +68,7 @@ void sim_fn(const char *name, SimGet get, SimSet set = nullptr);   // computed s
 void sim_frame_end();                          // src/sim per-frame work after the systems (gear / engine light-off)
 bool sim_paused_held();                        // dt 0 for several ticks (real pause, not a duplicate tick)
 bool efb_engine_cranking(int i);                // EFB Ready light-off is holding engine i's starter (sim/fns.cpp)
+void start_light_request(int i, bool on, bool starved);   // start panel light-off (sim/fns.cpp, 06/12)
 bool sim_paused();                             // the sim delivered dt 0 this frame
 // inputs from the platform (MSFS key events / SimConnect traffic; src/core/msfs_io.cpp) to src/sim
 void hw_throttle(int eng, double v);           // eng -1 = all; 0..1 hardware lever

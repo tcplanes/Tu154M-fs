@@ -40,8 +40,10 @@ void hw_key(ID32 ev, UINT32 d0, UINT32, UINT32, UINT32, UINT32, PVOID) {
   case KEY_THROTTLE1_CUT: hw_throttle_key(0, 0); break; case KEY_THROTTLE2_CUT: hw_throttle_key(1, 0); break; case KEY_THROTTLE3_CUT: hw_throttle_key(2, 0); break;
   case KEY_THROTTLE1_INCR: hw_throttle_step(0, 0.05); break; case KEY_THROTTLE2_INCR: hw_throttle_step(1, 0.05); break; case KEY_THROTTLE3_INCR: hw_throttle_step(2, 0.05); break;
   case KEY_THROTTLE1_DECR: hw_throttle_step(0, -0.05); break; case KEY_THROTTLE2_DECR: hw_throttle_step(1, -0.05); break; case KEY_THROTTLE3_DECR: hw_throttle_step(2, -0.05); break;
-  case KEY_AXIS_LEFT_BRAKE_SET: t154::hw_brake(0, ax); break;
-  case KEY_AXIS_RIGHT_BRAKE_SET: t154::hw_brake(1, ax); break;
+  // 06/12 user: "default Left & Right Brake Axis do not function" - MSFS 2024 profiles can bind the toe brakes to the
+  // *_LINEAR_SET events (same -16383..16383 range), which were neither watched nor handled
+  case KEY_AXIS_LEFT_BRAKE_SET: case KEY_AXIS_LEFT_BRAKE_LINEAR_SET: t154::hw_brake(0, ax); break;
+  case KEY_AXIS_RIGHT_BRAKE_SET: case KEY_AXIS_RIGHT_BRAKE_LINEAR_SET: t154::hw_brake(1, ax); break;
   case KEY_BRAKES: t154::hw_brake_key(-1); break;
   case KEY_BRAKES_LEFT: t154::hw_brake_key(0); break;
   case KEY_BRAKES_RIGHT: t154::hw_brake_key(1); break;
@@ -92,7 +94,7 @@ const char *const kNames[] = {
   "THROTTLE1_FULL", "THROTTLE2_FULL", "THROTTLE3_FULL", "THROTTLE1_CUT", "THROTTLE2_CUT", "THROTTLE3_CUT",
   "THROTTLE1_INCR", "THROTTLE2_INCR", "THROTTLE3_INCR", "THROTTLE1_DECR", "THROTTLE2_DECR", "THROTTLE3_DECR",
   "GEAR_UP", "GEAR_DOWN", "GEAR_TOGGLE",
-  "AXIS_LEFT_BRAKE_SET", "AXIS_RIGHT_BRAKE_SET", "BRAKES", "BRAKES_LEFT", "BRAKES_RIGHT", "PARKING_BRAKES", "PARKING_BRAKE_SET",
+  "AXIS_LEFT_BRAKE_SET", "AXIS_RIGHT_BRAKE_SET", "AXIS_LEFT_BRAKE_LINEAR_SET", "AXIS_RIGHT_BRAKE_LINEAR_SET", "BRAKES", "BRAKES_LEFT", "BRAKES_RIGHT", "PARKING_BRAKES", "PARKING_BRAKE_SET",
   "AXIS_ELEVATOR_SET", "ELEVATOR_SET", "AXIS_AILERONS_SET", "AILERON_SET", "AXIS_RUDDER_SET", "RUDDER_SET",
   "ELEV_UP", "ELEVATOR_UP", "ELEV_DOWN", "ELEVATOR_DOWN", "AILERONS_LEFT", "AILERON_LEFT", "AILERONS_RIGHT",
   "AILERON_RIGHT", "RUDDER_LEFT", "RUDDER_RIGHT", "CENTER_AILER_RUDDER", "AILERON_CENTER", "RUDDER_CENTER",

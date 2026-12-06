@@ -4,20 +4,20 @@
 #include "inst.h"
 namespace t154 { namespace inst { namespace ark15 {
 struct Ids {
-  SimRef left_freq, right_freq, active, fail, adf, adf_pow;
+  SimRef left_freq, right_freq, active, fail, adf, adf_pow, tuned;
   D mode, channel, h_l, t_l, o_l, h_r, t_r, o_r, ramka, left_lit, right_lit, all_lit, bus27, bus36, cc, signal, bear;
 };
 static const Ids kIds[2] = {
   {"sim/cockpit2/radios/actuators/adf1_left_frequency_hz", "sim/cockpit2/radios/actuators/adf1_right_frequency_hz",
    "sim/cockpit2/radios/actuators/adf1_right_is_selected", "sim/operation/failures/rel_adf1",
-   "sim/cockpit2/radios/indicators/adf1_relative_bearing_deg", "sim/cockpit2/radios/actuators/adf1_power",
+   "sim/cockpit2/radios/indicators/adf1_relative_bearing_deg", "sim/cockpit2/radios/actuators/adf1_power", "sim/cockpit2/radios/actuators/adf1_frequency_hz",
    D_switchers_ovhd_ark_1_mode, D_switchers_ovhd_ark_1_channel, D_switchers_ovhd_ark_1_hundr_left, D_switchers_ovhd_ark_1_tens_left,
    D_switchers_ovhd_ark_1_ones_left, D_switchers_ovhd_ark_1_hundr_right, D_switchers_ovhd_ark_1_tens_right, D_switchers_ovhd_ark_1_ones_right,
    D_buttons_ovhd_ark_1_ramka, D_lights_ark1_left_lit, D_lights_ark1_right_lit, D_lights_ark1_all_lit, D_elec_bus27_volt_left,
    D_elec_bus36_volt_left, D_radio_ark15_L_cc, D_radio_ark15_L_signal, D_radio_adf_bear_1},
   {"sim/cockpit2/radios/actuators/adf2_left_frequency_hz", "sim/cockpit2/radios/actuators/adf2_right_frequency_hz",
    "sim/cockpit2/radios/actuators/adf2_right_is_selected", "sim/operation/failures/rel_adf2",
-   "sim/cockpit2/radios/indicators/adf2_relative_bearing_deg", "sim/cockpit2/radios/actuators/adf2_power",
+   "sim/cockpit2/radios/indicators/adf2_relative_bearing_deg", "sim/cockpit2/radios/actuators/adf2_power", "sim/cockpit2/radios/actuators/adf2_frequency_hz",
    D_switchers_ovhd_ark_2_mode, D_switchers_ovhd_ark_2_channel, D_switchers_ovhd_ark_2_hundr_left, D_switchers_ovhd_ark_2_tens_left,
    D_switchers_ovhd_ark_2_ones_left, D_switchers_ovhd_ark_2_hundr_right, D_switchers_ovhd_ark_2_tens_right, D_switchers_ovhd_ark_2_ones_right,
    D_buttons_ovhd_ark_2_ramka, D_lights_ark2_left_lit, D_lights_ark2_right_lit, D_lights_ark2_all_lit, D_elec_bus27_volt_right,
@@ -67,6 +67,9 @@ static void upd(int n) {
   if (MASTER) sim_set(I.left_freq, fl);
   double fr = read_disks(I.h_r, I.t_r, I.o_r);
   if (MASTER) sim_set(I.right_freq, fr);
+  // GitHub #9 (06/12): the left / right disk rows have no MSFS write, so the ADF never tuned. The selected channel's
+  // frequency goes to adfN_frequency_hz (ADF_COMPLETE_SET, BCD32 Hz in core/sim.cpp). X-Plane does this itself.
+  if (MASTER) sim_set(I.tuned, act == 1 ? fr : fl);
   double sa = sim(I.adf), signal = 0;
   if (power) {
     if (sa > 90.01 || sa < 89.99) signal = 1 + (rnd01() - 0.49999) * 0.2; else signal = rnd01() * 0.2;

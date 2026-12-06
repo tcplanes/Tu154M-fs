@@ -26,6 +26,8 @@ if (-not (Select-String -Path "$so\model\TU154M_2024_interior.xml" -Pattern 't15
 if (-not (Select-String -Path "$so\model\TU154M_2024_ext.xml" -Pattern 'L:T154_anim_light_open_left' -SimpleMatch -Quiet)) { "exterior model lacks the landing-lamp fix - run: node tools\fix_ext_lamps.js $so\model"; exit 10 }
 # 03/12 user flight: fuel-truck hose under the right wing without its truck = nested hide/show visibility (tools\fix_vis_chain.js, after fix_ext_lamps.js)
 if (-not (Select-String -Path "$so\model\TU154M_2024_ext.xml" -Pattern '1 sp9 154 sp7 ' -SimpleMatch -Quiet)) { "exterior model lacks the visibility-chain fix - run: node tools\fix_vis_chain.js $so\model"; exit 11 }
+# 06/12 user: MSRP digit wheels = wheel / click counters (tools\fix_msrp_dials.js, after the click passes)
+if (-not (Select-String -Path "$so\model\TU154M_2024_interior.xml" -Pattern 'LeftSingle+RightSingle+WheelUp+WheelDown+Leave' -SimpleMatch -Quiet)) { "interior model lacks the MSRP dial fix - run: node tools\fix_msrp_dials.js $so\model"; exit 14 }
 if (Test-Path "$so\wasm") { "common\wasm must not exist - the gauge wasm lives in common\panel"; exit 5 }
 if (-not ((Get-Content '%USERPROFILE%\Documents\MSFS_SIM_LOCK.txt' -ErrorAction SilentlyContinue) -match 'Tu154M')) { "MSFS lock held: $(Get-Content '%USERPROFILE%\Documents\MSFS_SIM_LOCK.txt')"; exit 3 }
 if (Get-Process fspackagetool -ErrorAction SilentlyContinue) { "another fspackagetool is running - wait"; exit 2 }

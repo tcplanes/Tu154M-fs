@@ -4,12 +4,15 @@
 // Load gate (01/12 sim runs: writes while MSFS builds the aircraft froze the sim): the core does NOTHING until
 // A:CAMERA STATE has been 2..10 (cockpit / external / drone = a running flight) for 90 consecutive gauge frames.
 #include <MSFS/MSFS.h>
+#ifndef T154_MSFS2020
 #include <MSFS/MSFS_Vars.h>
+#endif
 #include <MSFS/Legacy/gauges.h>
 #include <cstdio>
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <vector>
 #include "core_int.h"
 #ifdef _MSFS_WASM
 #include "sc_wasm.h"
@@ -20,6 +23,47 @@ extern "C" char *getenv(const char *) { return nullptr; }
 
 namespace t154 {
 namespace plat {
+#ifdef T154_MSFS2020
+// 06/12 MSFS 2020 native: no fsVars API in 2020 - legacy gauges.h calls (L: named variables, A: aircraft_varget) and
+// calculator code for A: writes and E: reads (names / units kept per id to build the code).
+static std::vector<std::string> g_aname, g_uname, g_ename;
+static int intern(std::vector<std::string> &v, const char *s) {
+  for (size_t i = 0; i < v.size(); i++) if (v[i] == s) return (int)i;
+  v.push_back(s); return (int)v.size() - 1;
+}
+struct AV { ENUM var = -1; ENUM unit = -1; };
+static std::vector<AV> g_av;       // index = avar id
+static std::vector<ENUM> g_uenum;  // index = unit id
+int lvar_id(const char *name) { return (int)register_named_variable(name); }
+double lvar_get(int id) { return id >= 0 ? get_named_variable_value((ID)id) : 0; }
+void lvar_set(int id, double v) { if (id >= 0) set_named_variable_value((ID)id, v); }
+int avar_id(const char *name) {
+  int i = intern(g_aname, name);
+  if ((int)g_av.size() <= i) g_av.resize(i + 1);
+  g_av[i].var = get_aircraft_var_enum(name);
+  return i;
+}
+int unit_id(const char *unit) {
+  int i = intern(g_uname, unit ? unit : "number");
+  if ((int)g_uenum.size() <= i) g_uenum.resize(i + 1, -1);
+  g_uenum[i] = get_units_enum(g_uname[i].c_str());
+  return i;
+}
+double avar_get(int id, int unit, int index) {
+  if (id < 0 || id >= (int)g_av.size() || unit < 0 || unit >= (int)g_uenum.size()) return 0;
+  if (g_av[id].var >= 0) return aircraft_varget(g_av[id].var, g_uenum[unit], (SINT32)index);
+  char c[200]; snprintf(c, sizeof c, index ? "(A:%s:%d, %s)" : "(A:%s, %s)", g_aname[id].c_str(), index, g_uname[unit].c_str());
+  if (!index) snprintf(c, sizeof c, "(A:%s, %s)", g_aname[id].c_str(), g_uname[unit].c_str());
+  FLOAT64 f = 0; execute_calculator_code(c, &f, nullptr, nullptr); return f;
+}
+void avar_set(int id, int unit, int index, double v) {
+  if (id < 0 || id >= (int)g_aname.size() || unit < 0 || unit >= (int)g_uname.size()) return;
+  char c[220];
+  if (index) snprintf(c, sizeof c, "%.10g (>A:%s:%d, %s)", v, g_aname[id].c_str(), index, g_uname[unit].c_str());
+  else snprintf(c, sizeof c, "%.10g (>A:%s, %s)", v, g_aname[id].c_str(), g_uname[unit].c_str());
+  FLOAT64 f = 0; execute_calculator_code(c, &f, nullptr, nullptr);
+}
+#else
 static FsUnitId g_num = -1;
 static FsUnitId num() { if (g_num < 0) g_num = fsVarsGetUnitId("number"); return g_num; }
 int lvar_id(const char *name) { return (int)fsVarsRegisterLVar(name); }
@@ -47,6 +91,7 @@ void avar_set(int id, int unit, int index, double v) {
   FsVarParamVariant p;
   fsVarsAVarSet((FsAVarId)id, (FsUnitId)unit, params(index, p), v);
 }
+#endif
 void calc(const char *code) {
 #ifdef _MSFS_WASM
   if (t154::wsc::calc_intercept(code)) return;   // watched key event: sent below the masking group (msfs_sc.cpp)
@@ -151,6 +196,19 @@ void crumbmsg(const char *msg) {
   (void)msg;
 #endif
 }
+#ifdef T154_MSFS2020
+int evar_id(const char *name) { return intern(g_ename, name); }
+double evar_get(int id, int unit) {
+  if (id < 0 || id >= (int)g_ename.size() || unit < 0 || unit >= (int)g_uname.size()) return 0;
+  char c[200]; snprintf(c, sizeof c, "(E:%s, %s)", g_ename[id].c_str(), g_uname[unit].c_str());
+  FLOAT64 f = 0; execute_calculator_code(c, &f, nullptr, nullptr); return f;
+}
+double camera_state() {
+  static ENUM cam = -2, en = -1;
+  if (cam == -2) { cam = get_aircraft_var_enum("CAMERA STATE"); en = get_units_enum("Enum"); }
+  return cam >= 0 ? aircraft_varget(cam, en, 0) : 0;
+}
+#else
 int evar_id(const char *name) { return (int)fsVarsGetEVarId(name); }
 double evar_get(int id, int unit) { double v = 0; if (id >= 0) fsVarsEVarGet((FsEVarId)id, (FsUnitId)unit, &v); return v; }
 double camera_state() {
@@ -160,6 +218,7 @@ double camera_state() {
   if (cam >= 0) { FsVarParamArray none; none.size = 0; none.array = nullptr; fsVarsAVarGet(cam, en, none, &cs); }
   return cs;
 }
+#endif
 }  // namespace plat
 }  // namespace t154
 
@@ -240,13 +299,44 @@ MSFS_CALLBACK bool tu154_panel_gauge_update(FsContext, float dt) {
 }
 MSFS_CALLBACK bool tu154_panel_gauge_draw(FsContext c, sGaugeDrawData *d) { gfx_draw(0, c, d); return true; }
 MSFS_CALLBACK bool tu154_panel_gauge_kill(FsContext c) { gfx_kill(0, c); return true; }
+#ifndef T154_MSFS2020
 MSFS_CALLBACK void tu154_panel_mouse_callback(FsContext c, float x, float y, unsigned int f) { gfx_mouse(0, c, x, y, f); }
+#endif
 MSFS_CALLBACK bool tu154_efb_gauge_init(FsContext, sGaugeInstallData *) { t154::log("gauge 1: init"); t154::crumb("gauge 1 init"); return true; }
 MSFS_CALLBACK bool tu154_efb_gauge_update(FsContext, float) { return true; }
 MSFS_CALLBACK bool tu154_efb_gauge_draw(FsContext c, sGaugeDrawData *d) { gfx_draw(1, c, d); return true; }
 MSFS_CALLBACK bool tu154_efb_gauge_kill(FsContext c) { gfx_kill(1, c); return true; }
+#ifndef T154_MSFS2020
 MSFS_CALLBACK void tu154_efb_mouse_callback(FsContext c, float x, float y, unsigned int f) { gfx_mouse(1, c, x, y, f); }
-#ifdef _MSFS_WASM
+#endif
+#ifdef T154_MSFS2020
+// 06/12 MSFS 2020 native: 2020 gauges are one <gauge>_gauge_callback(ctx, service, data) and a context-free
+// <gauge>_mouse_callback(x, y, flags); routed to the same handlers. PRE_UPDATE has no dt: taken from E:SIMULATION TIME
+// (stops while paused, like the 2024 paused dt 0), clamped to 0.25 s.
+static FsContext g_ctx2020[2];
+static float dt2020() {
+  static int e = -1, u = -1; static double last = -1;
+  if (e < 0) { e = t154::plat::evar_id("SIMULATION TIME"); u = t154::plat::unit_id("seconds"); }
+  double t = t154::plat::evar_get(e, u), d = last < 0 ? 0 : t - last;
+  last = t;
+  return (float)(d < 0 ? 0 : d > 0.25 ? 0.25 : d);
+}
+static bool gauge2020(int g, FsContext c, int service, void *data) {
+  g_ctx2020[g] = c;
+  switch (service) {
+  case PANEL_SERVICE_PRE_INSTALL: return g ? tu154_efb_gauge_init(c, (sGaugeInstallData *)data) : tu154_panel_gauge_init(c, (sGaugeInstallData *)data);
+  case PANEL_SERVICE_PRE_UPDATE: if (!g) tick(dt2020()); return true;
+  case PANEL_SERVICE_PRE_DRAW: gfx_draw(g, c, (sGaugeDrawData *)data); return true;
+  case PANEL_SERVICE_PRE_KILL: gfx_kill(g, c); return true;
+  }
+  return false;
+}
+MSFS_CALLBACK bool tu154_panel_gauge_callback(FsContext c, int service, void *data) { return gauge2020(0, c, service, data); }
+MSFS_CALLBACK bool tu154_efb_gauge_callback(FsContext c, int service, void *data) { return gauge2020(1, c, service, data); }
+MSFS_CALLBACK void tu154_panel_mouse_callback(float x, float y, unsigned int f) { gfx_mouse(0, g_ctx2020[0], x, y, f); }
+MSFS_CALLBACK void tu154_efb_mouse_callback(float x, float y, unsigned int f) { gfx_mouse(1, g_ctx2020[1], x, y, f); }
+#endif
+#if defined(_MSFS_WASM) && !defined(T154_MSFS2020)
 // MSFS 2024 mouse handlers (SDK update-callbacks): exporting these makes the sim ignore the legacy XXX_mouse_callback,
 // whose MSFS signature is (float, float, unsigned) WITHOUT a context - ours above took a ctx first (exe emulation only).
 static void gauge_mouse(int g, FsContext c, float x, float y, int f) {

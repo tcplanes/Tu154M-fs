@@ -15,6 +15,7 @@
 #include "startup.h"
 #include "texts.gen.h"
 #include "../misc/work_file.h"
+#include "../../core/core_int.h"
 
 namespace t154 {
 namespace inst { namespace pkp { void erect(); } namespace mgv { void erect(); } }   // Ready: gyros erected
@@ -144,7 +145,10 @@ static void extras(int kind) {
   apply_xt(kind);
 }
 static void apu_switches_off() { apu_air_bleed.s(0); apu_main.s(0); apu_mode.s(0); apu_rap.s(0); apu_gen.s(0); }
-static void engines_stop() { for (int i = 0; i < 3; i++) MIX[i].s(0); }
+// 06/12 user (MSFS 2020 native, cold & dark at load: engine 3 stop lever open + starter cranking): the A:var write of the
+// mixture did not close a lever MSFS 2020 brought along at load - the key event goes too.
+static void mix_close_k(int i) { char c[48]; snprintf(c, sizeof c, "0 (>K:MIXTURE%d_SET)", i + 1); plat::calc(c); }
+static void engines_stop() { for (int i = 0; i < 3; i++) { MIX[i].s(0); mix_close_k(i); } }
 
 // ---- job runner -----------------------------------------------------------------------------------------------------
 struct Step {
@@ -421,10 +425,13 @@ static void load_tick() {
         if (gClock < 1.0 && N1[i].v() < 26) N1[i].s(26);
       }
     } else if (gClock < 1.0) {
+      static bool kSent = false;
       for (int i = 0; i < 3; i++) {
         MIX[i].s(0);
+        if (!kSent && gClock >= 0.2) mix_close_k(i);
         if (N2[i].v() > 0.5 || RUN[i].v() > 0) { RUN[i].s(0); N2[i].s(0); N1[i].s(0); }
       }
+      if (gClock >= 0.2) kSent = true;
     }
   }
   if (gClock >= 11) {
@@ -515,6 +522,19 @@ static void init() {
 }
 
 static void update() {
+  {   // 06/12 diagnosis (MSFS 2020 native: engine 3 starter + stop lever on at a cold load): what MSFS still holds at 30 s
+    static double t = 0; static bool chk = false;
+    if (!chk) {
+      double d = frame_dt(); if (d > 0 && d < 0.5) t += d;
+      if (t >= 30) {
+        chk = true;
+        for (int i = 0; i < 3; i++)
+          if (sim("sim/flightmodel2/engines/starter_is_running", i) > 0.5 || (MIX[i].v() > 0.05 && !eng_running(i)))
+            log("efb: load check: engine %d starter %.0f stop lever %.2f N2 %.0f (not running)", i + 1,
+                sim("sim/flightmodel2/engines/starter_is_running", i), MIX[i].v(), N2[i].v());
+      }
+    }
+  }
   if (gLoadDone && !J.active) return;
   double dt = frame_dt();
   if (dt < 0 || dt > 0.5) dt = 0;

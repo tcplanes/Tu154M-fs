@@ -175,7 +175,13 @@ const SIMCONNECT_FACILITY_LIST_TYPE kListType[L_N] = {SIMCONNECT_FACILITY_LIST_T
 void start_list(int t) {
   g_list = t; g_listT0 = g_listLast = now_s(); g_cnt[t] = 0;
   crumb("nav list %d request", t);
+#ifdef T154_MSFS2020
+  // 06/12 MSFS 2020 native: no RequestAllFacilities in 2020 (as the exe's nav_sc.cpp on MSFS 2020); built with the 2020
+  // SimConnect.h, so the list records already have the 2020 layout (6-character ident)
+  SimConnect_RequestFacilitiesList(handle(), kListType[t], REQ_LIST0 + t);
+#else
   SimConnect_RequestAllFacilities(handle(), kListType[t], REQ_LIST0 + t);
+#endif
 }
 void finish_core() {
   std::sort(g_wix.begin(), g_wix.end(), [](const Wix &a, const Wix &b) { return a.key < b.key; });
@@ -536,7 +542,9 @@ void fill_wpt(void *ctx, const SIMCONNECT_RECV_FACILITY_DATA *d, size_t n) {
     Route x;
     x.name = r.str(32); r.i32(); x.nx = r.str(8); x.nreg = r.str(8); r.i32(); x.pv = r.str(8); x.preg = r.str(8); r.i32();
     if (!r.bad && !x.name.empty()) o->routes.push_back(x);
-  } else if (d->Type == SIMCONNECT_FACILITY_DATA_HOLDING_PATTERN) {
+  }
+#ifndef T154_MSFS2020   // MSFS 2020 SimConnect has no holding pattern records
+  else if (d->Type == SIMCONNECT_FACILITY_DATA_HOLDING_PATTERN) {
     float inbd = r.f32(); int right = r.i32(); float len = r.f32(), legMin = r.f32(), mina = r.f32(), maxa = r.f32(), spd = r.f32();
     if (r.bad) return;
     navdb::Hold h{};
@@ -545,6 +553,7 @@ void fill_wpt(void *ctx, const SIMCONNECT_RECV_FACILITY_DATA *d, size_t n) {
     h.mina = lround(mina * M2FT); h.maxa = lround(maxa * M2FT); h.spd = lround(spd);
     o->holds.push_back(h);
   }
+#endif
 }
 navdb::AwySeg seg(const std::string &a, const std::string &ra, const std::string &b, const std::string &rb) {
   navdb::AwySeg g{};

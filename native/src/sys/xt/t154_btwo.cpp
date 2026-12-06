@@ -9,6 +9,8 @@
 //  - revers*_lit_* and stp_eng*_temp_podsh are Lua locals / stray globals with no dataref -> no output, not ported.
 //  - needle_27_volt_loc never changes (0): the 27 V needle decays toward 0.
 #include "xt.h"
+#include "../avx/navdb.h"
+#include <cmath>
 #include <cstdio>
 
 namespace t154 {
@@ -189,7 +191,37 @@ void drums(const double *loc, double *loc1, double *damp, const D *out) {
     xs(out[i], loc1[i] + (std::cos(damp[i] / 10) + 0.8) * 1.6 * (1 - ((88 - (damp[i] + 13)) * 0.01)));
 }
 
+// 06/12 user (native: "no nav displays", both SD-67 blank): the SD-67 sets are X-Plane nav receivers 5 / 6 (own
+// frequency). MSFS has only NAV 1 / 2, so nav_has_dme / nav_dme_distance_nm [4], [5] stayed 0 -> display blank. They are
+// worked out here from the nav database: nearest DME on the set frequency, slant range, within radio line of sight.
+void dme_emulate(int n) {
+  static double last[6] = {-9, -9, -9, -9, -9, -9};
+  const double t = sim("sim/time/total_running_time_sec");
+  if (std::fabs(t - last[n]) < 0.5) return;
+  last[n] = t;
+  const int f = (int)std::lround(sim(NAV_MHZ, n) * 100 + sim(NAV_KHZ, n) / 10);
+  double lat = sim("sim/flightmodel/position/latitude"), lon = sim("sim/flightmodel/position/longitude");
+  const double alt_m = sim("sim/flightmodel/position/elevation");
+  bool ok = false; double slant = 0;
+  const int ref = avx::navdb::find(nullptr, nullptr, &lat, &lon, &f, avx::navdb::T_DME);
+  const avx::navdb::Rec *rc = ref >= 0 ? avx::navdb::rec(ref) : nullptr;
+  if (rc && rc->freq == f && (rc->type & avx::navdb::T_DME)) {
+    const double R = 3440.065, d2r = M_PI / 180;
+    const double dla = (rc->lat - lat) * d2r, dlo = (rc->lon - lon) * d2r;
+    const double a = std::sin(dla / 2) * std::sin(dla / 2) + std::cos(lat * d2r) * std::cos(rc->lat * d2r) * std::sin(dlo / 2) * std::sin(dlo / 2);
+    const double g = 2 * R * std::asin(std::sqrt(std::fmin(1.0, a)));
+    const double dz = (alt_m - rc->elev_m) / 1852;
+    slant = std::sqrt(g * g + dz * dz);
+    const double los = 1.23 * (std::sqrt(std::fmax(0.0, alt_m / 0.3048)) + std::sqrt(std::fmax(0.0, rc->elev_m / 0.3048)));
+    ok = slant <= std::fmin(199.0, std::fmax(30.0, los));
+  }
+  sim_set(NAV_HAS_DME, ok ? 1 : 0, n);
+  sim_set(NAV_DIST, ok ? slant : 0, n);
+}
+
 void sd67() {
+  dme_emulate(4);
+  dme_emulate(5);
   for (int n = 4; n <= 5; ++n) sim_set(NAV_KHZ, std::floor(sim(NAV_KHZ, n) / 5 + 0.5) * 5, n);
   for (int n = 4; n <= 5; ++n) {
     if (sim(NAV_MHZ, n) < 108) sim_set(NAV_MHZ, 117, n);

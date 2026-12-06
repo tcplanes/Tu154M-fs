@@ -77,9 +77,13 @@ static void draw_led(const Ent &e, double v) {
   d[j] = 0;
   const char *q = j > n ? d + (j - n) : d;
   float cw = 32.4f * tw / 512.f, ch = th / 6.f, w = e.w / n;
+  // 06/12 user (MSRP/ITV clock: "the third number is on 4th place and 4th place is not displayed"): a slot wider than the
+  // glyph's own aspect (ITV fields, re-measured on the panel's digit windows) gets the glyph at its natural width,
+  // centred in the slot, instead of stretched; narrower slots are still squeezed as before.
+  const float gw = (w > e.h * cw / ch) ? e.h * cw / ch : w, dx = (w - gw) / 2;
   for (int k = 0; k < n && q[k]; k++) {
     if (q[k] < '0' || q[k] > '9') continue;
-    g::tex_part(img, e.x + k * w, e.y, w, e.h, (q[k] - '0') * cw, th - ch, cw, ch);
+    g::tex_part(img, e.x + k * w + dx, e.y, gw, e.h, (q[k] - '0') * cw, th - ch, cw, ch);
   }
 }
 

@@ -50,8 +50,22 @@ static void update() {
   }
   const double MSL = sim("sim/flightmodel2/position/pressure_altitude") * 0.3048;
   if (get(D_tu154b2_crew_ismaster) != 1) {
+    // GitHub #9 (06/12, "engine start only works with the fuel lever already open; opening it mid-way resets the start"):
+    // start_logic (order 192) lets fuel in (start/fuel_in = 1) later in the frame than this check (164). When the stop
+    // lever opened during a running start (N2 above 16 %), MSFS lit the engine at once, this frame still saw fuel-in 0
+    // -> fuel pump failure 6 -> sim_frame_end's starved-light-off guard put the flame out and the start was lost. The
+    // fuel-in start_logic is about to set is taken here already (start running, start mode with fuel, lever open).
+    static const D kApdW[3] = {D_start_apd_working_1, D_start_apd_working_2, D_start_apd_working_3};
+    const bool fuel_mode = get(D_switchers_eng_starter_mode) != 0;
+    // 06/12 user (native 2020 + 2024: "starter cycle repeats itself and N1 jumps back to 0 ... never starts"): the stop
+    // lever is a DRAG lever. On its way open it passes 0.05..0.95, MSFS lights the cranking engine as soon as it gets any
+    // fuel, but here the lever still counted as closed (< 0.6 / fuel-in needs > 0.95) -> starved light-off -> fns.cpp put
+    // the flame out (in the native module that A:var write also drops the rotation to 0) and the starter spun it up again
+    // until the start sequence timed out. During a running fuel start any open lever now lets fuel in.
     for (int e = 0; e < 3; e++) {
-      const bool starve = mix[e] < 0.6 || valve[e] < 0.5 || get(kFuelIn[e]) == 0 ||
+      const bool starting = get(kApdW[e]) == 1 && fuel_mode;
+      const bool fuel_in = get(kFuelIn[e]) != 0 || (starting && mix[e] > 0.05);
+      const bool starve = mix[e] < (starting ? 0.05 : 0.6) || valve[e] < 0.5 || !fuel_in ||
                           (press[e] == 0 && (get(kPmpFail[e]) == 1 || MSL > 9500)) || get(kRtStop[e]) == 1;
       sim_set(kFuePmp[e], starve ? 6 : 0);
       sim_set(kEleFuePmp[e], starve ? 6 : 0);

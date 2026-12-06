@@ -9,7 +9,13 @@
 namespace t154 {
 namespace efbg {
 
-#define SLD(i) EDR("sim/cockpit2/switches/custom_slider_on[" #i "]")
+// 06/12 GitHub #9 (doors could not be opened from the tablet): EDR("sim/cockpit2/switches/custom_slider_on[i]") is a plain
+// EFB slot, not the sim row the door logic reads (sim() keeps sim/... names in their own "sim:" slots). The sliders are
+// now coded ids -100 - i and go through sim() / sim_set(), like the cockpit door handles.
+#define SLD(i) ((::t154::D)(-100 - (i)))
+static const char *const SLIDER_DR = "sim/cockpit2/switches/custom_slider_on";
+static double dg(::t154::D id) { int k = -100 - (int)id; return (k >= 0 && k < 16) ? ::t154::sim(SLIDER_DR, k) : get(id); }
+static void ds(::t154::D id, double v) { int k = -100 - (int)id; if (k >= 0 && k < 16) ::t154::sim_set(SLIDER_DR, v, k); else set(id, v); }
 #define ANIM(n) EDR("tu154b2/custom/anim/" n)
 #define GND(n) EDR("sim/custom/t154gnd/" n)
 #define TEFB(n) EDR("sim/custom/t154_efb/" n)
@@ -40,7 +46,7 @@ static void svc_init() {
   for (int k = 0; k < 17; k++) SVC[k] = s[k];
 }
 static bool svc_on(const Svc &s) {
-  if (s.id != NOD) return get(s.id) > 0.5;
+  if (s.id != NOD) return dg(s.id) > 0.5;
   if (s.ladder) return ladder_on(s.ladder);
   if (s.deice) return get(GND("ai_started")) > 0 || get(GND("ai_fluid_timeout_set")) > 0;
   return false;
@@ -50,7 +56,7 @@ static void svc_tap(const Svc &s) {
   if (s.ladder) LADDER_POP = LADDER_POP == s.ladder ? 0 : s.ladder;
   else if (s.deice) set_tab(A_GROUND - 1, 2);
   else if (s.push) toast(L(TX_app_ground), L(TX_gs_push_missing), GL_warn);
-  else set(s.id, svc_on(s) ? 0 : 1);
+  else ds(s.id, svc_on(s) ? 0 : 1);
   dirty();
 }
 static void svc_hit(const Hit &h, float, float) { svc_tap(SVC[h.a]); }
@@ -89,7 +95,7 @@ static void draw_plane(float cx, float top, float k) {
 // list rows: dref items + ladder choosers (left column, then right)
 struct GRow { int tx; D id; int ladder; };
 static void ground_row(float x, float y, float w, const GRow &it) {
-  bool on = it.id != NOD ? get(it.id) > 0.5 : ladder_on(it.ladder);
+  bool on = it.id != NOD ? dg(it.id) > 0.5 : ladder_on(it.ladder);
   rect(x, y + 50, w, 1, C.line2);
   led(x + 14, y + 25, on);
   text(x + 34, y + 25, fit(L((Tx)it.tx), 20, false, w - 130), 20, false, TL, C.text);
@@ -97,7 +103,7 @@ static void ground_row(float x, float y, float w, const GRow &it) {
     Hit &h = hit(x + w - 66, y + 5, 62, 40);
     toggle(x + w - 60, y + 13, on, nullptr);
     h.a = (int)it.id; h.b = on;
-    h.fn = [](const Hit &h, float, float) { set((D)h.a, h.b ? 0 : 1); };
+    h.fn = [](const Hit &h, float, float) { ds((D)h.a, h.b ? 0 : 1); };
   } else {
     BtnOpt o; o.size = 18; o.id = hid("lad", it.ladder);
     button(x + w - 110, y + 6, 110, 38, L(TX_gs_choose), [](const Hit &h, float, float) { LADDER_POP = LADDER_POP == h.a ? 0 : h.a; }, it.ladder, 0, o);
@@ -124,9 +130,20 @@ static float ground_main(float w) {
   text(tx, y + 62, fit(fmt("%s: %s", L(TX_gs_livery), L(TX_gs_livery_default)), 18, false, w - tx - 40), 18, false, TL, C.text2);
   int n_on = 0, open_doors = 0;
   for (auto &s : SVC) if (svc_on(s)) n_on++;
-  for (D d : {SLD(0), SLD(1), SLD(2), SLD(3), SLD(4), SLD(5), SLD(6)}) if (get(d) > 0.5) open_doors++;
-  struct { const char *s; Col c; } ch[4];
+  for (D d : {SLD(0), SLD(1), SLD(2), SLD(3), SLD(4), SLD(5), SLD(6)}) if (dg(d) > 0.5) open_doors++;
+  struct { const char *s; Col c; } ch[5];
   int nc = 0;
+  // 06/12 GitHub #5: an explicit departure state - "ready for pushback" only with no chocks, doors, power, stairs,
+  // vehicles or covers left; otherwise how many items still hold the aircraft
+  {
+    int hold = open_doors;
+    for (D a : {ANIM("gear_blocks"), ANIM("gpu_present"), ANIM("fuel_tanker_call"), ANIM("catering_call"), ANIM("sensors_caps"), ANIM("engine_caps")})
+      if (get(a) > 0.5) hold++;
+    if (ladder_on(1)) hold++;
+    if (ladder_on(2)) hold++;
+    if (hold == 0) ch[nc++] = {L(TX_gs_p_depart), C.green};
+    else ch[nc++] = {fmt("%s: %d", (lang() == 0 ? "Не готов к буксировке" : lang() == 2 ? "Niegotowy do wypychania" : "Not ready for pushback"), hold), C.amber};
+  }
   ch[nc++] = {fmt("%s: %d", L(TX_gs_c_active), n_on), C.accent};
   ch[nc++] = {fmt("%s: %d", L(TX_gs_c_doors), open_doors), open_doors > 0 ? C.amber : C.green};
   if (get(ANIM("gear_blocks")) > 0.5) ch[nc++] = {L(TX_gs_blocks), C.amber};
@@ -157,7 +174,13 @@ static float ground_main(float w) {
     circle(lx, ly, r, on ? col : C.panel);
     ring(lx, ly, r, 2, col);
     glyph(s.glyph, lx - r * 0.62f, ly - r * 0.62f, r * 1.24f, on ? C.white : col);
-    hit(lx - r - 6, ly - r - 6, 2 * r + 12, 2 * r + 12, svc_hit, si).tip = on ? fmt("%s  \xC2\xB7  %s", L((Tx)s.tx), L(TX_on)) : L((Tx)s.tx);
+    // 06/12 user (native): hover names over active items "rapidly change" - the tip pointed into fmt()'s ring buffer, which
+    // the rest of the frame overwrote before the tooltip was drawn (and a new pointer every frame kept redrawing the EFB).
+    // Own stable buffer per item now.
+    static char tipbuf[17][96];
+    const char *tp = L((Tx)s.tx);
+    if (on) { snprintf(tipbuf[si], sizeof tipbuf[si], "%s  \xC2\xB7  %s", L((Tx)s.tx), L(TX_on)); tp = tipbuf[si]; }
+    hit(lx - r - 6, ly - r - 6, 2 * r + 12, 2 * r + 12, svc_hit, si).tip = tp;
   }
   text(20 + dw / 2, y + dh - 18, L(TX_gs_tap_hint), 15, false, TC, C.text3);
   float px0 = wide ? 40 + dw : 20, py0 = wide ? y : y + dh + 16, pwid = wide ? w - 60 - dw : w - 40;

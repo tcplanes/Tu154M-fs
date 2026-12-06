@@ -4,7 +4,11 @@
 // module's writable \work\ folder; everything else = the package's SASL tree through the asynchronous MSFS file API.
 #ifdef _MSFS_WASM
 #include <MSFS/MSFS.h>
+#ifndef T154_MSFS2020
 #include <MSFS/MSFS_IO.h>
+#else
+typedef int FsIOFile;   // MSFS 2020: no fsIO API - package files are read with stdio (synchronous, see f_step)
+#endif
 #include <cstring>
 #include <cstdint>
 #include <cstdio>
@@ -45,6 +49,9 @@ const char *PRE[] = {"./", "", "/", ".\\", "\\"};   // "./" = package root (the 
 const int NPRE = 5;
 const char *BASE = "html_ui/Pages/VCockpit/Instruments/" T154_INSTR_DIR "/SASL/";
 inline unsigned tok_of(void *ud) { return (unsigned)(uintptr_t)ud; }
+#ifdef T154_MSFS2020
+void f_close() { g_fh = 0; }
+#else
 void f_close() { if (g_fh) { fsIOClose(g_fh); g_fh = 0; } }
 void f_read(FsIOFile f, char *, int, int n, void *ud) {
   if (tok_of(ud) != g_ftok || g_fph != F_READING) return;
@@ -62,6 +69,7 @@ void f_open(FsIOFile f, void *ud) {
   g_fph = F_READING;   // set BEFORE fsIORead: its callback may run inside the call
   if (fsIORead(f, g_fbuf, 0, (int)g_fsize, f_read, ud) != FsIOErr_Success && g_fph == F_READING) g_fph = F_READ_FAIL;
 }
+#endif
 void f_done(bool ok) {
   f_close();
   FileReq r = g_fq.front();
@@ -80,10 +88,24 @@ bool f_step() {
     if (g_ftry >= NPRE) { f_done(false); return true; }
     std::string p = std::string(PRE[g_ftry]) + BASE + g_fq.front().rel;
     g_ftok++;
+#ifdef T154_MSFS2020
+    // 06/12 MSFS 2020 native: stdio on the package VFS, whole file at once (the files are small data / image files)
+    FILE *f = fopen(p.c_str(), "rb");
+    if (!f) { g_ftry++; return true; }
+    fseek(f, 0, SEEK_END); long sz = ftell(f); fseek(f, 0, SEEK_SET);
+    g_fsize = sz > 0 ? (size_t)sz : 0;
+    g_fbuf = (char *)malloc(g_fsize + 1);
+    if (!g_fbuf) { fclose(f); g_fph = F_READ_FAIL; return true; }
+    g_fbuf[g_fsize] = 0;
+    g_fph = fread(g_fbuf, 1, g_fsize, f) == g_fsize ? F_READ_OK : F_READ_FAIL;
+    fclose(f);
+    return true;
+#else
     g_fph = F_OPENING;   // set BEFORE fsIOOpen: its callback may run inside the call
     FsIOFile h = fsIOOpen(p.c_str(), FsIOOpenFlag_RDONLY, f_open, (void *)(uintptr_t)g_ftok);
     if (h == FS_IO_ERROR_FILE && g_fph == F_OPENING) { g_fph = F_IDLE; g_ftry++; }
     return true;
+#endif
   }
   case F_OPEN_FAIL: g_fph = F_IDLE; g_ftry++; return true;
   case F_READ_OK: f_done(true); return true;

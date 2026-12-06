@@ -153,7 +153,7 @@ static void update_out() {
   // Env overrides (tests): T154_PG28, T154_RLO, T154_RHI, T154_RK, T154_RKHI.
   auto envd = [](const char *n, double d) { const char *e = getenv(n); return e ? atof(e) : d; };
   static const double kPG28 = envd("T154_PG28", 0.55), kRLo = envd("T154_RLO", 0.445), kRHi = envd("T154_RHI", 0.33);
-  static const double kRK = envd("T154_RK", 1.3), kRKHi = envd("T154_RKHI", 2.6);
+  static const double kRK = envd("T154_RK", 2.0), kRKHi = envd("T154_RKHI", 3.2);   // 06/12 user ("roll quite sloppy"): booster 1.3 / 2.6 -> 2.0 / 3.2 per s
   // RC-22 (05/12 user: "less sensitive ... more weight, not a paper plane ... more inertia" when hand flying): on top of
   // the X-Plane match, the pilot's yoke (not the ABSU) is softened and smoothed: pitch gain x kFeelP in the air (ground
   // rotation unchanged), roll gain x kFeelR, and a first-order lag on the pilot input (kTauP / kTauR seconds) so the
@@ -162,7 +162,7 @@ static void update_out() {
   // the booster lag + rate limit delayed every correction by ~0.6 s -> overshoot and pilot-induced oscillation. Weight
   // now comes from lower gain, the expo centre and pitch / roll RATE damping (adds stability, no delay); the input lag
   // is only a 0.08 s noise filter.
-  static const double kFeelP = envd("T154_FEEL_P", 0.75), kFeelR = envd("T154_FEEL_R", 0.9);   // RC-24 user: pitch perfect, roll 20 % lighter (0.75 -> 0.9)
+  static const double kFeelP = envd("T154_FEEL_P", 0.75), kFeelR = envd("T154_FEEL_R", 1.2);   // RC-24 user: pitch perfect, roll 20 % lighter (0.75 -> 0.9); 06/12 user: "increase the roll effectiveness, leave the pitch feel" -> 1.2 (+33 %)
   static const double kTauP = envd("T154_TAU_P", 0.08), kTauR = envd("T154_TAU_R", 0.08);
   static double fp = 0, fr = 0;
   // 05/12 user ("pitch on rotation feels very sudden and 0-1 like ... rotation should feel heavy"): the pitch input gets
@@ -209,7 +209,18 @@ static void update_out() {
   const double pfade = std::fmin(1.0, std::fmax(0.0, (ias_k - 60) / 40)) * (1 - std::fmin(1.0, std::fmax(0.0, g_w[1])));
   const double damp_r = clampv(kDampP * pd * pfade, -0.25, 0.25);
   double out_r = clamp1((fr * kRG * kFeelR + G(D_trimmers_int_roll_trim)) * ail_corr - damp_r + ap_r);
-  double out_y = clamp1(pilot(2) + G(D_trimmers_int_yaw_trim) + ap_y);
+  // GitHub #9 (06/12, "rudder still steers the nose gear even with the tiller-only option"): MSFS steers the nose wheel
+  // from the rudder as well as from its steering (tiller) axis; X-Plane's nosewheel.lua steers from the tiller only when
+  // EFB "Separate tiller axis" (have_pedals = 1) and the 63 deg selector (turn_sel = 1) are set. Then, on the ground below
+  // 30 kt, the pedals' part of the rudder is faded out (back in by 50 kt), so only the MSFS tiller axis turns the wheel.
+  // The cockpit pedals still animate from the raw input (T154_YOKE_IN_Z). 10 deg mode (takeoff / landing): unchanged.
+  static double ped_w = 1;
+  {
+    const bool tiller_only = G(D_have_pedals) == 1 && G(D_switchers_nosewheel_turn_sel) == 1 && on_gnd() > 0.5;
+    const double want_w = tiller_only ? std::fmin(1.0, std::fmax(0.0, (ias_k - 30) / 20)) : 1.0;
+    ped_w += clampv(want_w - ped_w, -2 * passed, 2 * passed);
+  }
+  double out_y = clamp1(pilot(2) * ped_w + G(D_trimmers_int_yaw_trim) + ap_y);
   const double ias_kmh = ias_kt() * 1.852;
   // 03/12 eve (user: still "too quick to react"): slower booster + a rate limit (a hydraulic actuator moves at a finite
   // speed). Time constant ~0.24 s pitch at low speed (0.4 s at 900 km/h), 0.25 s roll, 0.2 s rudder; full travel
@@ -222,7 +233,7 @@ static void update_out() {
   // full pull (keyboard / button / quick yoke) still lifts the nose wheel progressively. Env T154_ROT_RATE.
   static const double kRotRate = envd("T154_ROT_RATE", 0.8);
   const double prate = (on_gnd() > 0.5 && ias_k > 60) ? kRotRate : 1.45;   // air unchanged (a slower rate limit = more PIO)
-  const double rate[3] = {prate, 1.7, 1.45};   // YOKE units per second
+  const double rate[3] = {prate, 2.3, 1.45};   // 06/12: roll rate limit 1.7 -> 2.3 (roll effectiveness)   // YOKE units per second
   const double want[3] = {out_p, out_r, out_y};
   for (int a = 0; a < 3; a++) {
     if (!(g_act[a] == g_act[a]) || lag == 0) g_act[a] = want[a];   // first frame / intercept change / lag off: no lag

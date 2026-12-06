@@ -150,15 +150,39 @@ double f_throttle_hw(int i) { return (i >= 0 && i < 3) ? gHW[i] : 0; }
 void f_throttle_hw_set(int i, double v) { if (i >= 0 && i < 3) gHW[i] = clampd(v, 0, 1); }
 double f_throttle_all(int) { return (gHW[0] + gHW[1] + gHW[2]) / 3; }
 void f_throttle_all_set(int, double v) { for (double &h : gHW) h = clampd(v, 0, 1); }
+// 06/12 GitHub #7 (N1 at full throttle fell from 90 to 82-85 in the climb, X-Plane holds it): MSFS turns the lever into a
+// CORRECTED N1 command, so the real N1 = corrected x sqrt(theta total) drops as the air gets colder with height. X-Plane
+// keeps the real N1 for a lever position. The forward lever is raised so that the corrected command is divided by that
+// ratio (read back from MSFS: real / corrected N1, filtered). Command model of engines.cfg: low_idle_n1 22, high_n1 100,
+// mach_influence_on_n1 10 (corrected = 22 + 78 x lever + 10 x Mach). Same for the 2024, 2020 and native builds.
+AV ENG_N1{"TURB ENG N1", "percent"}, ENG_CN1{"TURB ENG CORRECTED N1", "percent"}, MACH{"AIRSPEED MACH", "mach"};
+double gN1Ratio[3] = {1, 1, 1}, gN1RatioT[3] = {-1, -1, -1};
+double gThrCmd[3] = {-1, -1, -1}, gThrLev[3] = {0, 0, 0};   // last core command and the MSFS lever sent for it
+double n1_lapse_lever(int i, double lev) {   // lev 0..1 forward -> MSFS lever 0..1 holding the real N1
+  const double t = run_time(), n1 = ENG_N1.get(i + 1), cn1 = ENG_CN1.get(i + 1);
+  const double dt = gN1RatioT[i] < 0 ? 0 : clampd(t - gN1RatioT[i], 0, 0.5);
+  gN1RatioT[i] = t;
+  if (cn1 > 30 && n1 > 15) {
+    const double r = clampd(n1 / cn1, 0.7, 1.15);
+    gN1Ratio[i] += (r - gN1Ratio[i]) * clampd(dt / 2.0, 0, 1);   // 2 s filter: spool transients do not chase the lever
+  } else gN1Ratio[i] = 1;   // engine stopped / starting: plain lever
+  const double m = 10 * clampd(MACH.get(), 0, 1);
+  const double want = (22 + 78 * lev + m) / gN1Ratio[i];
+  return clampd((want - 22 - m) / 78, 0, 1);
+}
 double f_throttle(int i) {
   double v = THR_LEVER.get(i + 1);
+  // the lever this module wrote (lapse-raised, #7) reads back as the command it came from
+  if (i >= 0 && i < 3 && gThrCmd[i] >= 0 && std::fabs(v - gThrLev[i]) < 0.6) return gThrCmd[i];
   if (v < 0) return REV_IDLE + (1 - REV_IDLE) * -v / 100;   // 04/12: reverse lever 0..-100 % (min_throttle_limit -1.0)
   return THR_IDLE + (1 - THR_IDLE) * v / 100;
 }
 void f_throttle_set(int i, double x) {
   if (i < 0 || i > 2) return;
   double pm = sim("sim/flightmodel/engine/ENGN_propmode", i);
-  double lever = (pm == 3 && i != 1) ? -100 * clampd((x - REV_IDLE) / (1 - REV_IDLE), 0, 1) : 100 * clampd((x - THR_IDLE) / (1 - THR_IDLE), 0, 1);
+  double lever = (pm == 3 && i != 1) ? -100 * clampd((x - REV_IDLE) / (1 - REV_IDLE), 0, 1)
+                                     : 100 * n1_lapse_lever(i, clampd((x - THR_IDLE) / (1 - THR_IDLE), 0, 1));
+  gThrCmd[i] = x; gThrLev[i] = lever;
   if (!gThrSent.same(i, lever)) THR_LEVER.set(lever, i + 1);
 }
 
@@ -216,9 +240,37 @@ void f_apu_switch_set(int, double v) {
 double f_battery_get(int) { return gBattery; }
 void f_battery_set(int, double v) { gBattery = v; double b = v != 0 ? 1 : 0; if (!gBatSent.same(0, b)) kev("MASTER_BATTERY_SET", b); }
 
+// ---- X-Plane split COM frequency (06/12 user: "cannot tune frequencies", UKF N2 showed "0.000"): X-Plane
+// comN[_standby]_frequency_Mhz = the MHz PART and _khz = the kHz PART (0..999). The kontur VHF script (xt/t154_radio)
+// writes vhfnew MHz / kHz into them every frame; the old map took _khz as the whole frequency -> COM2_RADIO_SET_HZ with
+// 0..975 kHz, MSFS COM2 = 0. Composed here with the other part (the value just sent while MSFS catches up), change-only,
+// re-sent every 2 s while MSFS holds something else. k: 0 COM1, 1 COM2, 2 COM1 standby, 3 COM2 standby.
+AV COM_ACT{"COM ACTIVE FREQUENCY", "kHz"}, COM_SBY{"COM STANDBY FREQUENCY", "kHz"};
+struct ComPend { double v = 0, t = -9, sent = -9; } gComP[4];
+double com_read(int k) { return (k < 2 ? COM_ACT : COM_SBY).get(k % 2 + 1); }
+double com_full(int k) { const ComPend &p = gComP[k]; return run_time() - p.t < 0.6 ? p.v : com_read(k); }
+double com_mhz_part(double f) { return std::floor(f / 1000 + 1e-6); }
+double com_khz_part(double f) { return std::floor(f - com_mhz_part(f) * 1000 + 0.5); }
+void com_send(int k, double full) {
+  full = std::floor(full + 0.5);
+  if (full < 118000 || full > 136995) return;   // X-Plane "radio off" (0) and out-of-band values are not sent
+  ComPend &p = gComP[k];
+  const double t = run_time();
+  const bool changed = std::fabs(full - p.v) > 0.5;
+  p.v = full; p.t = t;
+  if (!changed && (t - p.sent < 2 || std::fabs(com_read(k) - full) < 1)) return;
+  p.sent = t;
+  static const char *const EVN[4] = {"COM_RADIO_SET_HZ", "COM2_RADIO_SET_HZ", "COM_STBY_RADIO_SET_HZ", "COM2_STBY_RADIO_SET_HZ"};
+  kev(EVN[k], full * 1000);
+}
+#define COM_SPLIT(nm, k)   double f_##nm##_mhz(int) { return com_mhz_part(com_full(k)); }   double f_##nm##_khz(int) { return com_khz_part(com_full(k)); }   void f_##nm##_mhz_set(int, double v) { com_send(k, std::floor(v + 1e-6) * 1000 + com_khz_part(com_full(k))); }   void f_##nm##_khz_set(int, double v) { com_send(k, com_mhz_part(com_full(k)) * 1000 + std::floor(v + 0.5)); }
+COM_SPLIT(com1, 0) COM_SPLIT(com2, 1) COM_SPLIT(com1s, 2) COM_SPLIT(com2s, 3)
+#undef COM_SPLIT
+
 // ---- engine running (efb "Ready" start): request light-off on a dead engine, stop a burning one -----------------------
 AV COMB{"GENERAL ENG COMBUSTION", "bool"}, N2{"TURB ENG N2", "percent"};
-struct EngW { bool want = false, crank = false, ign = false; double since = 0, litT = -1; } ENGW[3];
+struct EngW { bool want = false, crank = false, ign = false, fromStart = false; double since = 0, litT = -1, reheld = -9, ignT = -9, waitT = -9; } ENGW[3];
+AV STARTER_ACT{"GENERAL ENG STARTER ACTIVE", "bool"};
 double gEngT = -9;
 double f_eng_running(int i) { return COMB.get(i + 1); }
 void f_eng_running_set(int i, double v) {
@@ -226,7 +278,7 @@ void f_eng_running_set(int i, double v) {
   bool lit = COMB.get(i + 1) > 0.5;
   EngW &e = ENGW[i];
   double t = run_time();
-  if (v > 0.5 && !lit) { if (!e.want) { e.want = true; e.since = t; } }
+  if (v > 0.5 && !lit) { if (!e.want) { e.want = true; e.since = t; e.fromStart = false; } }
   else if (v < 0.5 && lit && e.litT >= 0 && t - e.litT > 3) { e.want = false; COMB.set(0, i + 1); }
 }
 void eng_tick() {
@@ -239,19 +291,37 @@ void eng_tick() {
     bool burning = COMB.get(i + 1) > 0.5;
     if (burning && !e.want) { if (e.litT < 0) e.litT = t; } else if (!burning) e.litT = -1;
     if (e.want && t - e.since > 90) e.want = false;   // no light-off in 90 s: give up
+    if (!e.want && e.ign) {   // light-off request dropped before it ran: igniters back to the start panel setting
+      e.ign = false;
+      if (sim("sim/cockpit2/engine/actuators/igniter_on", i) < 0.5) { char ev[40]; snprintf(ev, sizeof ev, "TURBINE_IGNITION_SWITCH_SET%d", i + 1); kev(ev, 0); }
+    }
     if (e.want) {
       double n2 = N2.get(i + 1);
-      if (n2 >= 45 && burning) { e.want = false; if (e.litT < 0) e.litT = t; e.ign = false; }
+      if (n2 >= 45 && burning) {
+        e.want = false; if (e.litT < 0) e.litT = t;
+        // igniters back off if the start panel has them off (it cuts them 35 s into its sequence)
+        if (e.ign && sim("sim/cockpit2/engine/actuators/igniter_on", i) < 0.5) { char ev[40]; snprintf(ev, sizeof ev, "TURBINE_IGNITION_SWITCH_SET%d", i + 1); kev(ev, 0); }
+        e.ign = false;
+      }
       else {
         crank = true;
         // 05/12 user (MSFS 2020: engines do not start): packages before RC-21 have an electrical system MSFS 2020 cannot read,
         // so the starter has no power and N2 stays at 0 - after 5 s of cranking without rotation, light the engine directly
         bool dead2020 = !burning && n2 < 5 && t - e.since > 5 && !strcmp(sim_label(), "MSFS 2020");
+        // 06/12 user ("only if after some time of motoring you introduce fuel": N1 to 0, later straight to operating
+        // power): the start panel cuts the igniters 35 s into its sequence, MSFS then cannot light by itself, and a
+        // combustion write restarts its rotation from 0 and races it to idle. Light-off = igniters ON (re-sent every
+        // second) and MSFS lights the cranking engine itself; combustion is forced only if it has not lit after 6 s.
         if ((n2 >= 21 || dead2020) && !burning) {
-          if (!e.ign) { e.ign = true; char ev[40]; snprintf(ev, sizeof ev, "TURBINE_IGNITION_SWITCH_SET%d", i + 1); kev(ev, 2); }
-          COMB.set(1, i + 1);
+          if (!e.ign) { e.ign = true; e.waitT = t; e.ignT = -9; }
+          if (t - e.ignT >= 1) { e.ignT = t; char ev[40]; snprintf(ev, sizeof ev, "TURBINE_IGNITION_SWITCH_SET%d", i + 1); kev(ev, 2); }
+          if (dead2020 || t - e.waitT > 6) COMB.set(1, i + 1);
         }
       }
+    }
+    // 06/12: the start panel ends its sequence (starter_cmd END) while this light-off still cranks: hold the starter
+    if (crank && e.crank && STARTER_ACT.get(i + 1) < 0.5 && t - e.reheld > 1) {
+      e.reheld = t; char ev[40]; snprintf(ev, sizeof ev, "SET_STARTER%d_HELD", i + 1); kev(ev, 1);
     }
     if (crank != e.crank) {
       e.crank = crank;
@@ -261,6 +331,34 @@ void eng_tick() {
     }
   }
 }
+
+// ---- N1 / N2 through the light-off (06/12 user, MSFS 2024 native: "N1 getting back to 0 ... the engine in the end starts,
+// so it is a matter of the N1/N2 reading on the engineer panel"). When combustion starts on a cranking engine MSFS
+// restarts its rotation from 0 and spins it up again. Every module reads these: from the light-off on, the reading keeps
+// the value it had on the starter and keeps rising at a start pace (0.6 %/s) until MSFS passes it (or 60 s).
+AV N1A{"TURB ENG N1", "percent"};
+struct EngCont { double pre = 0, hold = 0, t0 = -9, tl = -9; bool lit = false; };
+EngCont gN1C[3], gN2C[3];
+double eng_cont(EngCont &h, double raw, int i) {
+  const double t = run_time();
+  const bool burning = COMB.get(i + 1) > 0.5;
+  if (t != h.tl) {
+    const double dt = h.tl < 0 ? 0 : std::fmin(0.5, std::fmax(0.0, t - h.tl));
+    h.tl = t;
+    if (!burning) { h.pre = raw; h.hold = 0; h.lit = false; }
+    else {
+      if (!h.lit) { h.lit = true; h.t0 = t; }
+      if (h.hold == 0 && t - h.t0 < 8 && h.pre > 5 && raw < h.pre - 1.5) h.hold = h.pre;   // the MSFS restart drop
+      if (h.hold > 0) {
+        h.hold += 0.6 * dt;
+        if (raw >= h.hold || t - h.t0 > 60) h.hold = 0;
+      }
+    }
+  }
+  return h.hold > 0 ? std::fmax(raw, h.hold) : raw;
+}
+double f_n1(int i) { if (i < 0 || i > 2) return 0; return eng_cont(gN1C[i], N1A.get(i + 1), i); }
+double f_n2(int i) { if (i < 0 || i > 2) return 0; return eng_cont(gN2C[i], N2.get(i + 1), i); }
 
 // ---- fuel tanks (X-Plane m_fuel[0..5] kg <-> MSFS legacy tanks, gallons at 6.7 lb) ------------------------------------
 const double KG_PER_GAL = 6.7 * 0.45359237;
@@ -314,6 +412,21 @@ void gear_tick() {
 double f_on_ground(int i) { return ON_GND.get(i); }
 double f_steer(int i) { return i != 0 ? 0 : STEER.get() * 63; }
 void f_steer_set(int, double) {}   // X-Plane output; MSFS steers itself
+// 06/12 user: "always possible to use maximum steering angle ... even when I set NWS steering limit to 10 degrees" - the
+// nosewheel module limit (10 / 63 deg x HS2 pressure, 0 unpowered) was only written to a constant row. MSFS steers itself
+// (pedals, tiller axis), so the limit goes to NOSEWHEEL MAX STEERING ANGLE (+ the K event), change-only. While the MSFS
+// pushback tug is attached (PUSHBACK STATE < 3) the full 63 deg stay free so the tug can turn the aircraft.
+AV NW_MAX{"NOSEWHEEL MAX STEERING ANGLE", "degrees"}, PUSHBACK{"PUSHBACK STATE", "enum"};
+double gNwLimit = 63; Sent sNwLimit;
+double f_nws_limit(int) { return gNwLimit; }
+void f_nws_limit_set(int, double v) {
+  gNwLimit = v;
+  if (PUSHBACK.get() < 3) v = 63;
+  v = std::floor(v * 10 + 0.5) / 10;
+  if (sNwLimit.same(0, v)) return;
+  NW_MAX.set(v);
+  kev("NOSE_WHEEL_STEERING_LIMIT_SET", std::floor(v / 180 * 16383 + 0.5));
+}
 
 // ---- flaps / slats / stab: MSFS handle index 0 clean, 1 slats, 2 = 15, 3 = 28, 4 = 36, 5 = 45 --------------------------
 AV FLAP_IDX{"FLAPS HANDLE INDEX", "number"}, FLAP_L{"TRAILING EDGE FLAPS LEFT ANGLE", "degrees"}, FLAP_R{"TRAILING EDGE FLAPS RIGHT ANGLE", "degrees"};
@@ -479,7 +592,11 @@ void fuel_cut_tick() {
     // ENG-3b: also a light-off (combustion 0 -> 1) while still starved (fire valve shut, pump failed, fuel-in 0, RT-12
     // stop) is put out again: X-Plane never lights a starved engine. The cold & dark start clears the failure at N2 16 %
     // (start_logic fuel-in) before MSFS lights, so it is not affected; the EFB "Ready" light-off helper is exempt.
-    if (cut && lit && !ENGW[i].want && (!gCut[i] || !gLit[i])) { COMB.set(0, i + 1); lit = false; }
+    // 06/12 user (native: start loop, N1 back to 0): a light-off while the start panel cranks this engine with the stop
+    // lever (partly) open is never put out (the native A:var write drops the rotation to 0 and the crank starts over).
+    static const D kApdW[3] = {D_start_apd_working_1, D_start_apd_working_2, D_start_apd_working_3};
+    const bool cranking = get(kApdW[i]) == 1 && sim("sim/cockpit2/engine/actuators/mixture_ratio", i) > 0.05;
+    if (cut && lit && !ENGW[i].want && !cranking && (!gCut[i] || !gLit[i])) { COMB.set(0, i + 1); lit = false; }
     gCut[i] = cut;
     gLit[i] = lit;
   }
@@ -507,13 +624,17 @@ struct Reg {
     sim_fn("throttle", f_throttle, f_throttle_set); sim_fn("rev_deploy", f_rev_deploy, f_rev_deploy_set);
     sim_fn("apu_running", f_apu_running); sim_fn("apu_switch", f_apu_switch_get, f_apu_switch_set);
     sim_fn("battery", f_battery_get, f_battery_set);
-    sim_fn("eng_running", f_eng_running, f_eng_running_set);
+    sim_fn("eng_running", f_eng_running, f_eng_running_set); sim_fn("n1", f_n1); sim_fn("n2", f_n2);
     sim_fn("fuel_tanks", f_fuel_tanks, f_fuel_tanks_set); sim_fn("fuel_total", f_fuel_total);
     sim_fn("fuel_tank_1", f_fuel_tank_1, f_fuel_tank_1_set); sim_fn("fuel_tank_2", f_fuel_tank_2, f_fuel_tank_2_set);
     sim_fn("fuel_tank_3", f_fuel_tank_3, f_fuel_tank_3_set);
     sim_fn("stations", f_stations, f_stations_set); sim_fn("payload", f_payload, f_payload_set);
     sim_fn("cg_offset_z", f_cg_offset_z);
-    sim_fn("gear_deploy", f_gear_deploy, f_gear_deploy_set); sim_fn("on_ground", f_on_ground); sim_fn("steer", f_steer, f_steer_set);
+    sim_fn("gear_deploy", f_gear_deploy, f_gear_deploy_set); sim_fn("on_ground", f_on_ground); sim_fn("steer", f_steer, f_steer_set); sim_fn("nws_limit", f_nws_limit, f_nws_limit_set);
+    sim_fn("com1_mhz", f_com1_mhz, f_com1_mhz_set); sim_fn("com1_khz", f_com1_khz, f_com1_khz_set);
+    sim_fn("com2_mhz", f_com2_mhz, f_com2_mhz_set); sim_fn("com2_khz", f_com2_khz, f_com2_khz_set);
+    sim_fn("com1s_mhz", f_com1s_mhz, f_com1s_mhz_set); sim_fn("com1s_khz", f_com1s_khz, f_com1s_khz_set);
+    sim_fn("com2s_mhz", f_com2s_mhz, f_com2s_mhz_set); sim_fn("com2s_khz", f_com2s_khz, f_com2s_khz_set);
     sim_fn("flaps_req", f_flaps_req, f_flaps_req_set);
     sim_fn("flap_deg_l", f_flap_deg_l, f_flap_deg_l_set); sim_fn("flap_deg_r", f_flap_deg_r, f_flap_deg_r_set);
     sim_fn("flap2_deg_l", f_flap_deg_l, f_flap2_set); sim_fn("flap2_deg_r", f_flap_deg_r, f_flap2_set);
@@ -606,5 +727,22 @@ void tcas_traffic(const Traffic *t, int n) {
 void sim_frame_end() { gear_tick(); eng_tick(); fuel_cut_tick(); }
 // 05/12: the EFB light-off helper (eng_tick) holds this starter - the start_logic starter watchdog leaves it alone
 bool efb_engine_cranking(int i) { return i >= 0 && i < 3 && ENGW[i].crank; }
+// 06/12 user (all versions: "engines can only be started if the stop lever is opened straight after the starter
+// ignition ... opened later, N1 jumped back to 0 and the engine cannot be started"): MSFS decided the light-off itself and
+// the start panel dropped the starter after its 56 s sequence whether the engine had caught or not. X-Plane lights the
+// engine when the start panel lets fuel in (start_logic); the module now does the same through the light-off helper above:
+// crank on, ignition + combustion at N2 21 %, starter held until N2 45 % with the engine burning (max 90 s).
+// on = start panel running with fuel in; off cancels a light-off that has not caught (and puts a starved one out).
+void start_light_request(int i, bool on, bool starved) {
+  if (i < 0 || i > 2) return;
+  EngW &e = ENGW[i];
+  const bool lit = COMB.get(i + 1) > 0.5;
+  if (on) { if (!e.want && !lit) { e.want = true; e.since = run_time(); e.fromStart = true; } return; }
+  if (!e.want || !e.fromStart) return;
+  if (starved) { e.want = false; if (lit) COMB.set(0, i + 1); return; }
+  if (!lit) e.want = false;
+}
 
+// GitHub #9 (06/12): MSFS steering (tiller) axis -1..1 for the cockpit tiller (X-Plane joy_mapped_axis_value[37])
+double steer_input() { double v = STEER.get(); return v == v ? v : 0; }
 }  // namespace t154

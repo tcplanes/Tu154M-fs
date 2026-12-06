@@ -144,6 +144,12 @@ static void wr(Res &r, double v) {
     double kv = v * s->kk + s->ko;
     // COORD 03/12: XPNDR_SET takes BCD16 (0x7421 = squawk 7421); a decimal value arrived as garbage (7421 -> 1475)
     if (r.kev == "XPNDR_SET") { int d = (int)(kv + 0.5), b = 0; for (int sh = 0; sh < 16; sh += 4) { b |= (d % 10) << sh; d /= 10; } kv = b; }
+    // GitHub #9 (06/12): ADF_COMPLETE_SET / ADF2_COMPLETE_SET take Frequency BCD32 encoded Hz (345 kHz = 0x00345000)
+    if (r.kev == "ADF_COMPLETE_SET" || r.kev == "ADF2_COMPLETE_SET") {
+      long long d = (long long)(kv * 1000 + 0.5), b = 0;
+      for (int sh = 0; sh < 32 && d > 0; sh += 4) { b |= (d % 10) << sh; d /= 10; }
+      kv = (double)b;
+    }
     if (s->kidx > 0) snprintf(code, sizeof code, "%.9g %d (>K:2:%s)", kv, s->kidx, r.kev.c_str());
     else snprintf(code, sizeof code, "%.9g (>K:%s)", kv, r.kev.c_str());
     plat::calc(code);

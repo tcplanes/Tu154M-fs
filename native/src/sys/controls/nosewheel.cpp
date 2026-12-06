@@ -1,8 +1,8 @@
 // Tu-154M native: port of xp154 Custom Module/controls/nosewheel.lua (component 5 of `controls`).
 // Nose wheel steering: power (27 V + switch + HS2 pressure), 10 / 63 deg selector, tiller (with pedals) or yaw axis,
 // steering-power lamp and tiller animation; sim/flight_controls/nwheel_steer_toggle handler (consumed).
-// MSFS: Tug plugin does not exist (bp/connected = bp/started = 0). acf_nw_steerdeg1/2 are constant rows in the
-// sim map, so the steering angle limit written this frame is kept here (xp154 reads back its own write).
+// MSFS: Tug plugin does not exist (bp/connected = bp/started = 0). acf_nw_steerdeg1 = fn nws_limit (06/12: sets the
+// MSFS NOSEWHEEL MAX STEERING ANGLE); acf_nw_steerdeg2 stays a constant row.
 #include "../../core/t154.h"
 #include "af_util.h"
 
@@ -33,7 +33,6 @@ static void update() {
     wa1 = pbStart * 63;
   }
   sim_set("sim/aircraft/gear/acf_nw_steerdeg1", wa1);
-  sim_set("sim/aircraft/gear/acf_nw_steerdeg2", wa1);
 
   const bool pedals = get(D_have_pedals) == 1;
   double tiller;

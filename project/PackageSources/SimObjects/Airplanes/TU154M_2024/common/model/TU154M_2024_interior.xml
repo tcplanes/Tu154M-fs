@@ -1997,13 +1997,13 @@
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_date_one  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_eng_msrp_date_one</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_date_one, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_date_one, number) -16.99998521 - 34.99998568 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_date_ten  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_eng_msrp_date_ten</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_date_ten, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_date_ten, number) -16.99998521 - 34.99998568 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_main_switch  [-2..3] -> 0..100 -->
@@ -2027,13 +2027,13 @@
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_month_one  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_eng_msrp_month_one</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_month_one, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_month_one, number) -16.99998521 - 34.99998568 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_month_ten  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_eng_msrp_month_ten</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_month_ten, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_month_ten, number) -16.99998521 - 34.99998568 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_night_day  [-2..3] -> 0..100 -->
@@ -2045,31 +2045,31 @@
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_route_hun  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_eng_msrp_route_hun</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_route_hun, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_route_hun, number) -16.99998521 - 34.99998568 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_route_one  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_eng_msrp_route_one</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_route_one, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_route_one, number) -16.99998521 - 34.99998568 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_route_ten  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_eng_msrp_route_ten</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_route_ten, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_route_ten, number) -16.99998521 - 34.99998568 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_year_one  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_eng_msrp_year_one</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_year_one, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_year_one, number) -16.99998521 - 34.99998568 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/eng/msrp_year_ten  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_eng_msrp_year_ten</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_year_ten, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_eng_msrp_year_ten, number) -16.99998521 - 34.99998568 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/eng/pts250_mode  [-2..3] -> 0..100 -->
@@ -2495,13 +2495,13 @@
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_1_hundr_left  [-1..4] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_ovhd_ark_1_hundr_left</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_1_hundr_left, number) -1 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_1_hundr_left, number) -26.49576823 - 55.99152607 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_1_hundr_right  [-1..4] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_ovhd_ark_1_hundr_right</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_1_hundr_right, number) -1 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_1_hundr_right, number) -26.49576823 - 55.99152607 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_1_mode  [-6..9] -> 0..100 -->
@@ -2513,13 +2513,13 @@
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_1_ones_left  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_ovhd_ark_1_ones_left</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_1_ones_left, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_1_ones_left, number) -16.99999329 - 34.99999 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_1_ones_right  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_ovhd_ark_1_ones_right</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_1_ones_right, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_1_ones_right, number) -16.99999329 - 34.99999 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_2_channel  [-2..3] -> 0..100 -->
@@ -2531,13 +2531,13 @@
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_2_hundr_left  [-1..4] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_ovhd_ark_2_hundr_left</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_2_hundr_left, number) -1 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_2_hundr_left, number) -26.49576823 - 55.99152607 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_2_hundr_right  [-1..4] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_ovhd_ark_2_hundr_right</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_2_hundr_right, number) -1 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_2_hundr_right, number) -26.49576823 - 55.99152607 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_2_mode  [-6..9] -> 0..100 -->
@@ -2549,13 +2549,13 @@
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_2_ones_left  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_ovhd_ark_2_ones_left</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_2_ones_left, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_2_ones_left, number) -16.99999329 - 34.99999 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/ovhd/ark_2_ones_right  [-2..3] -> 0..100 -->
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_ovhd_ark_2_ones_right</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_2_ones_right, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_ovhd_ark_2_ones_right, number) -16.99999329 - 34.99999 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<!-- swanim/tu154b2/custom/switchers/ovhd/arm406  [-2..3] -> 0..100 -->
@@ -31417,74 +31417,74 @@
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m883" Node="tu154_cockpit_m883_clk">
 			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftDrag+WheelUp+WheelDown+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle+RightSingle+WheelUp+WheelDown+Leave</IMDefault></IMMouseFlagsInstances>
 				<IMTooltipsInstances><IMDefault><TooltipID>eng msrp route one</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_one, number) 1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_route_one, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_one, number) -1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_route_one, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_one, number) (M:RelativeY) -110 * + -50 max 60 min (&gt;L:T154_switchers_eng_msrp_route_one, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_one, number) near (&gt;L:T154_switchers_eng_msrp_route_one, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == (M:Event) 'LeftSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_route_one, number) near 11 + 10 % (&gt;L:T154_switchers_eng_msrp_route_one, number) quit } (M:Event) 'WheelDown' scmi 0 == (M:Event) 'RightSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_route_one, number) near 19 + 10 % (&gt;L:T154_switchers_eng_msrp_route_one, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m884" Node="tu154_cockpit_m884_clk">
 			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftDrag+WheelUp+WheelDown+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle+RightSingle+WheelUp+WheelDown+Leave</IMDefault></IMMouseFlagsInstances>
 				<IMTooltipsInstances><IMDefault><TooltipID>eng msrp route ten</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_ten, number) 1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_route_ten, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_ten, number) -1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_route_ten, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_ten, number) (M:RelativeY) -110 * + -50 max 60 min (&gt;L:T154_switchers_eng_msrp_route_ten, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_ten, number) near (&gt;L:T154_switchers_eng_msrp_route_ten, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == (M:Event) 'LeftSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_route_ten, number) near 11 + 10 % (&gt;L:T154_switchers_eng_msrp_route_ten, number) quit } (M:Event) 'WheelDown' scmi 0 == (M:Event) 'RightSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_route_ten, number) near 19 + 10 % (&gt;L:T154_switchers_eng_msrp_route_ten, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m885" Node="tu154_cockpit_m885_clk">
 			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftDrag+WheelUp+WheelDown+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle+RightSingle+WheelUp+WheelDown+Leave</IMDefault></IMMouseFlagsInstances>
 				<IMTooltipsInstances><IMDefault><TooltipID>eng msrp route hun</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_hun, number) 1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_route_hun, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_hun, number) -1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_route_hun, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_hun, number) (M:RelativeY) -110 * + -50 max 60 min (&gt;L:T154_switchers_eng_msrp_route_hun, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_eng_msrp_route_hun, number) near (&gt;L:T154_switchers_eng_msrp_route_hun, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == (M:Event) 'LeftSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_route_hun, number) near 11 + 10 % (&gt;L:T154_switchers_eng_msrp_route_hun, number) quit } (M:Event) 'WheelDown' scmi 0 == (M:Event) 'RightSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_route_hun, number) near 19 + 10 % (&gt;L:T154_switchers_eng_msrp_route_hun, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m886" Node="tu154_cockpit_m886_clk">
 			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftDrag+WheelUp+WheelDown+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle+RightSingle+WheelUp+WheelDown+Leave</IMDefault></IMMouseFlagsInstances>
 				<IMTooltipsInstances><IMDefault><TooltipID>eng msrp year one</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_eng_msrp_year_one, number) 1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_year_one, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_eng_msrp_year_one, number) -1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_year_one, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_eng_msrp_year_one, number) (M:RelativeY) -110 * + -50 max 60 min (&gt;L:T154_switchers_eng_msrp_year_one, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_eng_msrp_year_one, number) near (&gt;L:T154_switchers_eng_msrp_year_one, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == (M:Event) 'LeftSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_year_one, number) near 11 + 10 % (&gt;L:T154_switchers_eng_msrp_year_one, number) quit } (M:Event) 'WheelDown' scmi 0 == (M:Event) 'RightSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_year_one, number) near 19 + 10 % (&gt;L:T154_switchers_eng_msrp_year_one, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m887" Node="tu154_cockpit_m887_clk">
 			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftDrag+WheelUp+WheelDown+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle+RightSingle+WheelUp+WheelDown+Leave</IMDefault></IMMouseFlagsInstances>
 				<IMTooltipsInstances><IMDefault><TooltipID>eng msrp year ten</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_eng_msrp_year_ten, number) 1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_year_ten, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_eng_msrp_year_ten, number) -1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_year_ten, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_eng_msrp_year_ten, number) (M:RelativeY) -110 * + -50 max 60 min (&gt;L:T154_switchers_eng_msrp_year_ten, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_eng_msrp_year_ten, number) near (&gt;L:T154_switchers_eng_msrp_year_ten, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == (M:Event) 'LeftSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_year_ten, number) near 11 + 10 % (&gt;L:T154_switchers_eng_msrp_year_ten, number) quit } (M:Event) 'WheelDown' scmi 0 == (M:Event) 'RightSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_year_ten, number) near 19 + 10 % (&gt;L:T154_switchers_eng_msrp_year_ten, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m888" Node="tu154_cockpit_m888_clk">
 			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftDrag+WheelUp+WheelDown+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle+RightSingle+WheelUp+WheelDown+Leave</IMDefault></IMMouseFlagsInstances>
 				<IMTooltipsInstances><IMDefault><TooltipID>eng msrp month one</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_eng_msrp_month_one, number) 1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_month_one, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_eng_msrp_month_one, number) -1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_month_one, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_eng_msrp_month_one, number) (M:RelativeY) -110 * + -50 max 60 min (&gt;L:T154_switchers_eng_msrp_month_one, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_eng_msrp_month_one, number) near (&gt;L:T154_switchers_eng_msrp_month_one, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == (M:Event) 'LeftSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_month_one, number) near 11 + 10 % (&gt;L:T154_switchers_eng_msrp_month_one, number) quit } (M:Event) 'WheelDown' scmi 0 == (M:Event) 'RightSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_month_one, number) near 19 + 10 % (&gt;L:T154_switchers_eng_msrp_month_one, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m889" Node="tu154_cockpit_m889_clk">
 			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftDrag+WheelUp+WheelDown+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle+RightSingle+WheelUp+WheelDown+Leave</IMDefault></IMMouseFlagsInstances>
 				<IMTooltipsInstances><IMDefault><TooltipID>eng msrp month ten</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_eng_msrp_month_ten, number) 1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_month_ten, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_eng_msrp_month_ten, number) -1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_month_ten, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_eng_msrp_month_ten, number) (M:RelativeY) -110 * + -50 max 60 min (&gt;L:T154_switchers_eng_msrp_month_ten, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_eng_msrp_month_ten, number) near (&gt;L:T154_switchers_eng_msrp_month_ten, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == (M:Event) 'LeftSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_month_ten, number) near 11 + 10 % (&gt;L:T154_switchers_eng_msrp_month_ten, number) quit } (M:Event) 'WheelDown' scmi 0 == (M:Event) 'RightSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_month_ten, number) near 19 + 10 % (&gt;L:T154_switchers_eng_msrp_month_ten, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m890" Node="tu154_cockpit_m890_clk">
 			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftDrag+WheelUp+WheelDown+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle+RightSingle+WheelUp+WheelDown+Leave</IMDefault></IMMouseFlagsInstances>
 				<IMTooltipsInstances><IMDefault><TooltipID>eng msrp date one</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_eng_msrp_date_one, number) 1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_date_one, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_eng_msrp_date_one, number) -1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_date_one, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_eng_msrp_date_one, number) (M:RelativeY) -110 * + -50 max 60 min (&gt;L:T154_switchers_eng_msrp_date_one, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_eng_msrp_date_one, number) near (&gt;L:T154_switchers_eng_msrp_date_one, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == (M:Event) 'LeftSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_date_one, number) near 11 + 10 % (&gt;L:T154_switchers_eng_msrp_date_one, number) quit } (M:Event) 'WheelDown' scmi 0 == (M:Event) 'RightSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_date_one, number) near 19 + 10 % (&gt;L:T154_switchers_eng_msrp_date_one, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m891" Node="tu154_cockpit_m891_clk">
 			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftDrag+WheelUp+WheelDown+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle+RightSingle+WheelUp+WheelDown+Leave</IMDefault></IMMouseFlagsInstances>
 				<IMTooltipsInstances><IMDefault><TooltipID>eng msrp date ten</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_eng_msrp_date_ten, number) 1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_date_ten, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_eng_msrp_date_ten, number) -1 + near -50 max 60 min (&gt;L:T154_switchers_eng_msrp_date_ten, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_eng_msrp_date_ten, number) (M:RelativeY) -110 * + -50 max 60 min (&gt;L:T154_switchers_eng_msrp_date_ten, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_eng_msrp_date_ten, number) near (&gt;L:T154_switchers_eng_msrp_date_ten, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == (M:Event) 'LeftSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_date_ten, number) near 11 + 10 % (&gt;L:T154_switchers_eng_msrp_date_ten, number) quit } (M:Event) 'WheelDown' scmi 0 == (M:Event) 'RightSingle' scmi 0 == or if{ (L:T154_switchers_eng_msrp_date_ten, number) near 19 + 10 % (&gt;L:T154_switchers_eng_msrp_date_ten, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m892" Node="tu154_cockpit_m892_clk">

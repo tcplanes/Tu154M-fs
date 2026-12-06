@@ -79,9 +79,14 @@ inline void starter_watchdog(int i, double now) {
   // only every 30 s.
   if (now - last[i] < (n[i] >= 3 ? 30 : 1)) return;
   last[i] = now;
-  char c[96]; snprintf(c, sizeof c, "0 (>K:SET_STARTER%d_HELD) 0 (>K:STARTER%d_SET)", i + 1, i + 1); plat::calc(c);
+  char c[160]; snprintf(c, sizeof c, "0 (>K:SET_STARTER%d_HELD) 0 (>K:STARTER%d_SET)", i + 1, i + 1); plat::calc(c);
+  // 06/12 user (MSFS 2020 native, cold & dark at load: engine 3 starter cranking): the two events left GENERAL ENG STARTER:3
+  // at 1 (log at 10 s). Also clear the settable A:var, and from the 2nd try on toggle it once (only ever sent while MSFS
+  // still reports the starter engaged, so the toggle can only switch it off).
+  snprintf(c, sizeof c, "0 (>A:GENERAL ENG STARTER:%d, Bool)", i + 1); plat::calc(c);
+  if (n[i] >= 1) { snprintf(c, sizeof c, "(A:GENERAL ENG STARTER:%d, Bool) if{ 1 (>K:TOGGLE_STARTER%d) }", i + 1, i + 1); plat::calc(c); }
   ++n[i];
-  if (n[i] == 1 || n[i] == 10 || n[i] % 100 == 0) log("start: engine %d starter engaged with no start running - released (%d times)", i + 1, n[i]);
+  if (n[i] <= 4 || n[i] == 10 || n[i] % 100 == 0) log("start: engine %d starter engaged with no start running - released (%d times)", i + 1, n[i]);
 }
 
 }}  // namespace t154::eu

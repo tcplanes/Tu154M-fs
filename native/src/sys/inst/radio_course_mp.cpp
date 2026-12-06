@@ -34,7 +34,7 @@ static const Ids kIds[2] = {
    D_radio_nav2_gs_flag, D_rotary_console_nav_2_course_1, D_rotary_console_nav_2_course_10, D_rotary_console_nav_2_course_100,
    D_lights_small_nav_2_to, D_lights_small_nav_2_from, D_radio_ils_right},
 };
-struct St { double knob_last_L, knob_last_R, dist_now, bearing, dir_ran, course, glidesl, obs_knob_last; };
+struct St { double knob_last_L, knob_last_R, dist_now, bearing, dir_ran, course, glidesl, obs_knob_last; double pend_v = 0, pend_t = -10; };
 static St st[2];
 static CourseMpDisplay disp[2];
 
@@ -62,6 +62,13 @@ static void upd(int n) {
   double passed = dt();
   bool FAIL = G(I.nav_fail) == 1;
   double freq = sim(I.frequency);
+  // 06/12 user ("radios stuck on pretuned frequencies"): this ran sim_set(frequency) EVERY frame from the read-back. MSFS
+  // reports a tuned frequency a few frames after the K: event, so the next frame read the old value and sent it again
+  // (K: rows are change-only, old != last sent) -> knob steps were undone (desk: 30 events, back on the old frequency), and
+  // so was any other tuner (UNS NAV). Now: our own value counts for 1.5 s until MSFS reports it, and the frequency is only
+  // written when a knob or the range wrap changes it.
+  if (run_time() - s.pend_t < 1.5 && std::fabs(freq - s.pend_v) > 0.5) freq = s.pend_v;
+  const double freq_in = freq;
   bool power = G(I.curs_np_on) == 1 && G(I.bus36) > 30 && G(I.bus115) > 100;
   d.power = power;
   P(I.nav_pow_cc, b2i(power));
@@ -85,7 +92,8 @@ static void upd(int n) {
     }
     if (freq_100 > 117) freq_100 = 108; else if (freq_100 < 108) freq_100 = 117;
     if (freq_10 > 95) freq_10 = 0; else if (freq_10 < 0) freq_10 = 95;
-    sim_set(I.frequency, freq_100 * 100 + freq_10);
+    const double f_new = freq_100 * 100 + freq_10;
+    if (std::fabs(f_new - freq_in) > 0.5) { sim_set(I.frequency, f_new); s.pend_v = f_new; s.pend_t = run_time(); }
   }
   s.knob_last_L = lk; s.knob_last_R = rk;
   double dist = sim(I.distance);

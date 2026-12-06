@@ -1,0 +1,8 @@
+-- TEST: batteries + MSRP on, ITV clock runs, panel shot (ITV/MSRP digit placement check)
+local P = SC.dofile("lib/phases.lua")
+P.cold_dark()
+P.batteries()
+SC.set("tu154b2/custom/switchers/eng/msrp_main_switch", 1)
+SC.frame(SC.secs(23 * 60))
+SC.check("itv.hour", true, tostring(SC.get("sim/custom/misc/itv_hour")) .. ":" .. tostring(SC.get("sim/custom/misc/itv_min")) .. " pwr " .. tostring(SC.get("tu154b2/custom/msrp/msrp_power")))
+SC.check("itv.panel", SC.shot("panel", "panel.png"), "panel.png")

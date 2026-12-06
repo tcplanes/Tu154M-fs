@@ -13,7 +13,9 @@
 #ifdef _MSFS_WASM
 #include <MSFS/MSFS.h>
 #include <MSFS/MSFS_Network.h>
+#ifndef T154_MSFS2020
 #include <MSFS/MSFS_Events.h>
+#endif
 #include <MSFS/Legacy/gauges.h>
 #include <MSFS/MSFS_WindowsTypes.h>
 #include <MSFS/Types/MSFS_EventsEnum.h>
@@ -21,6 +23,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <vector>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -61,9 +64,11 @@ int g_trc = 0;
 long g_keysIn = 0, g_keysTx = 0;
 
 // Event API probe (05/12): counts raised key events that the module watches (logged with the minute stats)
+#ifndef T154_MSFS2020   // MSFS 2024 event API probe (no fsEvents in 2020)
 void api_key(FsEventId id, FsVarParamArray *, void *) {
   for (int i = 0; i < kNk; i++) if (g_kid[i] == (int)id) { g_apiKeys++; return; }
 }
+#endif
 bool open_sc() {
   if (g_tried) return g_h != 0;
   g_tried = true;
@@ -90,7 +95,10 @@ bool open_sc() {
   SimConnect_AddToDataDefinition(g_h, DEF_TRAFFIC, "PLANE LONGITUDE", "degrees", SIMCONNECT_DATATYPE_FLOAT64);
   SimConnect_AddToDataDefinition(g_h, DEF_TRAFFIC, "PLANE ALTITUDE", "meters", SIMCONNECT_DATATYPE_FLOAT64);
   SimConnect_AddToDataDefinition(g_h, DEF_TRAFFIC, "VERTICAL SPEED", "feet per minute", SIMCONNECT_DATATYPE_FLOAT64);
-  fsEventsRegisterKeyEventHandler(api_key, nullptr);   // diagnosis only: does MSFS raise the hardware key events at all?
+#ifndef T154_MSFS2020
+  fsEventsRegisterKeyEventHandler(api_key, nullptr);
+#endif
+    // diagnosis only: does MSFS raise the hardware key events at all?
   hw_yoke_watch(true);   // the module owns the MSFS stick axes from now on (ABSU servo)
   log("native: SimConnect open - %d hardware key events watched and masked (%d without an SDK id), TCAS, nav data", kNk, unknown);
   if (!plat::flag("nonav")) wsc::nav_init(); else log("native: nav data OFF (bisect flag)");
@@ -244,7 +252,81 @@ void io_init() {
   avx::set_http(http_get);
   if (!flag("nosc")) open_sc(); else log("native: SimConnect OFF (bisect flag)");
 }
+// ---- test channel (06/12, in-sim tests while the Coherent inspector is unavailable): \work\native_cmd.txt lines, read
+// once a second and emptied. Nobody but a tester writes this file.
+//   set <dref> [idx] <v>     dataref write (sim/* through the map, others to the cockpit store)
+//   cmd <command> [secs]     command held for secs (default 0.3)
+//   get <dref[:idx]> ...     log values            calc <rpn code>   run calculator code, log the result
+//   watch <dref[:idx]> ...   log those values every second ("watch" alone stops)
+struct TestCmd { std::string name; double end; };
+std::vector<TestCmd> g_tcmd;
+std::vector<std::string> g_watch;
+double g_tlast = -1, g_wlast = -1;
+double tread(const std::string &spec) {
+  std::string n = spec; int idx = -1;
+  size_t c = n.find(':'); if (c != std::string::npos) { idx = atoi(n.c_str() + c + 1); n = n.substr(0, c); }
+  if (n.compare(0, 4, "sim/") == 0) return sim(n.c_str(), idx);
+  return *slot_of(n.c_str(), idx);
+}
+std::vector<std::string> words(const std::string &line) {
+  std::vector<std::string> w; size_t p = 0;
+  while (p < line.size()) {
+    size_t b = line.find_first_not_of(" \t", p); if (b == std::string::npos) break;
+    size_t e = line.find_first_of(" \t", b); if (e == std::string::npos) e = line.size();
+    w.push_back(line.substr(b, e - b)); p = e;
+  }
+  return w;
+}
+void test_poll(double now) {
+  for (size_t i = 0; i < g_tcmd.size();) {
+    if (now >= g_tcmd[i].end) { cmd_run_name(g_tcmd[i].name.c_str(), END); g_tcmd.erase(g_tcmd.begin() + i); } else i++;
+  }
+  if (!g_watch.empty() && now - g_wlast >= 1) {
+    g_wlast = now; std::string o = "test watch:"; char b[96];
+    for (auto &w : g_watch) { snprintf(b, sizeof b, " %s=%.5g", w.c_str(), tread(w)); o += b; }
+    log("%s", o.c_str());
+  }
+  if (now - g_tlast < 1) return;
+  g_tlast = now;
+  FILE *f = fopen("\work\native_cmd.txt", "rb");
+  if (!f) return;
+  std::string all; char buf[1024]; size_t n;
+  while ((n = fread(buf, 1, sizeof buf, f)) > 0) all.append(buf, n);
+  fclose(f);
+  if (all.empty()) return;
+  f = fopen("\work\native_cmd.txt", "wb"); if (f) fclose(f);
+  size_t pos = 0;
+  while (pos < all.size()) {
+    size_t e = all.find_first_of("\r\n", pos); if (e == std::string::npos) e = all.size();
+    std::string line = all.substr(pos, e - pos); pos = e + 1;
+    std::vector<std::string> w = words(line);
+    if (w.empty()) continue;
+    const std::string &op = w[0];
+    if (op == "set" && w.size() >= 3) {
+      int idx = -1; double v = atof(w[2].c_str()); if (w.size() >= 4) { idx = atoi(w[2].c_str()); v = atof(w[3].c_str()); }
+      if (!w[1].compare(0, 4, "sim/")) sim_set(w[1].c_str(), v, idx); else *slot_of(w[1].c_str(), idx) = v;
+      log("test set %s[%d] = %g", w[1].c_str(), idx, v);
+    } else if (op == "cmd" && w.size() >= 2) {
+      if (!cmd_known(w[1].c_str())) { log("test cmd %s: unknown", w[1].c_str()); continue; }
+      cmd_run_name(w[1].c_str(), BEGIN); g_tcmd.push_back({w[1], now + (w.size() >= 3 ? atof(w[2].c_str()) : 0.3)});
+      log("test cmd %s", w[1].c_str());
+    } else if (op == "get") {
+      std::string o = "test get:"; char b[160];
+      for (size_t i = 1; i < w.size(); i++) { snprintf(b, sizeof b, " %s=%.6g", w[i].c_str(), tread(w[i])); o += b; }
+      log("%s", o.c_str());
+    } else if (op == "watch") {
+      g_watch.assign(w.begin() + 1, w.end());
+      log("test watch %d values", (int)g_watch.size());
+    } else if (op == "calc" && line.size() > 5) {
+      std::string code = line.substr(line.find("calc") + 5); FLOAT64 fv = 0; SINT32 iv = 0; PCSTRINGZ sv = nullptr;
+      execute_calculator_code(code.c_str(), &fv, &iv, &sv);
+      log("test calc %s -> %.8g", code.c_str(), (double)fv);
+    } else log("test: bad line '%s'", line.c_str());
+  }
+}
+
 void io_poll() {
+  test_poll(wsc::now_ms() / 1000);
   static unsigned ic = 0; const bool cr = ++ic <= 600;
   if (cr) crumb("io files");
   files_poll();
@@ -265,12 +347,24 @@ void io_poll() {
   if (now - lastEng >= 10 && now < 600) {
     lastEng = now;
     auto av = [](const char *v, int i) { char c[96]; snprintf(c, sizeof c, "(A:%s:%d, number)", v, i); FLOAT64 f = 0; SINT32 n = 0; PCSTRINGZ s = nullptr; execute_calculator_code(c, &f, &n, &s); return f; };
-    log("native: MSFS engines thr %.2f/%.2f/%.2f mix %.2f/%.2f/%.2f starter %.0f/%.0f/%.0f comb %.0f/%.0f/%.0f n2 %.0f/%.0f/%.0f",
+    log("native: MSFS engines thr %.2f/%.2f/%.2f mix %.2f/%.2f/%.2f starter %.0f/%.0f/%.0f comb %.0f/%.0f/%.0f n2 %.1f/%.1f/%.1f",
         av("GENERAL ENG THROTTLE LEVER POSITION", 1) / 100, av("GENERAL ENG THROTTLE LEVER POSITION", 2) / 100, av("GENERAL ENG THROTTLE LEVER POSITION", 3) / 100,
         av("GENERAL ENG MIXTURE LEVER POSITION", 1) / 100, av("GENERAL ENG MIXTURE LEVER POSITION", 2) / 100, av("GENERAL ENG MIXTURE LEVER POSITION", 3) / 100,
         av("GENERAL ENG STARTER", 1), av("GENERAL ENG STARTER", 2), av("GENERAL ENG STARTER", 3),
         av("GENERAL ENG COMBUSTION", 1), av("GENERAL ENG COMBUSTION", 2), av("GENERAL ENG COMBUSTION", 3),
-        av("TURB ENG N2", 1), av("TURB ENG N2", 2), av("TURB ENG N2", 3));
+        av("TURB ENG N2", 1) * 100, av("TURB ENG N2", 2) * 100, av("TURB ENG N2", 3) * 100);
+    // 06/12 user (MSFS 2020 native: "cannot tune frequencies, nav displays blank"): what MSFS holds for the radios
+    auto au = [](const char *v, int i, const char *u) { char c[96]; snprintf(c, sizeof c, "(A:%s:%d, %s)", v, i, u); FLOAT64 f = 0; SINT32 n = 0; PCSTRINGZ s = nullptr; execute_calculator_code(c, &f, &n, &s); return f; };
+    log("native: MSFS radios com %.3f/%.3f avail %.0f/%.0f status %.0f/%.0f spacing %.0f/%.0f nav %.2f/%.2f avail %.0f/%.0f dme %.1f/%.1f bus %.1f V avionics %.0f",
+        au("COM ACTIVE FREQUENCY", 1, "MHz"), au("COM ACTIVE FREQUENCY", 2, "MHz"), au("COM AVAILABLE", 1, "bool"), au("COM AVAILABLE", 2, "bool"),
+        au("COM STATUS", 1, "enum"), au("COM STATUS", 2, "enum"), au("COM SPACING MODE", 1, "enum"), au("COM SPACING MODE", 2, "enum"),
+        au("NAV ACTIVE FREQUENCY", 1, "MHz"), au("NAV ACTIVE FREQUENCY", 2, "MHz"), au("NAV AVAILABLE", 1, "bool"), au("NAV AVAILABLE", 2, "bool"),
+        au("NAV DME", 1, "nautical miles"), au("NAV DME", 2, "nautical miles"), au("ELECTRICAL MAIN BUS VOLTAGE", 1, "volts"), au("AVIONICS MASTER SWITCH", 1, "bool"));
+    log("native: module radios com %.0f/%.0f kHz nav %.0f/%.0f (10 kHz) power com %g/%g nav %g/%g",
+        sim("sim/cockpit2/radios/actuators/com1_frequency_hz_833"), sim("sim/cockpit2/radios/actuators/com2_frequency_hz_833"),
+        sim("sim/cockpit2/radios/actuators/nav1_frequency_hz"), sim("sim/cockpit2/radios/actuators/nav2_frequency_hz"),
+        sim("sim/cockpit2/radios/actuators/com1_power"), sim("sim/cockpit2/radios/actuators/com2_power"),
+        sim("sim/cockpit2/radios/actuators/nav1_power"), sim("sim/cockpit2/radios/actuators/nav2_power"));
     auto tk = [](const char *v) { char c[96]; snprintf(c, sizeof c, "(A:FUEL TANK %s QUANTITY, gallons)", v); FLOAT64 f = 0; SINT32 n = 0; PCSTRINGZ s = nullptr; execute_calculator_code(c, &f, &n, &s); return f * 6.7 * 0.45359237; };
     log("native: MSFS tanks kg C %.0f C2 %.0f RM %.0f LM %.0f RA %.0f LA %.0f",
         tk("CENTER"), tk("CENTER2"), tk("RIGHT MAIN"), tk("LEFT MAIN"), tk("RIGHT AUX"), tk("LEFT AUX"));
