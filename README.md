@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/images/banner.png" alt="Tu-154M for Microsoft Flight Simulator 2020 and 2024" width="100%"></p>
 
 <p align="center">
-  <b>Tu154M-fs</b> by <b>tcplanes</b> &nbsp;·&nbsp; a free, open-source Tupolev Tu-154M for Microsoft Flight Simulator 2020 and 2024<br>
+  <b>Tu154M-fs</b> &nbsp;·&nbsp; a free, open-source Tupolev Tu-154M for Microsoft Flight Simulator 2020 and 2024<br>
   <sub>Native package (every system runs inside the simulator) · GPL-3.0 · community project, not affiliated with any manufacturer or airline</sub>
 </p>
 
