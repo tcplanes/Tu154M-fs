@@ -1,0 +1,2 @@
+mfd_large.ttf / mfd_small.ttf = Roboto Medium / Bold (Google), Apache License 2.0
+https://www.apache.org/licenses/LICENSE-2.0 - used unmodified as fallback MFD fonts.

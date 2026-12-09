@@ -1,0 +1,17 @@
+#if defined(_MSFS_WASM)
+#define T154_SWR
+#define fsRenderCreate swr_fsRenderCreate
+#define fsRenderCreateTexture swr_fsRenderCreateTexture
+#define fsRenderDeleteTexture swr_fsRenderDeleteTexture
+#define fsRenderUpdateTexture swr_fsRenderUpdateTexture
+#define fsRenderGetTextureSize swr_fsRenderGetTextureSize
+#define fsRenderViewport swr_fsRenderViewport
+#define fsRenderCancel swr_fsRenderCancel
+#define fsRenderFlush swr_fsRenderFlush
+#define fsRenderFill swr_fsRenderFill
+#define fsRenderStroke swr_fsRenderStroke
+#define fsRenderTriangles swr_fsRenderTriangles
+#define fsRenderClearStencil swr_fsRenderClearStencil
+#define fsRenderDelete swr_fsRenderDelete
+#include "desk_render.cpp"
+#endif

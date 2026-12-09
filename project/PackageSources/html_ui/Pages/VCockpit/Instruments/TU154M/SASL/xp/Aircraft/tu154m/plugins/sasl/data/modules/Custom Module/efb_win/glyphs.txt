@@ -1,0 +1,1 @@
+start shortcut close min max restore back wifi battery volume bell search chev_up chev_down chev_left chev_right rotate keyboard check plus minus refresh plane globe image brightness lock user power restart moon send download warn info charge task g_door g_stairs g_fuel g_food g_plug g_chock g_cover g_window g_tug g_cargo g_snow g_engine

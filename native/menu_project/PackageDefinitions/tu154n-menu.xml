@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetPackage Name="tu154n-menu" Version="1.0.0">
+    <PackageOrderHint>CUSTOM_SIMOBJECTS</PackageOrderHint>
+    <ItemSettings>
+        <ContentType>MISC</ContentType>
+        <Title>Tu-154M native toolbar menu (build input only)</Title>
+        <Manufacturer>Tupolev</Manufacturer>
+        <Creator>tcplanes</Creator>
+    </ItemSettings>
+    <Flags>
+        <VisibleInStore>false</VisibleInStore>
+        <CanBeReferenced>false</CanBeReferenced>
+    </Flags>
+    <AssetGroups>
+        <AssetGroup Name="InGamePanels">
+            <Type>SPB</Type>
+            <Flags>
+                <FSXCompatibility>false</FSXCompatibility>
+            </Flags>
+            <AssetDir>PackageSources\InGamePanels\</AssetDir>
+            <OutputDir>InGamePanels\</OutputDir>
+        </AssetGroup>
+    </AssetGroups>
+</AssetPackage>

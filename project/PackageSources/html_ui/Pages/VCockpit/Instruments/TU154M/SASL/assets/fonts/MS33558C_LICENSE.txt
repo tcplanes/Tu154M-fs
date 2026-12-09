@@ -1,0 +1,5 @@
+﻿MS33558C.otf - reproduction of the US military standard MS33558C lettering, by Studio Di Lena.
+Source: https://www.studiodilena.com/en/2573.html
+Licence: Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)
+https://creativecommons.org/licenses/by-nd/4.0/
+Used unmodified as the MFD-640 display font.

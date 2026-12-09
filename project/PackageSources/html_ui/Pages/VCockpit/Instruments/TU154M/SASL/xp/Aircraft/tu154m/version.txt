@@ -1,0 +1,4 @@
+name=Tu-154M
+version=4.0.0-RC7
+build=2026-11-17
+base=Tu-154M v3.2.1

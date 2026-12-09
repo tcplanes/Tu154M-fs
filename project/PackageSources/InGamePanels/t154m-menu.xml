@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<SimBase.Document Type="InGamePanels" version="1,0">
+  <Filename>t154m-menu.spb</Filename>
+  <InGamePanels.InGamePanelDefinition
+    id="PANEL_T154M_MENU"
+    Name="Tu-154M"
+    url="html_ui/InGamePanels/T154M_Menu/T154M_Menu.html"
+    icon="ICON_TOOLBAR_T154M"
+    resizeDirections="Both"
+    minWidth="38"
+    minHeight="40"
+    defaultWidth="52"
+    defaultHeight="72"
+    defaultTop="12"
+    defaultRight="4"
+    buttonVisible="true">
+    <minWidth>38</minWidth>
+    <minHeight>40</minHeight>
+    <defaultWidth>52</defaultWidth>
+    <defaultHeight>72</defaultHeight>
+    <defaultTop>12</defaultTop>
+    <defaultRight>4</defaultRight>
+    <resizeDirections>Both</resizeDirections>
+  </InGamePanels.InGamePanelDefinition>
+</SimBase.Document>

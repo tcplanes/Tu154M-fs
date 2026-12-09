@@ -1,0 +1,14 @@
+
+[Switches.0]
+BeaconLights = False
+LandingLights = False
+LogoLights = False
+NavLights = False
+RecognitionLights = False
+StrobeLights = False
+TaxiLights = False
+WingLights = False
+
+[Electrical.0]
+Battery[Battery1] = Switch:True #Capacity:2000
+Battery[Battery2] = Switch:True #Capacity:2000

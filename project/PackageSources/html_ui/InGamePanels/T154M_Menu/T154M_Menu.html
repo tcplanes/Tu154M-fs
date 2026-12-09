@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tu154M for MSFS</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="/SCSS/common.css"/>
+  <script type="text/javascript" src="/JS/coherent.js"></script>
+  <script type="text/javascript" src="/JS/common.js"></script>
+  <script type="text/javascript" src="/JS/dataStorage.js"></script>
+  <script type="text/javascript" src="/JS/buttons.js"></script>
+  <script type="text/javascript" src="/JS/simvar.js"></script>
+  <script type="text/javascript" src="/JS/Services/ToolBarPanels.js"></script>
+  <script type="text/javascript" src="/JS/Services/CommBus.js"></script>
+  <link rel="import" href="/templates/ingameUi/ingameUi.html"/>
+  <link rel="import" href="/templates/ingameUiHeader/ingameUiHeader.html"/>
+  <link rel="stylesheet" href="./T154M_Menu.css"/>
+  <script type="text/javascript" src="./T154M_Version.js"></script>
+  <script type="text/javascript" src="./T154M_P2D_SCR.js"></script>
+  <script type="text/javascript" src="./T154M_P2D_FMS.js"></script>
+  <script type="text/javascript" src="./T154M_P2D_MFD.js"></script>
+  <script type="text/javascript" src="./T154M_P2D_OVHD.js"></script>
+  <script type="text/javascript" src="./T154M_P2D.js"></script>
+  <script type="text/javascript" src="./T154M_Menu.js"></script>
+</head>
+<body class="border-box">
+<ingamepanel-t154m>
+<ingame-ui id="T154M_Menu" panel-id="PANEL_T154M_MENU" class="ingameUiFrame panelInvisible" title="Tu154M for MSFS" auto-inside="" resize="both" data-input-group="INGAME-UI">
+<div id="app" class="t-app">
+  <header class="t-head">
+    <div class="t-brand"><span class="t-logo">Tu</span><div><div class="t-title">Tu154M for MSFS</div><div class="t-sub" id="conn">connecting...</div></div></div>
+    <div class="t-kpis">
+      <div class="kpi"><span>ZFW</span><b id="k_zfw">-</b></div>
+      <div class="kpi"><span>TOW</span><b id="k_tow">-</b></div>
+      <div class="kpi"><span>CG</span><b id="k_cg">-</b></div>
+      <div class="kpi" title="Stabilizer setting for take-off (from the load sheet)"><span>STAB</span><b id="k_stab" class="badge">-</b></div>
+    </div>
+  </header>
+  <nav class="t-tabs" id="tabs">
+    <button data-tab="p2d:absu" class="on" title="ABSU-154 autopilot + autothrottle panel"><i><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM8 10a2 2 0 1 0 0 .1M12 9v6M16 10h2M16 14h2"/></svg></i><span>ABSU</span></button>
+    <button data-tab="p2d:uns" title="FMS control display unit (FMS 1 / FMS 2)"><i><svg viewBox="0 0 24 24"><path d="M6 2h12v20H6zM8.5 4.5h7v6h-7zM9 14h1M12 14h1M15 14h1M9 17h1M12 17h1M15 17h1M9 20h7"/></svg></i><span>FMS</span></button>
+    <button data-tab="p2d:ovhd" title="Overhead panel"><i><svg viewBox="0 0 24 24"><path d="M3 4h18v7H3zM6.5 7.5h.01M10 7.5h.01M14 7.5h.01M17.5 7.5h.01M5 11l2 9h10l2-9M9 15h6"/></svg></i><span>OVHD</span></button>
+    <button data-tab="lb"><i><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg></i><span>Load &amp; Balance</span></button>
+    <button data-tab="ac"><i><svg viewBox="0 0 24 24"><path d="M12 2c1 0 1.5 1 1.5 2.5V10l8 4.5v2l-8-2.5v5l2.5 2v1.5L12 21l-4 1.5V21l2.5-2v-5l-8 2.5v-2l8-4.5V4.5C10.5 3 11 2 12 2z"/></svg></i><span>Aircraft</span></button>
+    <button data-tab="ck"><i><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4M7 9h4M7 12h6"/></svg></i><span>Cockpit</span></button>
+    <button data-tab="snd"><i><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></i><span>Sound</span></button>
+    <button data-tab="set"><i><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></i><span>Settings</span></button>
+    <button data-tab="info"><i><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.5v.5"/></svg></i><span>Info</span></button>
+  </nav>
+  <button class="hdr-tog" id="hdr_tog" title="Hide / show the menu header"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <main class="t-body">
+    <div id="offline" class="t-offline hidden">The Tu-154M module is not running. Load the Tu-154M to use this menu.</div>
+
+    <section class="page on" id="p_p2d">
+      <div class="p2d-card">
+        <div class="p2d-wrap" id="p2d_wrap">
+          <button class="p2d-globe" id="p2d_lang" title="Panel language: RU / ENG"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg><b>ENG</b></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="p_lb">
+      <div class="card">
+        <div class="card-h"><h3>Quick load</h3><span class="hint">Random passengers per cabin, holds and galley (as the EFB)</span></div>
+        <div class="seg" id="presets">
+          <button data-preset="0">Empty</button><button data-preset="1">25 %</button><button data-preset="2">50 %</button>
+          <button data-preset="3">75 %</button><button data-preset="4">100 %</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h"><h3>Passengers</h3><span class="pill" id="pax_total">0 / 166</span></div>
+          <div id="zones"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Cargo &amp; crew</h3><span class="pill" id="cargo_total">0 kg</span></div>
+          <div id="cargo"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Fuel</h3><span class="pill" id="fuel_plan">0 kg</span></div>
+        <div class="row fuelreq">
+          <label>Block fuel</label>
+          <div class="inp"><input id="fuel_in" type="number" min="3000" max="39750" step="100"/><span class="u" data-unit>kg</span></div>
+          <button class="btn" id="fuel_set">Plan tanks</button>
+          <div class="seg small" id="fuel_quick"><button data-f="8000">8 t</button><button data-f="15000">15 t</button><button data-f="25000">25 t</button><button data-f="39750">Full</button></div>
+        </div>
+        <div class="tanks"><div class="tr th"><span>Tank</span><span>Planned</span><span>Max</span><span>In tanks now</span><span></span></div><div id="tanks"></div></div>
+        <div class="hint">Below 33.15 t the RLE ballast goes into tank 4 automatically (fuel plan of the Tu-154M FCOM).</div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h"><h3>Weights &amp; CG</h3></div>
+          <div class="kv"><span>Zero fuel weight</span><b id="w_zfw">-</b><em>max 74 000</em></div>
+          <div class="kv"><span>Take-off weight</span><b id="w_tow">-</b><em>max 100 000</em></div>
+          <div class="cgbar" id="cgbar"><div class="cg-ok"></div><div class="cg-m" id="cg_zfw_m" title="ZFW"></div><div class="cg-m to" id="cg_to_m" title="TOW"></div>
+            <div class="cg-scale"><span>15</span><span>20</span><span>25</span><span>30</span><span>35</span><span>40</span></div></div>
+          <div class="kv"><span>CG zero fuel</span><b id="cg_zfw">-</b><em>% MAC</em></div>
+          <div class="kv"><span>CG take-off</span><b id="cg_to">-</b><em>% MAC</em></div>
+          <div class="kv"><span>CG cruise / landing</span><b id="cg_crld">-</b><em>% MAC</em></div>
+          <div class="kv"><span>Stabilizer for take-off</span><b id="stab_to" class="badge">-</b><em>FWD &lt; 24 &lt;= CTR &lt;= 32 &lt; AFT</em></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Load the aircraft</h3></div>
+          <div class="actions">
+            <button class="btn primary big" id="load_now">LOAD NOW</button>
+            <button class="btn big" id="load_slow">Board progressively</button>
+          </div>
+          <div id="boarding" class="boarding hidden">
+            <div class="prog"><span>Passengers</span><div class="bar"><i id="pb_pax"></i></div></div>
+            <div class="prog"><span>Cargo</span><div class="bar"><i id="pb_cargo"></i></div></div>
+            <div class="prog"><span>Fuel</span><div class="bar"><i id="pb_fuel"></i></div></div>
+          </div>
+          <div class="sep"></div>
+          <div class="card-h sub"><h4>Aircraft now</h4><span class="hint">what the simulator flies (real CG: 45 + z / 0.052845)</span></div>
+          <div class="kv"><span>ZFW / TOW</span><b id="l_w">-</b></div>
+          <div class="kv"><span>Fuel</span><b id="l_fuel">-</b></div>
+          <div class="kv"><span>Passengers / cargo</span><b id="l_pc">-</b></div>
+          <div class="kv"><span>CG</span><b id="l_cg">-</b><em>% MAC</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="p_ac">
+      <div class="card">
+        <div class="card-h"><h3>Aircraft state</h3><span class="pill" id="parked">-</span></div>
+        <div class="states" id="states"></div>
+        <div id="job" class="job hidden"><span id="job_txt">Working...</span><div class="bar"><i id="job_bar"></i></div><button class="btn" id="job_cancel">Cancel</button></div>
+        <div class="status4">
+          <div><span>Engines</span><b id="s_eng">-</b></div><div><span>APU</span><b id="s_apu">-</b></div>
+          <div><span>Batteries</span><b id="s_bat">-</b></div><div><span>On load</span><b id="s_def">-</b></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><h3>Doors &amp; hatches</h3></div><div id="doors" class="toggles"></div></div>
+        <div class="card"><div class="card-h"><h3>Ground equipment</h3></div><div id="ground" class="toggles"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Turnaround presets</h3></div>
+        <div class="seg" id="gpresets">
+          <button data-gp="0">Arrival</button><button data-gp="1">Full turnaround</button><button data-gp="2">Ready for pushback</button><button data-gp="3">Overnight</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>De-icing</h3><span class="pill" id="di_state">-</span></div>
+        <div class="row"><label>Fluid</label><div class="seg small" id="di_type"><button data-t="0">Type I</button><button data-t="1">Type II</button><button data-t="2">Type III</button><button data-t="3">Type IV</button><button data-t="4">I + IV</button></div></div>
+        <div class="status4">
+          <div><span>Treatment</span><b id="di_time">-</b></div><div><span>Holdover</span><b id="di_hold">-</b></div>
+          <div><span>Last fluid</span><b id="di_was">-</b></div><div><span>Truck</span><b id="di_can">-</b></div>
+        </div>
+        <div id="di_warn" class="hint warn-t">On stand only: aircraft stopped, chocks removed.</div>
+        <div class="actions"><button class="btn primary" id="di_start">Start de-icing</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="p_ck">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h"><h3>Cockpit look</h3><span class="pill" id="look_now">-</span></div>
+          <div class="looks ro" id="looks">
+            <div class="lk" data-look="0"><div class="sw green"></div><b>Standard</b><span>green panels, Russian labels</span></div>
+            <div class="lk" data-look="1"><div class="sw beige"></div><b>PL beige</b><span>Polish Tu-154M, Polish labels</span></div>
+          </div>
+          <div class="hint note">The cockpit colour follows the livery. For the beige cockpit choose the <b>[PL cockpit]</b> livery in the MSFS livery menu.</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Flight card</h3></div>
+          <div class="row"><label>Flight number</label><div class="inp"><input id="fltno" maxlength="4" placeholder="2CH" spellcheck="false"/></div><button class="btn" id="fltno_set">Set</button></div>
+          <div class="hint">Shown on the card on the pedestal; a SimBrief plan fetched in the EFB sets it too.</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><h3>EFB / laptop</h3></div><div id="efbopts" class="toggles"></div></div>
+        <div class="card"><div class="card-h"><h3>Lights &amp; crew</h3></div><div id="ckopts" class="toggles"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Avionics</h3><span class="pill ok">fitted</span></div>
+        <div class="looks av ro" id="avionics">
+          <div class="lk on"><b>FMS + KAV-485</b><span>Two FMS units, MFD-640 display, KAV-485.</span></div>
+        </div>
+        <div class="hint note">Other variants (KLN 90B, GTN 750) are not in the MSFS model yet.</div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Instrument sync</h3></div>
+        <div class="row"><label>Altimeters sync</label><div class="seg small" id="sync_baro"><button data-s="0">Off</button><button data-s="1">From captain</button><button data-s="2">From F/O</button></div></div>
+        <div class="row"><label>Cockpit light sync</label><div class="seg small" id="sync_lights"><button data-s="0">Off</button><button data-s="1">From captain</button><button data-s="2">From F/O</button></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="p_snd">
+      <div class="card">
+        <div class="card-h"><h3>Volumes</h3></div>
+        <div id="vols"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Crew</h3></div>
+        <div id="sndopts" class="toggles"></div>
+        <div class="row"><label>Crew voice language</label><div class="seg small" id="voice"><button data-v="0">Auto</button><button data-v="1">RU</button><button data-v="2">EN</button><button data-v="3">PL</button></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="p_info">
+      <div class="card">
+        <div class="card-h"><h3>Version</h3><b id="inf_state" class="badge">-</b></div>
+        <div class="row"><label>Aircraft package</label><b id="inf_pkg">-</b></div>
+        <div class="row"><label>Systems module</label><b id="inf_exe">-</b></div>
+        <div class="hint" id="inf_hint">The version is the commit the release was built from.</div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Tu154M for MSFS</h3></div>
+        <div class="hint">Tupolev Tu-154M for Microsoft Flight Simulator. Releases and updates: GitHub, Tu154M-fs.</div>
+      </div>
+    </section>
+
+    <section class="page" id="p_set">
+      <div class="card">
+        <div class="card-h"><h3>Menu</h3><span class="hint">saved for this menu</span></div>
+        <div class="row"><label>Weight units</label><div class="seg small" id="units"><button data-u="kg">kg</button><button data-u="lb">lb</button></div></div>
+        <div class="row"><label>Accent</label><div class="accents" id="accents"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Aircraft</h3><span class="hint">saved by the aircraft</span></div>
+        <div class="row"><label>State when the aircraft loads</label><div class="seg small" id="sdef"><button data-d="-1">None</button><button data-d="0">Cold &amp; dark</button><button data-d="1">Turnaround</button><button data-d="2">Ready</button></div></div>
+        <div class="row"><label>EFB language</label><div class="seg small" id="efblang"><button data-l="0">Русский</button><button data-l="1">English</button><button data-l="2">Polski</button></div></div>
+        <div class="row"><label>Random failures</label><div class="seg small" id="fails"><button data-f="0">Off</button><button data-f="1">Low</button><button data-f="2">Medium</button><button data-f="3">High</button></div></div>
+        <div class="row"><label>Livery options (doors, antenna, sync...)</label><button class="btn" id="savecfg">Save for this livery</button></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Controls</h3></div>
+        <div class="row"><label>Nosewheel steering</label><div class="seg small" id="nosewheel"><button data-n="0">Yaw axis (pedals)</button><button data-n="1">Separate tiller axis</button></div></div>
+        <div class="row"><label>Throttle spread <small class="hint">N2 spread between engines, 0 = identical</small></label>
+          <div class="ctl spread"><button id="spr_m">-</button><span class="v" id="spr_v">0.0</span><button id="spr_p">+</button></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Realism</h3><span class="hint">saved with "Save for this livery"</span></div>
+        <div id="realopts" class="toggles"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Ground</h3></div>
+        <div class="row"><label>Ground vehicles</label><div class="seg small" id="gveh"><button data-g="0">Default</button><button data-g="1">Soviet</button><button data-g="2">Military</button></div></div>
+        <div id="gndopts" class="toggles"></div>
+      </div>
+      <div class="card about">
+        <div class="hint">Tu154M for MSFS - the toolbar menu talks to the aircraft only through T154M_* L:vars.</div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="t-toast hidden"></div>
+</div>
+</ingame-ui>
+</ingamepanel-t154m>
+</body>
+</html>

@@ -1,0 +1,97 @@
+dref,idx,use,range,anim_kind,msfs_var,rw,objects
+tu154b2/custom/HOST_READY,,EXT asks HOST: L:T154_HOST_READY = 1 while the dataref bus publishes (exterior model falls back to stock SimVars while 0),0..1,gate,L:T154_HOST_READY,r,
+sim/aircraft/parts/acf_gear_deploy,3,XP gear 3 (nose-bay door helper) follows the nose gear,0..1,rot,"sim_dref_map (default: (A:GEAR CENTER POSITION, percent over 100))",r,lamps
+sim/aircraft/parts/acf_gear_deploy,4,XP gear 4 follows the nose gear,0..1,rot,"sim_dref_map (default: (A:GEAR CENTER POSITION, percent over 100))",r,lamps
+sim/aircraft/parts/acf_gear_deploy,5,XP gear 5 follows the left main,0..1,rot,"sim_dref_map (default: (A:GEAR LEFT POSITION, percent over 100))",r,lamps
+sim/aircraft/parts/acf_gear_deploy,6,XP gear 6 follows the right main,0..1,rot,"sim_dref_map (default: (A:GEAR RIGHT POSITION, percent over 100))",r,lamps
+sim/cockpit2/controls/elevator_trim,,stab ratio -1..1 (SASL writes it); verify sign,-1..1,rot,"sim_dref_map (default: (A:ELEVATOR TRIM PCT, percent over 100))",r,"fuselage,snow_on_fuse"
+sim/cockpit2/switches/landing_lights_switch,4,FPP-7 landing light left (wing root),0..1,light_level,"sim_dref_map (default: (A:LIGHT LANDING:1, bool))",r,lamps
+sim/cockpit2/switches/landing_lights_switch,6,nose-gear taxi light,0..1,light_level,"sim_dref_map (default: (A:LIGHT TAXI:1, bool))",r,lamps
+sim/cockpit2/switches/landing_lights_switch,7,nose-gear taxi light,0..1,light_level,"sim_dref_map (default: (A:LIGHT TAXI:1, bool))",r,lamps
+sim/cockpit2/switches/landing_lights_switch,8,nose-gear turn-off light,0..1,light_level,"sim_dref_map (default: (A:LIGHT TAXI:2, bool))",r,lamps
+sim/cockpit2/switches/landing_lights_switch,9,nose-gear turn-off light,0..1,light_level,"sim_dref_map (default: (A:LIGHT TAXI:2, bool))",r,lamps
+sim/cockpit2/switches/navigation_lights_on,,nav lights,-0.1..1,hide/light_level,"sim_dref_map (default: (A:LIGHT NAV ON, bool))",r,"lamps,lites"
+sim/cockpit2/switches/spot_light_on,,nose-side in-flight signal lights (SASL writes spot_light_on),-0.1..0.5,hide,"sim_dref_map (default: (A:LIGHT RECOGNITION ON, bool))",r,lites
+sim/custom/anim/pax_door_3,,rear door helper (sim/custom copy),0..1,rot,L:T154X_sim_custom_anim_pax_door_3,r,fuselage
+sim/custom/eng_table_move,,engineer table,0..1,trans,L:T154X_sim_custom_eng_table_move,r,plackards
+sim/custom/engines/nk_rotation_1,,fan blur rotation engine 1 (not created by SASL: X-Plane reads 0),0..20,rot,L:T154X_sim_custom_engines_nk_rotation_1,r,engines
+sim/custom/engines/nk_rotation_3,,fan blur rotation engine 3 (not created by SASL: 0),0..20,rot,L:T154X_sim_custom_engines_nk_rotation_3,r,engines
+sim/custom/gauges/eng/oil_qty_cap,,oil filler cap open,0..0,hide,L:T154X_sim_custom_gauges_eng_oil_qty_cap,r,aux_stuff
+sim/custom/optimize,,parts hidden at 1 (vers.lua optimisation flag),1..1.1,hide,L:T154X_sim_custom_optimize,r,"antenna,gears,outside_misc"
+sim/custom/other/eng_seat_move,,engineer seat,0..1,trans,L:T154X_sim_custom_other_eng_seat_move,r,plackards
+sim/custom/other/left_seat_move,,captain seat,0..1,trans,L:T154X_sim_custom_other_left_seat_move,r,plackards
+sim/custom/other/left_seat_pos,,captain seat pos,0..1,trans,L:T154X_sim_custom_other_left_seat_pos,r,plackards
+sim/custom/other/navi_seat_move,,navigator seat,0..1,trans,L:T154X_sim_custom_other_navi_seat_move,r,plackards
+sim/custom/other/radio_seat_move,,radio seat,0..1,trans,L:T154X_sim_custom_other_radio_seat_move,r,plackards
+sim/custom/other/right_seat_move,,F/O seat,0..1,trans,L:T154X_sim_custom_other_right_seat_move,r,plackards
+sim/custom/other/right_seat_pos,,F/O seat pos,0..1,trans,L:T154X_sim_custom_other_right_seat_pos,r,plackards
+sim/custom/t154_camera/enable_walk,,walk mode enabled,0..0,hide,L:T154X_sim_custom_t154_camera_enable_walk,r,plackards
+sim/custom/t154_camera/walk,,walk mode active,0..0,hide,L:T154X_sim_custom_t154_camera_walk,r,plackards
+sim/custom/t154cfg/hide_antenna,,1 = no satcom antenna (livery T154_config.dat has_antenna),1..1,hide,L:T154X_sim_custom_t154cfg_hide_antenna,r,antenna
+sim/custom/t154cfg/walk_icons,,walk icons shown,0..0,hide,L:T154X_sim_custom_t154cfg_walk_icons,r,plackards
+sim/custom/t154gnd/autoladd,,built-in stairs state (ground tech),1..20,hide,L:T154X_sim_custom_t154gnd_autoladd,r,plackards
+sim/custom/t154gnd/ladd1,,ladder 1 state,1..20,hide,L:T154X_sim_custom_t154gnd_ladd1,r,plackards
+sim/custom/t154gnd/ladd2,,ladder 2 state,1..20,hide,L:T154X_sim_custom_t154gnd_ladd2,r,plackards
+sim/custom/t154gnd/ladder1,,ladder 1 shown,1..20,hide,L:T154X_sim_custom_t154gnd_ladder1,r,plackards
+sim/custom/t154gnd/ladder2,,ladder 2 shown,1..20,hide,L:T154X_sim_custom_t154gnd_ladder2,r,plackards
+sim/custom/t154gnd/snow_fuse,,snow on fuselage amount,-1..10,hide/show,L:T154X_sim_custom_t154gnd_snow_fuse,r,snow_on_fuse
+sim/custom/t154gnd/stremya1,,maintenance steps 1,1..20,hide,L:T154X_sim_custom_t154gnd_stremya1,r,plackards
+sim/custom/t154gnd/stremya2,,maintenance steps 2,1..20,hide,L:T154X_sim_custom_t154gnd_stremya2,r,plackards
+sim/flightmodel/controls/wing1l_fla1def,,inner flap deg 0..45,0..45,rot/trans,"sim_dref_map (default: (A:TRAILING EDGE FLAPS LEFT PERCENT, percent over 100) 45 *)",r,wings
+sim/flightmodel/controls/wing1r_fla1def,,inner flap deg,0..45,rot/trans,"sim_dref_map (default: (A:TRAILING EDGE FLAPS RIGHT PERCENT, percent over 100) 45 *)",r,wings
+sim/flightmodel/controls/wing2l_fla2def,,outer flap deg (acf flap2 0/13/25/32/40),0..45,rot/trans,"sim_dref_map (default: (A:TRAILING EDGE FLAPS LEFT PERCENT, percent over 100) 40 *)",r,wings
+sim/flightmodel/controls/wing2l_spo1def,,outer spoiler section deg,0..60,rot,"sim_dref_map (default: (A:SPOILERS LEFT POSITION, percent over 100) #VMAX# *)",r,wings
+sim/flightmodel/controls/wing2l_spo2def,,outer spoiler section deg,0..60,rot,"sim_dref_map (default: (A:SPOILERS LEFT POSITION, percent over 100) #VMAX# *)",r,wings
+sim/flightmodel/controls/wing2r_fla2def,,outer flap deg,0..45,rot/trans,"sim_dref_map (default: (A:TRAILING EDGE FLAPS RIGHT PERCENT, percent over 100) 40 *)",r,wings
+sim/flightmodel/controls/wing2r_spo1def,,outer spoiler section deg,0..60,rot,"sim_dref_map (default: (A:SPOILERS RIGHT POSITION, percent over 100) #VMAX# *)",r,wings
+sim/flightmodel/controls/wing2r_spo2def,,outer spoiler section deg,0..60,rot,"sim_dref_map (default: (A:SPOILERS RIGHT POSITION, percent over 100) #VMAX# *)",r,wings
+sim/flightmodel/controls/wing3l_ail1def,,"aileron deg, XP + = TE down; verify sign",-25..25,rot,"sim_dref_map (default: (A:AILERON LEFT DEFLECTION, degrees))",r,wings
+sim/flightmodel/controls/wing3r_ail1def,,"aileron deg, XP + = TE down; verify sign",-25..25,rot,"sim_dref_map (default: (A:AILERON RIGHT DEFLECTION, degrees) -1 *)",r,wings
+sim/flightmodel/engine/ENGN_N1_,0,fan blur bands engine 1,0..10000,hide,"sim_dref_map (default: (A:TURB ENG N1:1, percent))",r,engines
+sim/flightmodel/engine/ENGN_N1_,2,fan blur bands engine 3,0..10000,hide,"sim_dref_map (default: (A:TURB ENG N1:3, percent))",r,engines
+sim/flightmodel2/controls/slat1_deploy_ratio,,slats 0..1,0..1,rot/trans,"sim_dref_map (default: (A:LEADING EDGE FLAPS LEFT PERCENT, percent over 100))",r,wings
+sim/flightmodel2/engines/engine_rotation_angle_deg,0,fan angle (integrated),0..360,rot,"sim_dref_map (default: (E:SIMULATION TIME, seconds) sp0 l0 (O:XMLVAR_T154_FanT0) - 0 max 0.1 min (A:TURB ENG N1:1, percent) * 36 * (O:XMLVAR_T154_FanA0) + 360 % (>O:XMLVAR_T154_FanA0) l0 (>O:XMLVAR_T154_FanT0) (O:XMLVAR_T154_FanA0))",r,engines
+sim/flightmodel2/engines/engine_rotation_angle_deg,2,fan angle (integrated),0..360,rot,"sim_dref_map (default: (E:SIMULATION TIME, seconds) sp0 l0 (O:XMLVAR_T154_FanT2) - 0 max 0.1 min (A:TURB ENG N1:3, percent) * 36 * (O:XMLVAR_T154_FanA2) + 360 % (>O:XMLVAR_T154_FanA2) l0 (>O:XMLVAR_T154_FanT2) (O:XMLVAR_T154_FanA2))",r,engines
+sim/flightmodel2/gear/tire_rotation_angle_deg,0,nose wheels,0..360,rot,"sim_dref_map (default: (A:WHEEL ROTATION ANGLE:0, degrees) 360 + 360 %)",r,gears
+sim/flightmodel2/gear/tire_rotation_angle_deg,1,left bogie wheels,0..360,rot,"sim_dref_map (default: (A:WHEEL ROTATION ANGLE:1, degrees) 360 + 360 %)",r,gears
+sim/flightmodel2/gear/tire_rotation_angle_deg,2,right bogie wheels,0..360,rot,"sim_dref_map (default: (A:WHEEL ROTATION ANGLE:2, degrees) 360 + 360 %)",r,gears
+sim/graphics/animation/windsock_phi,,windsock on the ground equipment (static in MSFS),-10000..0,rot,sim_dref_map (default: 0),r,aux_stuff
+sim/graphics/animation/windsock_psi,,windsock,0..90,rot,sim_dref_map (default: 0),r,aux_stuff
+sim/graphics/animation/windsock_the,,windsock,-10000..0,rot,sim_dref_map (default: 0),r,aux_stuff
+swanim/sim/custom/gauges/eng/oil_qty_cap,,switch anim of the oil cap (switch_anim.lua),0..1,rot,L:T154X_swanim_sim_custom_gauges_eng_oil_qty_cap,r,antenna
+swanim/sim/custom/t154gnd/refuel_panel_cap,,switch anim of the refuel panel cover,0..1,rot,L:T154X_swanim_sim_custom_t154gnd_refuel_panel_cap,r,antenna
+tu154b2/custom/anim/apu_doors,,APU inlet doors 0..1 (apu_logic.lua),0..1,rot,L:T154_anim_apu_doors,r,fuselage
+tu154b2/custom/anim/cargo_1,,fwd cargo door 0..1,0..1,trans,L:T154_anim_cargo_1,r,fuselage
+tu154b2/custom/anim/cargo_2,,aft cargo door 0..1,0..1,rot/trans,L:T154_anim_cargo_2,r,fuselage
+tu154b2/custom/anim/cockpit_window_left,,captain sliding window 0..1,0..1,rot/trans,L:T154_anim_cockpit_window_left,r,glass_outside_doors
+tu154b2/custom/anim/cockpit_window_right,,F/O sliding window 0..1,0..1,rot/trans,L:T154_anim_cockpit_window_right,r,glass_outside_doors
+tu154b2/custom/anim/elev_anim_L,,left elevator deg physical (+ = TE down),-30..30,rot,L:T154_anim_elev_anim_L,r,fuselage
+tu154b2/custom/anim/elev_anim_R,,right elevator deg physical (+ = TE down),-30..30,rot,L:T154_anim_elev_anim_R,r,fuselage
+tu154b2/custom/anim/engine_caps,,engine covers shown 0/1,0..0,hide,L:T154_anim_engine_caps,r,"aux_stuff,aux_stuff_1"
+tu154b2/custom/anim/fuel_tanker,,"fuel truck drive-in position (+50..0..-50, 100 hidden)",-10000..10000,rot,L:T154_anim_fuel_tanker,r,antenna
+tu154b2/custom/anim/gear_blocks,,wheel chocks shown 0/1 (slow_load / brake_system),0..0,hide,L:T154_anim_gear_blocks,r,aux_stuff
+tu154b2/custom/anim/lg/front_defl,,nose strut compression x10 (ext_anim.lua),0..3,rot/trans,L:T154_anim_lg_front_defl,r,gears
+tu154b2/custom/anim/lg/front_pos,,nose gear extension 0..1 (ext_anim.lua),0..1,rot,L:T154_anim_lg_front_pos,r,"fuselage,gears,lamps"
+tu154b2/custom/anim/lg/front_turn,,nose wheel steer deg (ext_anim.lua),-70..60,rot,L:T154_anim_lg_front_turn,r,gears
+tu154b2/custom/anim/lg/main_pos_left,,"left main: 0..1 extension, <= -1 strut compression (ext_anim.lua)",-5..1,rot/trans,L:T154_anim_lg_main_pos_left,r,"aux_stuff,fuselage,gears"
+tu154b2/custom/anim/lg/main_pos_right,,"right main: 0..1 extension, <= -1 compression",-5..1,rot/trans,L:T154_anim_lg_main_pos_right,r,"aux_stuff,fuselage,gears"
+tu154b2/custom/anim/lg/main_rot_left,,"left bogie pitch deg: -11 retracted/airborne, ~0 on ground (eagle claw)",-15..15,rot,L:T154_anim_lg_main_rot_left,r,gears
+tu154b2/custom/anim/lg/main_rot_right,,right bogie pitch deg,-15..15,rot,L:T154_anim_lg_main_rot_right,r,gears
+tu154b2/custom/anim/pax_door_1,,front pax door 0..1,0..1,hide/rot,L:T154_anim_pax_door_1,r,"fuselage,glass_outside_doors,plackards"
+tu154b2/custom/anim/pax_door_2,,middle pax door 0..1,0..1,hide/rot,L:T154_anim_pax_door_2,r,"fuselage,glass_outside_doors,plackards"
+tu154b2/custom/anim/pax_door_3,,rear service door 0..1,0..1,rot,L:T154_anim_pax_door_3,r,"fuselage,glass_outside_doors"
+tu154b2/custom/anim/rudder_anim,,"rudder deg for the model (XP + = TE left), ext_anim.lua",-35..35,rot,L:T154_anim_rudder_anim,r,fuselage
+tu154b2/custom/anim/sensors_caps,,pitot/sensor covers shown 0/1,0..0,hide,L:T154_anim_sensors_caps,r,"aux_stuff,aux_stuff_1"
+tu154b2/custom/anim/spd_brk_inn_left,,"inner speedbrake (airbrake) deg, flight_controls.lua",0..60,rot,L:T154_anim_spd_brk_inn_left,r,wings
+tu154b2/custom/anim/spd_brk_inn_right,,inner speedbrake deg,0..60,rot,L:T154_anim_spd_brk_inn_right,r,wings
+tu154b2/custom/anim/wing_flx_left,,"wing flex deg (+ up), ext_anim.lua",-3..5,rot,L:T154_anim_wing_flx_left,r,"glass_outside_doors,lamps,lites,snow_on_fuse,wings"
+tu154b2/custom/anim/wing_flx_right,,wing flex deg (+ up),-3..5,rot,L:T154_anim_wing_flx_right,r,"glass_outside_doors,lamps,lites,snow_on_fuse,wings"
+tu154b2/custom/lights/beacon_light_B,,belly beacon flash state 0/1 (lights logic),-0.1..1,hide/light_level,L:T154_lights_beacon_light_B,r,"lamps,lites"
+tu154b2/custom/lights/beacon_light_T,,top beacon flash state 0/1,-0.1..1,hide/light_level,L:T154_lights_beacon_light_T,r,"lamps,lites"
+tu154b2/custom/lights/white_light_left,,left wing-tip white tail light 0/1,-0.1..0.5,hide,L:T154_lights_white_light_left,r,lites
+tu154b2/custom/lights/white_light_right,,right wing-tip white tail light 0/1,-0.1..0.5,hide,L:T154_lights_white_light_right,r,lites
+tu154b2/custom/sc/rev_eff_0,,engine 1 reverser buckets 0..1 (rev effective),0..1,rot,L:T154_sc_rev_eff_0,r,engines
+tu154b2/custom/sc/rev_eff_2,,engine 3 reverser buckets 0..1.7,0..1,rot,L:T154_sc_rev_eff_2,r,engines
+tu154b2/custom/anim/light_open_left,,landing lamp extension L (ext_lights.lua; = acf_gear_deploy[3]/[5]; 03/12 nose/wing lamps hung out on the ground with the GEAR fallback),0..1,rot,L:T154_anim_light_open_left,r,lamps
+tu154b2/custom/anim/light_open_right,,landing lamp extension R (ext_lights.lua; = acf_gear_deploy[4]/[6]),0..1,rot,L:T154_anim_light_open_right,r,lamps
+tu154b2/custom/cabin/hidden,,passenger cabin hidden (EFB Settings > Cabin; port_cabin.js),0..1,hide,L:T154_cabin_hidden,r,cab_salon

@@ -1,0 +1,21 @@
+
+[Switches.0]
+BeaconLights = False
+LandingLights = False
+LogoLights = False
+NavLights = False
+RecognitionLights = False
+StrobeLights = False
+TaxiLights = False
+WingLights = False
+
+[Electrical.0]
+Battery[Battery1] = Switch:True #Capacity:2000
+Battery[Battery2] = Switch:True #Capacity:2000
+
+MSFS 2024 SDK start-state requirements (spawn pilot / walkaround): on the ground, parking brake set
+[SimVars.0]
+SimOnGround = True
+
+[Controls.0]
+ParkingBrake = 100.00

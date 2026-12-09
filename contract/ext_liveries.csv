@@ -1,0 +1,15 @@
+msfs_livery_folder,livery_name,xp_livery_folder,atc_id,callsign_icao,T154_cockpit_look,has_antenna,has_autoladder,t154_config_json
+UTA_RA-85777,UTair RA-85777,0_Utair RA-85777,RA-85777,UTA,0,NO,NO,"{""SIM"":{""has_antenna"":""NO"",""winglets"":""NO"",""sync_lights"":""CPT"",""sync_baro"":""CPT"",""has_autoladder"":""NO"",""ground"":0}}"
+BRU_Belavia,Belavia EW-85748,Belavia,EW-85748,BRU,0,NO,NO,"{""SIM"":{""has_antenna"":""NO"",""winglets"":""NO"",""sync_lights"":""CPT"",""sync_baro"":""CPT"",""has_autoladder"":""NO"",""ground"":0}}"
+PLF_102,Republic of Poland 102,Republic of Poland,102,PLF,0,,,
+PLF_Retro,Republic of Poland (retro) SP-LCK,Republic of Poland-Retro Livery,SP-LCK,PLF,0,,,
+RFF_RussianAF,Russian Air Force RA-85041,Russian Air Force,RA-85041,RFF,0,NO,NO,"{""SIM"":{""has_antenna"":""NO"",""winglets"":""NO"",""sync_lights"":""CPT"",""sync_baro"":""CPT"",""has_autoladder"":""NO"",""ground"":0}}"
+SBI_RA-85688,S7 Airlines RA-85688,S7 Airlines RA-85688,RA-85688,SBI,0,NO,NO,"{""SIM"":{""has_antenna"":""NO"",""winglets"":""NO"",""sync_lights"":""CPT"",""sync_baro"":""CPT"",""has_autoladder"":""NO"",""ground"":0}}"
+DRU_Alrosa,ALROSA RA-85684,alrosa,RA-85684,DRU,0,NO,NO,"{""SIM"":{""ground"":0,""has_autoladder"":""NO"",""has_antenna"":""NO"",""sync_baro"":""CPT"",""sync_lights"":""CPT"",""slow_vario"":""YES"",""brake_heat"":""YES"",""ppd_icing"":""YES"",""winglets"":""NO"",""apu_heat_start"":""YES""}}"
+UTA_RA-85777_PL,UTair RA-85777 [PL cockpit],0_Utair RA-85777,RA-85777,UTA,1,NO,NO,"{""SIM"":{""has_antenna"":""NO"",""winglets"":""NO"",""sync_lights"":""CPT"",""sync_baro"":""CPT"",""has_autoladder"":""NO"",""ground"":0}}"
+BRU_Belavia_PL,Belavia EW-85748 [PL cockpit],Belavia,EW-85748,BRU,1,NO,NO,"{""SIM"":{""has_antenna"":""NO"",""winglets"":""NO"",""sync_lights"":""CPT"",""sync_baro"":""CPT"",""has_autoladder"":""NO"",""ground"":0}}"
+PLF_102_PL,Republic of Poland 102 [PL cockpit],Republic of Poland,102,PLF,1,,,
+PLF_Retro_PL,Republic of Poland (retro) SP-LCK [PL cockpit],Republic of Poland-Retro Livery,SP-LCK,PLF,1,,,
+RFF_RussianAF_PL,Russian Air Force RA-85041 [PL cockpit],Russian Air Force,RA-85041,RFF,1,NO,NO,"{""SIM"":{""has_antenna"":""NO"",""winglets"":""NO"",""sync_lights"":""CPT"",""sync_baro"":""CPT"",""has_autoladder"":""NO"",""ground"":0}}"
+SBI_RA-85688_PL,S7 Airlines RA-85688 [PL cockpit],S7 Airlines RA-85688,RA-85688,SBI,1,NO,NO,"{""SIM"":{""has_antenna"":""NO"",""winglets"":""NO"",""sync_lights"":""CPT"",""sync_baro"":""CPT"",""has_autoladder"":""NO"",""ground"":0}}"
+DRU_Alrosa_PL,ALROSA RA-85684 [PL cockpit],alrosa,RA-85684,DRU,1,NO,NO,"{""SIM"":{""ground"":0,""has_autoladder"":""NO"",""has_antenna"":""NO"",""sync_baro"":""CPT"",""sync_lights"":""CPT"",""slow_vario"":""YES"",""brake_heat"":""YES"",""ppd_icing"":""YES"",""winglets"":""NO"",""apu_heat_start"":""YES""}}"
