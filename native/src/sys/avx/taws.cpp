@@ -167,7 +167,7 @@ static void init() {
   sound_counter = 2; flight_phase = 0; last_flight_phase = 0;
   mode_1_2_active = mode_3_active = mode_4_active = false; mode_5_active = true; mode_7_active = false;
   alt_prev = 0; sm_vbe_vvi = 0; elev_now = 0;
-  set(D_taws_srpbz_off, 1);
+  set(D_taws_srpbz_off, 0);
   on_command(C_taws_srpbz_toggle, toggle);
 }
 static void split(double v, double &k, double &h) { k = std::floor(v * 0.001); h = std::floor((v - k * 1000) * 0.2) * 5; }

@@ -226,22 +226,22 @@ vbe/vbe_r_h_minus,cmd,,T154C_vbe_vbe_r_h_minus,w,,,hold,manip:command,1,tu154_co
 vbe/vbe_r_h_plus,cmd,,T154C_vbe_vbe_r_h_plus,w,,,hold,manip:command,1,tu154_cockpit:20344
 vbe/vbe_r_p_minus,cmd,,T154C_vbe_vbe_r_p_minus,w,,,hold,manip:command,1,tu154_cockpit:20363
 vbe/vbe_r_p_plus,cmd,,T154C_vbe_vbe_r_p_plus,w,,,hold,manip:command,1,tu154_cockpit:20361
-CMND=egpws/dis_flaps,dref,,T154X_CMND_egpws_dis_flaps,r,0,1,,anim,1,gns430:3772
-CMND=egpws/dis_gear,dref,,T154X_CMND_egpws_dis_gear,r,0,1,,anim,1,gns430:3764
-CMND=egpws/dis_gs,dref,,T154X_CMND_egpws_dis_gs,r,0,1,,anim,1,gns430:3748
-CMND=egpws/dis_rppz,dref,,T154X_CMND_egpws_dis_rppz,r,0,1,,anim,1,gns430:3756
-CMND=egpws/dis_sound,dref,,T154X_CMND_egpws_dis_sound,r,0,1,,anim,1,gns430:3780
-CMND=egpws/qfeqnh_chng,dref,,T154X_CMND_egpws_qfeqnh_chng,r,0,1,,anim,1,gns430:3732
+CMND=egpws/dis_flaps,dref,,T154X_CMND_egpws_dis_flaps,r,-2,3,,anim,1,gns430:3772
+CMND=egpws/dis_gear,dref,,T154X_CMND_egpws_dis_gear,r,-2,3,,anim,1,gns430:3764
+CMND=egpws/dis_gs,dref,,T154X_CMND_egpws_dis_gs,r,-2,3,,anim,1,gns430:3748
+CMND=egpws/dis_rppz,dref,,T154X_CMND_egpws_dis_rppz,r,-2,3,,anim,1,gns430:3756
+CMND=egpws/dis_sound,dref,,T154X_CMND_egpws_dis_sound,r,-2,3,,anim,1,gns430:3780
+CMND=egpws/qfeqnh_chng,dref,,T154X_CMND_egpws_qfeqnh_chng,r,-2,3,,anim,1,gns430:3732
 CMND=sim/autopilot/fdir_toggle,dref,,T154X_CMND_sim_autopilot_fdir_toggle,r,0,1,,anim,2,cockpit_details:90043 cockpit_details:90090
 CMND=sim/engines/TOGA_power,dref,,T154X_CMND_sim_engines_TOGA_power,r,0,1,,anim,2,cockpit_details:90047 cockpit_details:90094
 CMND=t154/itv_h_m,dref,,T154X_CMND_t154_itv_h_m,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:56676
 CMND=t154/itv_h_p,dref,,T154X_CMND_t154_itv_h_p,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:56672
 CMND=t154/itv_m_m,dref,,T154X_CMND_t154_itv_m_m,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:56668
 CMND=t154/itv_m_p,dref,,T154X_CMND_t154_itv_m_p,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:56664
-CMND=tcas2000/12btn,dref,,T154X_CMND_tcas2000_12btn,r,0,1,,anim,1,gns430:3789
-CMND=tcas2000/fidbtn,dref,,T154X_CMND_tcas2000_fidbtn,r,0,1,,anim,1,gns430:3670
-CMND=tcas2000/lpush,dref,,T154X_CMND_tcas2000_lpush,r,0,1,,anim,1,gns430:3685
-CMND=tcas2000/rpush,dref,,T154X_CMND_tcas2000_rpush,r,0,1,,anim,1,gns430:3692
+CMND=tcas2000/12btn,dref,,T154X_CMND_tcas2000_12btn,r,-2,3,,anim,1,gns430:3789
+CMND=tcas2000/fidbtn,dref,,T154X_CMND_tcas2000_fidbtn,r,-2,3,,anim,1,gns430:3670
+CMND=tcas2000/lpush,dref,,T154X_CMND_tcas2000_lpush,r,-2,3,,anim,1,gns430:3685
+CMND=tcas2000/rpush,dref,,T154X_CMND_tcas2000_rpush,r,-2,3,,anim,1,gns430:3692
 CMND=tu154b2/custom/kav/alt_key,dref,,T154X_CMND_tu154b2_custom_kav_alt_key,r,0,1,,anim,1,gtn750_cover:30930
 CMND=tu154b2/custom/kav/unit,dref,,T154X_CMND_tu154b2_custom_kav_unit,r,0,1,,anim,1,gtn750_cover:30934
 CMND=tu154b2/custom/kav/vs_key,dref,,T154X_CMND_tu154b2_custom_kav_vs_key,r,0,1,,anim,1,gtn750_cover:30926
@@ -412,7 +412,7 @@ sim/custom/gauges/eng/oil_qty_cap,dref,,T154X_sim_custom_gauges_eng_oil_qty_cap,
 sim/custom/gauges/misc/aoa_ind_new,dref,,T154X_sim_custom_gauges_misc_aoa_ind_new,r,0,1,,anim,1,cockpit_1_RUS:172959
 sim/custom/gauges/misc/gforce_maxn,dref,,T154X_sim_custom_gauges_misc_gforce_maxn,r,0,1,,anim,1,cockpit_1_RUS:172977
 sim/custom/gauges/misc/gforce_minn,dref,,T154X_sim_custom_gauges_misc_gforce_minn,r,0,1,,anim,1,cockpit_1_RUS:172983
-sim/custom/gauges/speed/speed_mid_1000,dref,,T154X_sim_custom_gauges_speed_speed_mid_1000,r,0,1,,anim,2,cockpit_1_RUS:169913 cockpit_1_RUS:172433
+sim/custom/gauges/speed/speed_mid_1000,dref,,T154X_sim_custom_gauges_speed_speed_mid_1000,r,-2,3,,anim,2,cockpit_1_RUS:169913 cockpit_1_RUS:172433
 sim/custom/gauges/vsi/vsi_lit_left,dref,,T154X_sim_custom_gauges_vsi_vsi_lit_left,r,0,1,,light,1,cockpit_1_RUS:168764
 sim/custom/gauges/vsi/vsi_lit_right,dref,,T154X_sim_custom_gauges_vsi_vsi_lit_right,r,0,1,,light,1,cockpit_1_RUS:168766
 sim/custom/kontur/info_knob2_l,dref,,T154X_sim_custom_kontur_info_knob2_l,w,-10000,10000,,manip:drag_axis,1,tu154_cockpit:20855
@@ -732,7 +732,7 @@ sim/custom/lights/zk_lamp_new,dref,,T154X_sim_custom_lights_zk_lamp_new,r,0,1,,l
 sim/custom/misc/itv_cap,dref,,T154X_sim_custom_misc_itv_cap,w,0,1,,manip:toggle,1,tu154_cockpit:24063
 sim/custom/misc/siv1,dref,,T154X_sim_custom_misc_siv1,r,0,1,,anim,1,cockpit_1_RUS:172057
 sim/custom/optimize,dref,,T154X_sim_custom_optimize,r,1,1,,vis,3,tu154_cockpit:20008 cockpit_1_RUS:168067 cockpit_lamps_RUS:49632
-sim/custom/other/eng_seat_move,dref,,T154X_sim_custom_other_eng_seat_move,rw,0,1,,anim|manip:drag_axis,4,tu154_cockpit:22654 cockpit_chairs:68513 plackards:90 tu154_cockpit:22655
+sim/custom/other/eng_seat_move,dref,,T154X_sim_custom_other_eng_seat_move,rw,-2,3,,anim|manip:drag_axis,4,tu154_cockpit:22654 cockpit_chairs:68513 plackards:90 tu154_cockpit:22655
 sim/custom/other/left_seat_move,dref,,T154X_sim_custom_other_left_seat_move,r,0,1,,anim,4,tu154_cockpit:22614 cockpit_chairs:68407 cockpit_chairs:68433 plackards:108
 sim/custom/other/left_seat_move_start,dref,,T154X_sim_custom_other_left_seat_move_start,w,0,1,,manip:toggle,1,tu154_cockpit:22628
 sim/custom/other/left_seat_pos,dref,,T154X_sim_custom_other_left_seat_pos,rw,0,1,,anim|manip:drag_axis,4,tu154_cockpit:22622 cockpit_chairs:68415 plackards:116 tu154_cockpit:22623
@@ -742,9 +742,9 @@ sim/custom/other/pedal_left_sw,dref,,T154X_sim_custom_other_pedal_left_sw,rw,-1,
 sim/custom/other/pedal_right_pos,dref,,T154X_sim_custom_other_pedal_right_pos,r,0,1,,anim,1,cockpit_details:89877
 sim/custom/other/pedal_right_sw,dref,,T154X_sim_custom_other_pedal_right_sw,rw,-1,1,,anim|manip:push,3,sard_scales:37547 tu154_cockpit:20168 tu154_cockpit:20177
 sim/custom/other/radio_seat_move,dref,,T154X_sim_custom_other_radio_seat_move,rw,0,1,,anim|manip:drag_axis,4,tu154_cockpit:22645 cockpit_chairs:68508 plackards:102 tu154_cockpit:22650
-sim/custom/other/right_seat_move,dref,,T154X_sim_custom_other_right_seat_move,r,0,1,,anim,7,tu154_cockpit:22584 cockpit_details:89867 cockpit_chairs:68251 cockpit_chairs:68377 cockpit_lamps_RUS:49768 azs_panels:3536 plackards:122
+sim/custom/other/right_seat_move,dref,,T154X_sim_custom_other_right_seat_move,r,-2,3,,anim,7,tu154_cockpit:22584 cockpit_details:89867 cockpit_chairs:68251 cockpit_chairs:68377 cockpit_lamps_RUS:49768 azs_panels:3536 plackards:122
 sim/custom/other/right_seat_move_start,dref,,T154X_sim_custom_other_right_seat_move_start,w,0,1,,manip:toggle,1,tu154_cockpit:22595
-sim/custom/other/right_seat_pos,dref,,T154X_sim_custom_other_right_seat_pos,rw,0,1,,anim|manip:drag_axis,7,tu154_cockpit:22589 cockpit_details:89872 cockpit_chairs:68256 cockpit_lamps_RUS:49773 azs_panels:3535 plackards:127 tu154_cockpit:22590
+sim/custom/other/right_seat_pos,dref,,T154X_sim_custom_other_right_seat_pos,rw,-2,3,,anim|manip:drag_axis,7,tu154_cockpit:22589 cockpit_details:89872 cockpit_chairs:68256 cockpit_lamps_RUS:49773 azs_panels:3535 plackards:127 tu154_cockpit:22590
 sim/custom/other/sgu,dref,,T154X_sim_custom_other_sgu,rw,0,2,,anim|manip:drag_axis,2,cockpit_1_RUS:172082 tu154_cockpit:20180
 sim/custom/radio/compass_adf1,dref,,T154X_sim_custom_radio_compass_adf1,r,0,1,,anim,1,cockpit_chairs:68658
 sim/custom/radio/compass_adf2,dref,,T154X_sim_custom_radio_compass_adf2,r,0,1,,anim,1,cockpit_chairs:68635
@@ -864,10 +864,10 @@ sim/custom/t154gnd/rp_test_push,dref,,T154X_sim_custom_t154gnd_rp_test_push,rw,0
 sim/custom/t154gnd/rp_to_azs_lamp,dref,,T154X_sim_custom_t154gnd_rp_to_azs_lamp,r,0,1,,light,1,cockpit_lamps_RUS:49751
 sim/custom/t154gnd/stremya1,dref,,T154X_sim_custom_t154gnd_stremya1,r,1,20,,vis,2,plackards:68 plackards:79
 sim/custom/t154gnd/stremya2,dref,,T154X_sim_custom_t154gnd_stremya2,r,1,20,,vis,2,plackards:69 plackards:80
-sim/custom/tcas2000/l1,dref,,T154X_sim_custom_tcas2000_l1,r,0,1,,anim,1,gns430:3679
-sim/custom/tcas2000/l2,dref,,T154X_sim_custom_tcas2000_l2,r,0,1,,anim,1,gns430:3687
-sim/custom/tcas2000/r1,dref,,T154X_sim_custom_tcas2000_r1,r,0,1,,anim,1,gns430:3700
-sim/custom/tcas2000/r2,dref,,T154X_sim_custom_tcas2000_r2,r,0,1,,anim,1,gns430:3694
+sim/custom/tcas2000/l1,dref,,T154X_sim_custom_tcas2000_l1,r,-2,3,,anim,1,gns430:3679
+sim/custom/tcas2000/l2,dref,,T154X_sim_custom_tcas2000_l2,r,-2,3,,anim,1,gns430:3687
+sim/custom/tcas2000/r1,dref,,T154X_sim_custom_tcas2000_r1,r,-2,3,,anim,1,gns430:3700
+sim/custom/tcas2000/r2,dref,,T154X_sim_custom_tcas2000_r2,r,-2,3,,anim,1,gns430:3694
 sim/custom/tcas2000/ta_sel_l,dref,,T154X_sim_custom_tcas2000_ta_sel_l,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:168843 tu154_cockpit:20326
 sim/custom/tcas2000/ta_sel_r,dref,,T154X_sim_custom_tcas2000_ta_sel_r,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:168847 tu154_cockpit:20328
 sim/custom/tcas2000/tcas_pwr,dref,,T154X_sim_custom_tcas2000_tcas_pwr,r,0,1,,light,3,gns430:3668 gns430:3671 gns430:3675
@@ -938,7 +938,7 @@ swanim/sim/custom/switchers/ovhd/groza_1,dref,,T154X_swanim_sim_custom_switchers
 swanim/sim/custom/switchers/ovhd/groza_2,dref,,T154X_swanim_sim_custom_switchers_ovhd_groza_2,r,0,1,,anim,1,cockpit_1_RUS:169834
 swanim/sim/custom/switchers/sard/sard_pribor_cap1,dref,,T154X_swanim_sim_custom_switchers_sard_sard_pribor_cap1,r,0,1,,anim,2,tu154_cockpit:21418 cockpit_2:25505
 swanim/sim/custom/switchers/sard/sard_pribor_cap2,dref,,T154X_swanim_sim_custom_switchers_sard_sard_pribor_cap2,r,0,1,,anim,2,tu154_cockpit:21425 cockpit_2:25499
-swanim/sim/custom/switchers/tcas_select,dref,,T154X_swanim_sim_custom_switchers_tcas_select,r,0,1,,anim,1,cockpit_1_RUS:168795
+swanim/sim/custom/switchers/tcas_select,dref,,T154X_swanim_sim_custom_switchers_tcas_select,r,-2,3,,anim,1,cockpit_1_RUS:168795
 swanim/sim/custom/t154/ppn13_absu_test,dref,,T154X_swanim_sim_custom_t154_ppn13_absu_test,r,0,1,,anim,1,cockpit_eng_shell_M_RUS:6728
 swanim/sim/custom/t154/ppn13_cap,dref,,T154X_swanim_sim_custom_t154_ppn13_cap,r,0,1,,anim,3,tu154_cockpit:24144 cockpit_eng_shell_M_RUS:6667 cockpit_eng_shell_M_RUS:6675
 swanim/sim/custom/t154/ppn13_sbk_test,dref,,T154X_swanim_sim_custom_t154_ppn13_sbk_test,r,0,1,,anim,1,cockpit_eng_shell_M_RUS:6734
@@ -957,7 +957,7 @@ swanim/tu154b2/custom/buttons/console/absu_arrest_cap,dref,,T154X_swanim_tu154b2
 swanim/tu154b2/custom/buttons/console/absu_throt_off_1,dref,,T154X_swanim_tu154b2_custom_buttons_console_absu_throt_off_1,r,0,1,,anim,1,cockpit_lamps_RUS:50908
 swanim/tu154b2/custom/buttons/console/absu_throt_off_2,dref,,T154X_swanim_tu154b2_custom_buttons_console_absu_throt_off_2,r,0,1,,anim,1,cockpit_lamps_RUS:50913
 swanim/tu154b2/custom/buttons/console/absu_throt_off_3,dref,,T154X_swanim_tu154b2_custom_buttons_console_absu_throt_off_3,r,0,1,,anim,1,cockpit_lamps_RUS:50918
-swanim/tu154b2/custom/buttons/nvu/nvu_ctr_btn,dref,,T154X_swanim_tu154b2_custom_buttons_nvu_nvu_ctr_btn,r,0,1,,anim,1,cockpit_1_RUS:174834
+swanim/tu154b2/custom/buttons/nvu/nvu_ctr_btn,dref,,T154X_swanim_tu154b2_custom_buttons_nvu_nvu_ctr_btn,r,-2,3,,anim,1,cockpit_1_RUS:174834
 swanim/tu154b2/custom/buttons/ovhd/transponder_emerg_cap,dref,,T154X_swanim_tu154b2_custom_buttons_ovhd_transponder_emerg_cap,r,0,1,,anim,2,tu154_cockpit:20520 cockpit_1_RUS:168943
 swanim/tu154b2/custom/controll/contr_force_cap,dref,,T154X_swanim_tu154b2_custom_controll_contr_force_cap,r,0,1,,anim,2,tu154_cockpit:21453 cockpit_1_RUS:173110
 swanim/tu154b2/custom/controll/contr_force_set,dref,,T154X_swanim_tu154b2_custom_controll_contr_force_set,r,0,1,,anim,1,cockpit_1_RUS:173116
@@ -982,7 +982,7 @@ swanim/tu154b2/custom/lights/strobe_set,dref,,T154X_swanim_tu154b2_custom_lights
 swanim/tu154b2/custom/lights/tail_light_set,dref,,T154X_swanim_tu154b2_custom_lights_tail_light_set,r,0,1,,anim,1,sard_scales:37877
 swanim/tu154b2/custom/lights/wing_light_left_set,dref,,T154X_swanim_tu154b2_custom_lights_wing_light_left_set,r,0,1,,anim,1,sard_scales:37913
 swanim/tu154b2/custom/lights/wing_light_right_set,dref,,T154X_swanim_tu154b2_custom_lights_wing_light_right_set,r,0,1,,anim,1,sard_scales:37895
-swanim/tu154b2/custom/switchers/ZK_select,dref,,T154X_swanim_tu154b2_custom_switchers_ZK_select,r,0,1,,anim,1,cockpit_1_RUS:173907
+swanim/tu154b2/custom/switchers/ZK_select,dref,,T154X_swanim_tu154b2_custom_switchers_ZK_select,r,-2,3,,anim,1,cockpit_1_RUS:173907
 swanim/tu154b2/custom/switchers/airbleed/cabin1_mode_set,dref,,T154X_swanim_tu154b2_custom_switchers_airbleed_cabin1_mode_set,r,0,3,,anim,3,cockpit_eng_gauges_M_RUS:56296 cockpit_eng_gauges_M_RUS:56304 cockpit_eng_gauges_M_RUS:56312
 swanim/tu154b2/custom/switchers/airbleed/cabin2_mode_set,dref,,T154X_swanim_tu154b2_custom_switchers_airbleed_cabin2_mode_set,r,0,3,,anim,3,cockpit_eng_gauges_M_RUS:56323 cockpit_eng_gauges_M_RUS:56331 cockpit_eng_gauges_M_RUS:56339
 swanim/tu154b2/custom/switchers/airbleed/cabin_sel,dref,,T154X_swanim_tu154b2_custom_switchers_airbleed_cabin_sel,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:56244
@@ -1027,11 +1027,11 @@ swanim/tu154b2/custom/switchers/console/buster_on_1,dref,,T154X_swanim_tu154b2_c
 swanim/tu154b2/custom/switchers/console/buster_on_2,dref,,T154X_swanim_tu154b2_custom_switchers_console_buster_on_2,r,0,1,,anim,1,cockpit_1_RUS:173571
 swanim/tu154b2/custom/switchers/console/buster_on_3,dref,,T154X_swanim_tu154b2_custom_switchers_console_buster_on_3,r,0,1,,anim,1,cockpit_1_RUS:173577
 swanim/tu154b2/custom/switchers/console/emerg_elev_trimm_cap,dref,,T154X_swanim_tu154b2_custom_switchers_console_emerg_elev_trimm_cap,r,0,1,,anim,2,tu154_cockpit:21385 cockpit_1_RUS:173726
-swanim/tu154b2/custom/switchers/console/nvu_calc_on,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_calc_on,r,0,1,,anim,1,cockpit_1_RUS:174861
-swanim/tu154b2/custom/switchers/console/nvu_corr_on,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_corr_on,r,0,1,,anim,1,cockpit_1_RUS:174871
-swanim/tu154b2/custom/switchers/console/nvu_param_sel,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_param_sel,r,0,1,,anim,1,cockpit_1_RUS:174807
-swanim/tu154b2/custom/switchers/console/nvu_power_on,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_power_on,r,0,1,,anim,1,cockpit_1_RUS:174851
-swanim/tu154b2/custom/switchers/console/nvu_turn_sel,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_turn_sel,r,0,1,,anim,1,cockpit_1_RUS:174817
+swanim/tu154b2/custom/switchers/console/nvu_calc_on,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_calc_on,r,-2,3,,anim,1,cockpit_1_RUS:174861
+swanim/tu154b2/custom/switchers/console/nvu_corr_on,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_corr_on,r,-2,3,,anim,1,cockpit_1_RUS:174871
+swanim/tu154b2/custom/switchers/console/nvu_param_sel,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_param_sel,r,-2,3,,anim,1,cockpit_1_RUS:174807
+swanim/tu154b2/custom/switchers/console/nvu_power_on,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_power_on,r,-2,3,,anim,1,cockpit_1_RUS:174851
+swanim/tu154b2/custom/switchers/console/nvu_turn_sel,dref,,T154X_swanim_tu154b2_custom_switchers_console_nvu_turn_sel,r,-2,3,,anim,1,cockpit_1_RUS:174817
 swanim/tu154b2/custom/switchers/eng/antiice_eng_1,dref,,T154X_swanim_tu154b2_custom_switchers_eng_antiice_eng_1,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:55406
 swanim/tu154b2/custom/switchers/eng/antiice_eng_2,dref,,T154X_swanim_tu154b2_custom_switchers_eng_antiice_eng_2,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:55412
 swanim/tu154b2/custom/switchers/eng/antiice_eng_3,dref,,T154X_swanim_tu154b2_custom_switchers_eng_antiice_eng_3,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:55418
@@ -1174,7 +1174,7 @@ swanim/tu154b2/custom/switchers/nav_1_mode,dref,,T154X_swanim_tu154b2_custom_swi
 swanim/tu154b2/custom/switchers/nav_2_man_auto,dref,,T154X_swanim_tu154b2_custom_switchers_nav_2_man_auto,r,0,1,,anim,1,cockpit_1_RUS:174454
 swanim/tu154b2/custom/switchers/nav_2_mile_km,dref,,T154X_swanim_tu154b2_custom_switchers_nav_2_mile_km,r,0,1,,anim,1,cockpit_1_RUS:174460
 swanim/tu154b2/custom/switchers/nav_2_mode,dref,,T154X_swanim_tu154b2_custom_switchers_nav_2_mode,r,0,1,,anim,1,cockpit_1_RUS:174448
-swanim/tu154b2/custom/switchers/nav_select,dref,,T154X_swanim_tu154b2_custom_switchers_nav_select,r,0,1,,anim,1,cockpit_1_RUS:173922
+swanim/tu154b2/custom/switchers/nav_select,dref,,T154X_swanim_tu154b2_custom_switchers_nav_select,r,-2,3,,anim,1,cockpit_1_RUS:173922
 swanim/tu154b2/custom/switchers/nosewheel_turn_cap,dref,,T154X_swanim_tu154b2_custom_switchers_nosewheel_turn_cap,r,0,1,,anim,2,tu154_cockpit:21502 cockpit_1_RUS:172276
 swanim/tu154b2/custom/switchers/nosewheel_turn_enable,dref,,T154X_swanim_tu154b2_custom_switchers_nosewheel_turn_enable,r,0,1,,anim,1,cockpit_details:90052
 swanim/tu154b2/custom/switchers/nosewheel_turn_sel,dref,,T154X_swanim_tu154b2_custom_switchers_nosewheel_turn_sel,r,0,1,,anim,1,cockpit_1_RUS:172270
@@ -1385,11 +1385,11 @@ tu154b2/custom/buttons/lamp_test_upper_gear,dref,,T154_buttons_lamp_test_upper_g
 tu154b2/custom/buttons/misc/fuel_front_max,dref,,T154_buttons_misc_fuel_front_max,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:172471 tu154_cockpit:21656
 tu154b2/custom/buttons/misc/fuel_front_zero,dref,,T154_buttons_misc_fuel_front_zero,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:172447 tu154_cockpit:21654
 tu154b2/custom/buttons/nvu/nvu_ctr_btn,dref,,T154_buttons_nvu_nvu_ctr_btn,w,0,1,,manip:toggle,1,tu154_cockpit:24199
-tu154b2/custom/buttons/nvu/nvu_left_btn,dref,,T154_buttons_nvu_nvu_left_btn,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:174826 tu154_cockpit:24187
-tu154b2/custom/buttons/nvu/nvu_right_btn,dref,,T154_buttons_nvu_nvu_right_btn,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:174842 tu154_cockpit:24211
+tu154b2/custom/buttons/nvu/nvu_left_btn,dref,,T154_buttons_nvu_nvu_left_btn,rw,-2,3,,anim|manip:push,2,cockpit_1_RUS:174826 tu154_cockpit:24187
+tu154b2/custom/buttons/nvu/nvu_right_btn,dref,,T154_buttons_nvu_nvu_right_btn,rw,-2,3,,anim|manip:push,2,cockpit_1_RUS:174842 tu154_cockpit:24211
 tu154b2/custom/buttons/ovhd/ark_1_ramka,dref,,T154_buttons_ovhd_ark_1_ramka,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:173518 tu154_cockpit:21257
 tu154b2/custom/buttons/ovhd/ark_2_ramka,dref,,T154_buttons_ovhd_ark_2_ramka,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:173522 tu154_cockpit:21259
-tu154b2/custom/buttons/ovhd/egpws_control,dref,,T154_buttons_ovhd_egpws_control,w,0,1,,manip:push,1,tu154_cockpit:20486
+tu154b2/custom/buttons/ovhd/egpws_control,dref,,T154_buttons_ovhd_egpws_control,rw,-2,3,,manip:push,1,tu154_cockpit:20486
 tu154b2/custom/buttons/ovhd/nav_1_but_1,dref,,T154_buttons_ovhd_nav_1_but_1,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:174465 tu154_cockpit:23019
 tu154b2/custom/buttons/ovhd/nav_1_but_2,dref,,T154_buttons_ovhd_nav_1_but_2,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:174469 tu154_cockpit:23021
 tu154b2/custom/buttons/ovhd/nav_1_but_3,dref,,T154_buttons_ovhd_nav_1_but_3,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:174473 tu154_cockpit:23023
@@ -1412,7 +1412,7 @@ tu154b2/custom/buttons/ovhd/transponder_control,dref,,T154_buttons_ovhd_transpon
 tu154b2/custom/buttons/ovhd/transponder_emerg,dref,,T154_buttons_ovhd_transponder_emerg,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:168918 tu154_cockpit:20515
 tu154b2/custom/buttons/ovhd/transponder_emerg_cap,dref,,T154_buttons_ovhd_transponder_emerg_cap,w,0,1,,manip:toggle,1,tu154_cockpit:20522
 tu154b2/custom/buttons/ovhd/transponder_sign,dref,,T154_buttons_ovhd_transponder_sign,rw,0,1,,anim|manip:push,2,cockpit_1_RUS:168938 tu154_cockpit:20517
-tu154b2/custom/buttons/tcas/tcas_ident_btn,dref,,T154_buttons_tcas_tcas_ident_btn,rw,0,1,,anim|manip:push,2,gns430:3674 tu154_cockpit:20481
+tu154b2/custom/buttons/tcas/tcas_ident_btn,dref,,T154_buttons_tcas_tcas_ident_btn,rw,-2,3,,anim|manip:push,2,gns430:3674 tu154_cockpit:20481
 tu154b2/custom/card/s1,dref,,T154_card_s1,r,-99,99,,vis,72,cockpit_chairs:68688 cockpit_chairs:68689 cockpit_chairs:68691 cockpit_chairs:68693 cockpit_chairs:68695 cockpit_chairs:68697 cockpit_chairs:68699 cockpit_chairs:68701 cockpit_chairs:68705 cockpit_chairs:68710 cockpit_chairs:68715 cockpit_chairs:68717
 tu154b2/custom/card/s2,dref,,T154_card_s2,r,-99,99,,vis,72,cockpit_chairs:68938 cockpit_chairs:68939 cockpit_chairs:68941 cockpit_chairs:68943 cockpit_chairs:68945 cockpit_chairs:68947 cockpit_chairs:68949 cockpit_chairs:68951 cockpit_chairs:68955 cockpit_chairs:68960 cockpit_chairs:68965 cockpit_chairs:68967
 tu154b2/custom/card/s3,dref,,T154_card_s3,r,-99,99,,vis,72,cockpit_chairs:69188 cockpit_chairs:69189 cockpit_chairs:69191 cockpit_chairs:69193 cockpit_chairs:69195 cockpit_chairs:69197 cockpit_chairs:69199 cockpit_chairs:69201 cockpit_chairs:69205 cockpit_chairs:69210 cockpit_chairs:69215 cockpit_chairs:69217
@@ -1549,7 +1549,7 @@ tu154b2/custom/gauges/alt/vbe_mode_but_right,dref,,T154_gauges_alt_vbe_mode_but_
 tu154b2/custom/gauges/alt/vd15_alt_eng,dref,,T154_gauges_alt_vd15_alt_eng,r,0,10000,,anim,3,cockpit_eng_gauges_M_RUS:55123 cockpit_eng_gauges_M_RUS:55130 cockpit_eng_gauges_M_RUS:55136
 tu154b2/custom/gauges/alt/vd15_alt_right,dref,,T154_gauges_alt_vd15_alt_right,r,0,10000,,anim,3,cockpit_1_RUS:172592 cockpit_1_RUS:172600 cockpit_1_RUS:172606
 tu154b2/custom/gauges/alt/vd15_pressure_eng,dref,,T154_gauges_alt_vd15_pressure_eng,rw,0,800,,anim|manip:drag_axis,3,vm15_scale:121 cockpit_eng_gauges_M_RUS:55148 tu154_cockpit:23728
-tu154b2/custom/gauges/alt/vd15_pressure_left,dref,,T154_gauges_alt_vd15_pressure_left,r,700,800,,anim,1,vm15_scale:107
+tu154b2/custom/gauges/alt/vd15_pressure_left,dref,,T154_gauges_alt_vd15_pressure_left,rw,-2,800,,anim,1,vm15_scale:107
 tu154b2/custom/gauges/alt/vd15_pressure_right,dref,,T154_gauges_alt_vd15_pressure_right,rw,0,800,,anim|manip:drag_axis,3,cockpit_1_RUS:172618 vm15_scale:114 tu154_cockpit:21646
 tu154b2/custom/gauges/alt/vd15_tri_needle_eng,dref,,T154_gauges_alt_vd15_tri_needle_eng,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:55142
 tu154b2/custom/gauges/alt/vd15_tri_needle_left,dref,,T154_gauges_alt_vd15_tri_needle_left,rw,-800,800,,anim|manip:drag_axis,2,tu154_cockpit:20973 tu154_cockpit:20975
@@ -1686,10 +1686,10 @@ tu154b2/custom/gauges/misc/flap_right_ind,dref,,T154_gauges_misc_flap_right_ind,
 tu154b2/custom/gauges/misc/fuel_front_ind,dref,,T154_gauges_misc_fuel_front_ind,r,0,10000,,anim,1,cockpit_1_RUS:173046
 tu154b2/custom/gauges/misc/gforce_ind,dref,,T154_gauges_misc_gforce_ind,r,0,1,,anim,1,cockpit_1_RUS:172971
 tu154b2/custom/gauges/misc/rudder_pos_ind,dref,,T154_gauges_misc_rudder_pos_ind,r,0,1,,anim,1,cockpit_1_RUS:173027
-tu154b2/custom/gauges/misc/slip_rate_ind,dref,,T154_gauges_misc_slip_rate_ind,r,0,5,,anim,3,cockpit_1_RUS:173748 cockpit_1_RUS:173756 cockpit_1_RUS:174394
+tu154b2/custom/gauges/misc/slip_rate_ind,dref,,T154_gauges_misc_slip_rate_ind,r,-10,15,,anim,3,cockpit_1_RUS:173748 cockpit_1_RUS:173756 cockpit_1_RUS:174394
 tu154b2/custom/gauges/misc/stab_ind,dref,,T154_gauges_misc_stab_ind,r,0,6,,anim,1,cockpit_1_RUS:172989
 tu154b2/custom/gauges/misc/thermo_outside,dref,,T154_gauges_misc_thermo_outside,r,0,100,,anim,2,cockpit_1_RUS:173020 cockpit_eng_gauges_M_RUS:56536
-tu154b2/custom/gauges/misc/turn_rate_ind,dref,,T154_gauges_misc_turn_rate_ind,r,0,45,,anim,1,cockpit_1_RUS:174388
+tu154b2/custom/gauges/misc/turn_rate_ind,dref,,T154_gauges_misc_turn_rate_ind,r,-90,135,,anim,1,cockpit_1_RUS:174388
 tu154b2/custom/gauges/speed/ias_left,dref,,T154_gauges_speed_ias_left,r,0,1,,anim,1,cockpit_1_RUS:172386
 tu154b2/custom/gauges/speed/ias_right,dref,,T154_gauges_speed_ias_right,r,0,1,,anim,1,cockpit_1_RUS:172399
 tu154b2/custom/gauges/speed/ias_yellow_left,dref,,T154_gauges_speed_ias_yellow_left,r,0,1,,anim,1,cockpit_1_RUS:172393
@@ -1702,8 +1702,8 @@ tu154b2/custom/gauges/speed/kus_tas_left,dref,,T154_gauges_speed_kus_tas_left,r,
 tu154b2/custom/gauges/speed/kus_tas_right,dref,,T154_gauges_speed_kus_tas_right,r,0,1,,anim,1,cockpit_1_RUS:172380
 tu154b2/custom/gauges/speed/mach_left,dref,,T154_gauges_speed_mach_left,r,0.3,1,,anim,1,cockpit_1_RUS:172412
 tu154b2/custom/gauges/speed/mach_right,dref,,T154_gauges_speed_mach_right,r,0,0.7,,anim,1,cockpit_1_RUS:172423
-tu154b2/custom/gauges/speed/speed_mid_flag,dref,,T154_gauges_speed_speed_mid_flag,rw,0,1,,anim|manip:toggle,3,cockpit_1_RUS:169921 cockpit_1_RUS:170584 tu154_cockpit:20739
-tu154b2/custom/gauges/speed/speed_mid_needle,dref,,T154_gauges_speed_speed_mid_needle,r,0,1,,anim,1,cockpit_1_RUS:170591
+tu154b2/custom/gauges/speed/speed_mid_flag,dref,,T154_gauges_speed_speed_mid_flag,rw,-2,3,,anim|manip:toggle,3,cockpit_1_RUS:169921 cockpit_1_RUS:170584 tu154_cockpit:20739
+tu154b2/custom/gauges/speed/speed_mid_needle,dref,,T154_gauges_speed_speed_mid_needle,r,-2,3,,anim,1,cockpit_1_RUS:170591
 tu154b2/custom/gauges/vsi/vsi_brt_left,dref,,T154_gauges_vsi_vsi_brt_left,rw,0,1,,anim|manip:drag_axis,2,cockpit_1_RUS:168859 tu154_cockpit:20373
 tu154b2/custom/gauges/vsi/vsi_brt_right,dref,,T154_gauges_vsi_vsi_brt_right,rw,0,1,,anim|manip:drag_axis,2,cockpit_1_RUS:168852 tu154_cockpit:20370
 tu154b2/custom/kav/alt_ft,dref,,T154_kav_alt_ft,r,-99999,99999,,anim,1,gtn750_cover:30843
@@ -2373,3 +2373,167 @@ tu154b2/custom/wxr/gain,dref,,T154_wxr_gain,r,0,2,,anim,1,gtn750:138068
 tu154b2/custom/wxr/mode,dref,,T154_wxr_mode,r,0,5,,anim,1,gtn750:138041
 tu154b2/custom/wxr/range,dref,,T154_wxr_range,r,0,5,,anim,1,gtn750:138050
 tu154b2/custom/wxr/tilt,dref,,T154_wxr_tilt,r,-15,15,,anim,1,gtn750:138059
+custom/KLN90/Decrease_Brightness,cmd,,T154C_custom_KLN90_Decrease_Brightness,w,,,once,manip:command_knob,1,tu154_cockpit:22195
+custom/KLN90/Increase_Brightness,cmd,,T154C_custom_KLN90_Increase_Brightness,w,,,once,manip:command_knob,1,tu154_cockpit:22195
+custom/KLN90/Press_CLR,cmd,,T154C_custom_KLN90_Press_CLR,w,,,hold,manip:command,1,tu154_cockpit:22197
+custom/KLN90/Press_ENT,cmd,,T154C_custom_KLN90_Press_ENT,w,,,hold,manip:command,1,tu154_cockpit:22201
+custom/KLN90/Toggle_Altitude_Page,cmd,,T154C_custom_KLN90_Toggle_Altitude_Page,w,,,hold,manip:command,1,tu154_cockpit:22221
+custom/KLN90/Toggle_Direct_To_Page,cmd,,T154C_custom_KLN90_Toggle_Direct_To_Page,w,,,hold,manip:command,1,tu154_cockpit:22199
+custom/KLN90/Toggle_KLN_90B_Panel,cmd,,T154C_custom_KLN90_Toggle_KLN_90B_Panel,w,,,hold,manip:command,1,tu154_cockpit:22192
+custom/KLN90/Toggle_Left_Cursor,cmd,,T154C_custom_KLN90_Toggle_Left_Cursor,w,,,hold,manip:command,1,tu154_cockpit:22207
+custom/KLN90/Toggle_Message_Page,cmd,,T154C_custom_KLN90_Toggle_Message_Page,w,,,hold,manip:command,1,tu154_cockpit:22209
+custom/KLN90/Toggle_Power_Switch,cmd,,T154C_custom_KLN90_Toggle_Power_Switch,w,,,hold,manip:command,1,tu154_cockpit:22211
+custom/KLN90/Toggle_Right_Cursor,cmd,,T154C_custom_KLN90_Toggle_Right_Cursor,w,,,hold,manip:command,1,tu154_cockpit:22219
+custom/KLN90/Toggle_Scan_Mode,cmd,,T154C_custom_KLN90_Toggle_Scan_Mode,w,,,hold,manip:command,1,tu154_cockpit:22213
+custom/KLN90/Turn_Left_Large_Knob_Clockwise,cmd,,T154C_custom_KLN90_Turn_Left_Large_Knob_Clockwise,w,,,once,manip:command_knob,1,tu154_cockpit:22203
+custom/KLN90/Turn_Left_Large_Knob_Counterclockwise,cmd,,T154C_custom_KLN90_Turn_Left_Large_Knob_Counterclockwise,w,,,once,manip:command_knob,1,tu154_cockpit:22203
+custom/KLN90/Turn_Left_Small_Knob_Clockwise,cmd,,T154C_custom_KLN90_Turn_Left_Small_Knob_Clockwise,w,,,once,manip:command_knob,1,tu154_cockpit:22205
+custom/KLN90/Turn_Left_Small_Knob_Counterclockwise,cmd,,T154C_custom_KLN90_Turn_Left_Small_Knob_Counterclockwise,w,,,once,manip:command_knob,1,tu154_cockpit:22205
+custom/KLN90/Turn_Right_Large_Knob_Clockwise,cmd,,T154C_custom_KLN90_Turn_Right_Large_Knob_Clockwise,w,,,once,manip:command_knob,1,tu154_cockpit:22215
+custom/KLN90/Turn_Right_Large_Knob_Counterclockwise,cmd,,T154C_custom_KLN90_Turn_Right_Large_Knob_Counterclockwise,w,,,once,manip:command_knob,1,tu154_cockpit:22215
+custom/KLN90/Turn_Right_Small_Knob_Clockwise,cmd,,T154C_custom_KLN90_Turn_Right_Small_Knob_Clockwise,w,,,once,manip:command_knob,1,tu154_cockpit:22217
+custom/KLN90/Turn_Right_Small_Knob_Counterclockwise,cmd,,T154C_custom_KLN90_Turn_Right_Small_Knob_Counterclockwise,w,,,once,manip:command_knob,1,tu154_cockpit:22217
+egpws/dis_flaps,cmd,,T154C_egpws_dis_flaps,w,,,hold,manip:command,1,tu154_cockpit:20499
+egpws/dis_gear,cmd,,T154C_egpws_dis_gear,w,,,hold,manip:command,1,tu154_cockpit:20497
+egpws/dis_gs,cmd,,T154C_egpws_dis_gs,w,,,hold,manip:command,1,tu154_cockpit:20446
+egpws/dis_sound,cmd,,T154C_egpws_dis_sound,w,,,hold,manip:command,1,tu154_cockpit:20495
+egpws/qfeqnh_chng,cmd,,T154C_egpws_qfeqnh_chng,w,,,hold,manip:command,1,tu154_cockpit:20504
+CMND=custom/KLN90/Press_CLR,dref,,T154X_CMND_custom_KLN90_Press_CLR,r,-2,3,,anim,1,addon:K_kln_a0012
+CMND=custom/KLN90/Press_ENT,dref,,T154X_CMND_custom_KLN90_Press_ENT,r,-2,3,,anim,1,addon:K_kln_a0014
+CMND=custom/KLN90/Toggle_Altitude_Page,dref,,T154X_CMND_custom_KLN90_Toggle_Altitude_Page,r,-2,3,,anim,1,addon:K_kln_a0042
+CMND=custom/KLN90/Toggle_Direct_To_Page,dref,,T154X_CMND_custom_KLN90_Toggle_Direct_To_Page,r,-2,3,,anim,1,addon:K_kln_a0013
+CMND=custom/KLN90/Toggle_Left_Cursor,dref,,T154X_CMND_custom_KLN90_Toggle_Left_Cursor,r,-2,3,,anim,1,addon:K_kln_a0024
+CMND=custom/KLN90/Toggle_Message_Page,dref,,T154X_CMND_custom_KLN90_Toggle_Message_Page,r,0,3,,anim,1,addon:K_kln_a0034
+CMND=custom/KLN90/Toggle_Right_Cursor,dref,,T154X_CMND_custom_KLN90_Toggle_Right_Cursor,r,-2,3,,anim,1,addon:K_kln_a0041
+custom/KLN90/3D_B_L_Angle,dref,,T154X_custom_KLN90_3D_B_L_Angle,r,-15,30,,anim,1,addon:K_kln_a0022
+custom/KLN90/3D_B_R_Angle,dref,,T154X_custom_KLN90_3D_B_R_Angle,r,-15,30,,anim,1,addon:K_kln_a0039
+custom/KLN90/3D_L_Angle,dref,,T154X_custom_KLN90_3D_L_Angle,r,-15,30,,anim,1,addon:K_kln_a0032
+custom/KLN90/3D_R_Angle,dref,,T154X_custom_KLN90_3D_R_Angle,r,-15,30,,anim,1,addon:K_kln_a0051
+custom/KLN90/display_brughtness,dref,,T154X_custom_KLN90_display_brughtness,r,-1.33333,2.33333,,anim,1,addon:K_kln_a0010
+custom/KLN90/power_but,dref,,T154X_custom_KLN90_power_but,r,-2,3,,anim,1,addon:K_kln_a0002
+custom/KLN90/scan_mode,dref,,T154X_custom_KLN90_scan_mode,r,-2,3,,anim,1,addon:K_kln_a0043
+sim/custom/b2/groza_ext,dref,,T154X_sim_custom_b2_groza_ext,w,0,1,,manip:toggle,1,tu154_cockpit:20779
+sim/custom/b2/groza_rot,dref,,T154X_sim_custom_b2_groza_rot,r,-4,6,,anim,5,addon:K_tu154_cockpit_a0194 addon:K_cockpit_1_RUS_a0682 addon:K_cockpit_glass_a0035 addon:K_Groza_Glass_a0004 addon:K_cockpit_side_panel_RUS_a0006
+sim/custom/kontur/srpbz_lit_set,dref,,T154X_sim_custom_kontur_srpbz_lit_set,rw,-1.28571,2.28571,,anim|manip:drag_axis,2,addon:K_gps_a0003 tu154_cockpit:20501
+sim/custom/kontur/srpbz_rppz_lit,dref,,T154X_sim_custom_kontur_srpbz_rppz_lit,r,0,1,,light,1,addon:K_gns430_m022
+sim/custom/kontur/srpbz_sppz_lit,dref,,T154X_sim_custom_kontur_srpbz_sppz_lit,r,0,1,,light,1,addon:K_gns430_m023
+sim/custom/kontur/srpbz_test_lit,dref,,T154X_sim_custom_kontur_srpbz_test_lit,r,0,1,,light,1,addon:K_gns430_m007
+swanim/tu154b2/custom/buttons/nvu/zpu_1_ctr_btn,dref,,T154X_swanim_tu154b2_custom_buttons_nvu_zpu_1_ctr_btn,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1484
+swanim/tu154b2/custom/buttons/nvu/zpu_2_ctr_btn,dref,,T154X_swanim_tu154b2_custom_buttons_nvu_zpu_2_ctr_btn,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1490
+swanim/tu154b2/custom/nvu/s1_minus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_s1_minus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1139
+swanim/tu154b2/custom/nvu/s1_next_minus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_s1_next_minus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1155
+swanim/tu154b2/custom/nvu/s1_next_plus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_s1_next_plus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1159
+swanim/tu154b2/custom/nvu/s1_plus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_s1_plus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1143
+swanim/tu154b2/custom/nvu/s2_minus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_s2_minus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1171
+swanim/tu154b2/custom/nvu/s2_next_minus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_s2_next_minus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1187
+swanim/tu154b2/custom/nvu/s2_next_plus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_s2_next_plus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1191
+swanim/tu154b2/custom/nvu/s2_plus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_s2_plus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1175
+swanim/tu154b2/custom/nvu/z1_minus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_z1_minus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1131
+swanim/tu154b2/custom/nvu/z1_next_minus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_z1_next_minus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1147
+swanim/tu154b2/custom/nvu/z1_next_plus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_z1_next_plus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1151
+swanim/tu154b2/custom/nvu/z1_plus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_z1_plus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1135
+swanim/tu154b2/custom/nvu/z2_minus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_z2_minus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1163
+swanim/tu154b2/custom/nvu/z2_next_minus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_z2_next_minus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1179
+swanim/tu154b2/custom/nvu/z2_next_plus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_z2_next_plus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1183
+swanim/tu154b2/custom/nvu/z2_plus_cap,dref,,T154X_swanim_tu154b2_custom_nvu_z2_plus_cap,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1167
+swanim/tu154b2/custom/switchers/console/rls_brt,dref,,T154X_swanim_tu154b2_custom_switchers_console_rls_brt,r,-0.2,0.3,,anim,1,addon:K_cockpit_1_RUS_a0694
+swanim/tu154b2/custom/switchers/console/rls_contr,dref,,T154X_swanim_tu154b2_custom_switchers_console_rls_contr,r,-0.2,0.3,,anim,1,addon:K_cockpit_1_RUS_a0688
+swanim/tu154b2/custom/switchers/console/rls_on,dref,,T154X_swanim_tu154b2_custom_switchers_console_rls_on,r,-2,3,,anim,2,addon:K_cockpit_1_RUS_a0690 addon:K_cockpit_1_RUS_a0702
+swanim/tu154b2/custom/switchers/console/rls_signs,dref,,T154X_swanim_tu154b2_custom_switchers_console_rls_signs,r,-0.2,0.3,,anim,1,addon:K_cockpit_1_RUS_a0704
+swanim/tu154b2/custom/switchers/console/rls_tilt,dref,,T154X_swanim_tu154b2_custom_switchers_console_rls_tilt,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a0685
+tu154b2/custom/anim/show_gns,dref,,T154_anim_show_gns,r,0,4,,vis,1,addon:variant
+tu154b2/custom/buttons/nvu/zpu_1_ctr_btn,dref,,T154_buttons_nvu_zpu_1_ctr_btn,w,0,1,,manip:toggle,1,tu154_cockpit:21991
+tu154b2/custom/buttons/nvu/zpu_1_left_btn,dref,,T154_buttons_nvu_zpu_1_left_btn,rw,-2,3,,anim|manip:push,2,addon:K_cockpit_1_RUS_a1482 tu154_cockpit:21986
+tu154b2/custom/buttons/nvu/zpu_1_right_btn,dref,,T154_buttons_nvu_zpu_1_right_btn,rw,-2,3,,anim|manip:push,2,addon:K_cockpit_1_RUS_a1486 tu154_cockpit:21996
+tu154b2/custom/buttons/nvu/zpu_2_ctr_btn,dref,,T154_buttons_nvu_zpu_2_ctr_btn,w,0,1,,manip:toggle,1,tu154_cockpit:21976
+tu154b2/custom/buttons/nvu/zpu_2_left_btn,dref,,T154_buttons_nvu_zpu_2_left_btn,rw,-2,3,,anim|manip:push,2,addon:K_cockpit_1_RUS_a1492 tu154_cockpit:21981
+tu154b2/custom/buttons/nvu/zpu_2_right_btn,dref,,T154_buttons_nvu_zpu_2_right_btn,rw,-2,3,,anim|manip:push,2,addon:K_cockpit_1_RUS_a1488 tu154_cockpit:21971
+tu154b2/custom/gauges/alt/vd15_alt_left,dref,,T154_gauges_alt_vd15_alt_left,r,-20000,30000,,anim,3,addon:K_cockpit_1_RUS_a1777 addon:K_cockpit_1_RUS_a1780 addon:K_cockpit_1_RUS_a1783
+tu154b2/custom/gauges/misc/rsbn_azimuth_ind,dref,,T154_gauges_misc_rsbn_azimuth_ind,r,-20,30,,anim,10,addon:K_cockpit_1_RUS_a0903 addon:K_cockpit_1_RUS_a0910 addon:K_cockpit_1_RUS_a0916 addon:K_cockpit_1_RUS_a0923 addon:K_cockpit_1_RUS_a0929 addon:K_cockpit_1_RUS_a0936 addon:K_cockpit_1_RUS_a0942 addon:K_cockpit_1_RUS_a0945 addon:K_cockpit_1_RUS_a0952 addon:K_cockpit_1_RUS_a0958
+tu154b2/custom/gauges/misc/rsbn_distance_km,dref,,T154_gauges_misc_rsbn_distance_km,r,-0.4,0.6,,anim,5,addon:K_cockpit_1_RUS_a1022 addon:K_cockpit_1_RUS_a1029 addon:K_cockpit_1_RUS_a1035 addon:K_cockpit_1_RUS_a1042 addon:K_cockpit_1_RUS_a1048
+tu154b2/custom/gauges/misc/rsbn_km_hun,dref,,T154_gauges_misc_rsbn_km_hun,r,-2,3,,anim,3,addon:K_cockpit_1_RUS_a1006 addon:K_cockpit_1_RUS_a1013 addon:K_cockpit_1_RUS_a1019
+tu154b2/custom/gauges/misc/rsbn_km_one,dref,,T154_gauges_misc_rsbn_km_one,r,-2,3,,anim,3,addon:K_cockpit_1_RUS_a0974 addon:K_cockpit_1_RUS_a0981 addon:K_cockpit_1_RUS_a0987
+tu154b2/custom/gauges/misc/rsbn_km_ten,dref,,T154_gauges_misc_rsbn_km_ten,r,-2,3,,anim,3,addon:K_cockpit_1_RUS_a0990 addon:K_cockpit_1_RUS_a0997 addon:K_cockpit_1_RUS_a1003
+tu154b2/custom/lights/nvu_1_active,dref,,T154_lights_nvu_1_active,r,0,1,,light,1,addon:K_cockpit_center_panel_RUS_m002
+tu154b2/custom/lights/nvu_2_active,dref,,T154_lights_nvu_2_active,r,0,1,,light,1,addon:K_cockpit_center_panel_RUS_m001
+tu154b2/custom/nvu/current_S1_1,dref,,T154_nvu_current_S1_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1447
+tu154b2/custom/nvu/current_S1_10,dref,,T154_nvu_current_S1_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1419
+tu154b2/custom/nvu/current_S1_100,dref,,T154_nvu_current_S1_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1415
+tu154b2/custom/nvu/current_S1_1000,dref,,T154_nvu_current_S1_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1387
+tu154b2/custom/nvu/current_S1_min_1,dref,,T154_nvu_current_S1_min_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1383
+tu154b2/custom/nvu/current_S1_min_10,dref,,T154_nvu_current_S1_min_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1355
+tu154b2/custom/nvu/current_S1_min_100,dref,,T154_nvu_current_S1_min_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1351
+tu154b2/custom/nvu/current_S1_min_1000,dref,,T154_nvu_current_S1_min_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1323
+tu154b2/custom/nvu/current_S2_1,dref,,T154_nvu_current_S2_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1439
+tu154b2/custom/nvu/current_S2_10,dref,,T154_nvu_current_S2_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1427
+tu154b2/custom/nvu/current_S2_100,dref,,T154_nvu_current_S2_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1407
+tu154b2/custom/nvu/current_S2_1000,dref,,T154_nvu_current_S2_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1395
+tu154b2/custom/nvu/current_S2_min_1,dref,,T154_nvu_current_S2_min_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1375
+tu154b2/custom/nvu/current_S2_min_10,dref,,T154_nvu_current_S2_min_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1363
+tu154b2/custom/nvu/current_S2_min_100,dref,,T154_nvu_current_S2_min_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1343
+tu154b2/custom/nvu/current_S2_min_1000,dref,,T154_nvu_current_S2_min_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1331
+tu154b2/custom/nvu/current_Z1_1,dref,,T154_nvu_current_Z1_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1319
+tu154b2/custom/nvu/current_Z1_10,dref,,T154_nvu_current_Z1_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1291
+tu154b2/custom/nvu/current_Z1_100,dref,,T154_nvu_current_Z1_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1287
+tu154b2/custom/nvu/current_Z1_1000,dref,,T154_nvu_current_Z1_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1259
+tu154b2/custom/nvu/current_Z1_min_1,dref,,T154_nvu_current_Z1_min_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1255
+tu154b2/custom/nvu/current_Z1_min_10,dref,,T154_nvu_current_Z1_min_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1227
+tu154b2/custom/nvu/current_Z1_min_100,dref,,T154_nvu_current_Z1_min_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1223
+tu154b2/custom/nvu/current_Z1_min_1000,dref,,T154_nvu_current_Z1_min_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1195
+tu154b2/custom/nvu/current_Z2_1,dref,,T154_nvu_current_Z2_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1311
+tu154b2/custom/nvu/current_Z2_10,dref,,T154_nvu_current_Z2_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1299
+tu154b2/custom/nvu/current_Z2_100,dref,,T154_nvu_current_Z2_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1279
+tu154b2/custom/nvu/current_Z2_1000,dref,,T154_nvu_current_Z2_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1267
+tu154b2/custom/nvu/current_Z2_min_1,dref,,T154_nvu_current_Z2_min_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1247
+tu154b2/custom/nvu/current_Z2_min_10,dref,,T154_nvu_current_Z2_min_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1235
+tu154b2/custom/nvu/current_Z2_min_100,dref,,T154_nvu_current_Z2_min_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1215
+tu154b2/custom/nvu/current_Z2_min_1000,dref,,T154_nvu_current_Z2_min_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1203
+tu154b2/custom/nvu/next_S1_1,dref,,T154_nvu_next_S1_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1443
+tu154b2/custom/nvu/next_S1_10,dref,,T154_nvu_next_S1_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1423
+tu154b2/custom/nvu/next_S1_100,dref,,T154_nvu_next_S1_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1411
+tu154b2/custom/nvu/next_S1_1000,dref,,T154_nvu_next_S1_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1391
+tu154b2/custom/nvu/next_S1_min_1,dref,,T154_nvu_next_S1_min_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1379
+tu154b2/custom/nvu/next_S1_min_10,dref,,T154_nvu_next_S1_min_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1359
+tu154b2/custom/nvu/next_S1_min_100,dref,,T154_nvu_next_S1_min_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1347
+tu154b2/custom/nvu/next_S1_min_1000,dref,,T154_nvu_next_S1_min_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1327
+tu154b2/custom/nvu/next_S2_1,dref,,T154_nvu_next_S2_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1435
+tu154b2/custom/nvu/next_S2_10,dref,,T154_nvu_next_S2_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1431
+tu154b2/custom/nvu/next_S2_100,dref,,T154_nvu_next_S2_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1403
+tu154b2/custom/nvu/next_S2_1000,dref,,T154_nvu_next_S2_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1399
+tu154b2/custom/nvu/next_S2_min_1,dref,,T154_nvu_next_S2_min_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1371
+tu154b2/custom/nvu/next_S2_min_10,dref,,T154_nvu_next_S2_min_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1367
+tu154b2/custom/nvu/next_S2_min_100,dref,,T154_nvu_next_S2_min_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1339
+tu154b2/custom/nvu/next_S2_min_1000,dref,,T154_nvu_next_S2_min_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1335
+tu154b2/custom/nvu/next_Z1_1,dref,,T154_nvu_next_Z1_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1315
+tu154b2/custom/nvu/next_Z1_10,dref,,T154_nvu_next_Z1_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1295
+tu154b2/custom/nvu/next_Z1_100,dref,,T154_nvu_next_Z1_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1283
+tu154b2/custom/nvu/next_Z1_1000,dref,,T154_nvu_next_Z1_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1263
+tu154b2/custom/nvu/next_Z1_min_1,dref,,T154_nvu_next_Z1_min_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1251
+tu154b2/custom/nvu/next_Z1_min_10,dref,,T154_nvu_next_Z1_min_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1231
+tu154b2/custom/nvu/next_Z1_min_100,dref,,T154_nvu_next_Z1_min_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1219
+tu154b2/custom/nvu/next_Z1_min_1000,dref,,T154_nvu_next_Z1_min_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1199
+tu154b2/custom/nvu/next_Z2_1,dref,,T154_nvu_next_Z2_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1307
+tu154b2/custom/nvu/next_Z2_10,dref,,T154_nvu_next_Z2_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1303
+tu154b2/custom/nvu/next_Z2_100,dref,,T154_nvu_next_Z2_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1275
+tu154b2/custom/nvu/next_Z2_1000,dref,,T154_nvu_next_Z2_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1271
+tu154b2/custom/nvu/next_Z2_min_1,dref,,T154_nvu_next_Z2_min_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1243
+tu154b2/custom/nvu/next_Z2_min_10,dref,,T154_nvu_next_Z2_min_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1239
+tu154b2/custom/nvu/next_Z2_min_100,dref,,T154_nvu_next_Z2_min_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1211
+tu154b2/custom/nvu/next_Z2_min_1000,dref,,T154_nvu_next_Z2_min_1000,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1207
+tu154b2/custom/nvu/zpu1_01,dref,,T154_nvu_zpu1_01,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1479
+tu154b2/custom/nvu/zpu1_1,dref,,T154_nvu_zpu1_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1467
+tu154b2/custom/nvu/zpu1_10,dref,,T154_nvu_zpu1_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1463
+tu154b2/custom/nvu/zpu1_100,dref,,T154_nvu_zpu1_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1451
+tu154b2/custom/nvu/zpu2_01,dref,,T154_nvu_zpu2_01,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1475
+tu154b2/custom/nvu/zpu2_1,dref,,T154_nvu_zpu2_1,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1471
+tu154b2/custom/nvu/zpu2_10,dref,,T154_nvu_zpu2_10,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1459
+tu154b2/custom/nvu/zpu2_100,dref,,T154_nvu_zpu2_100,r,-2,3,,anim,1,addon:K_cockpit_1_RUS_a1455
+tu154b2/custom/switchers/console/rls_brt,dref,,T154_switchers_console_rls_brt,w,0,1,,manip:drag_axis,1,tu154_cockpit:20761
+tu154b2/custom/switchers/console/rls_contr,dref,,T154_switchers_console_rls_contr,w,0,1,,manip:drag_axis,1,tu154_cockpit:20764
+tu154b2/custom/switchers/console/rls_distance,dref,,T154_switchers_console_rls_distance,rw,-6,14,,anim|manip:drag_axis,2,addon:K_cockpit_1_RUS_a0700 tu154_cockpit:20758
+tu154b2/custom/switchers/console/rls_left,dref,,T154_switchers_console_rls_left,rw,-2,3,,anim|manip:push,3,addon:K_cockpit_1_RUS_a0691 addon:K_cockpit_side_panel_RUS_a0008 tu154_cockpit:20772
+tu154b2/custom/switchers/console/rls_mode,dref,,T154_switchers_console_rls_mode,rw,-8,12,,anim|manip:drag_axis,2,addon:K_cockpit_1_RUS_a0697 tu154_cockpit:20755
+tu154b2/custom/switchers/console/rls_on,dref,,T154_switchers_console_rls_on,w,0,1,,manip:toggle,1,tu154_cockpit:20777
+tu154b2/custom/switchers/console/rls_right,dref,,T154_switchers_console_rls_right,rw,-2,3,,anim|manip:push,3,addon:K_cockpit_1_RUS_a0692 addon:K_cockpit_side_panel_RUS_a0009 tu154_cockpit:20770
+tu154b2/custom/switchers/console/rls_signs,dref,,T154_switchers_console_rls_signs,w,0,1,,manip:drag_axis,1,tu154_cockpit:20774
+tu154b2/custom/switchers/console/rls_tilt,dref,,T154_switchers_console_rls_tilt,w,-10,10,,manip:drag_axis,1,tu154_cockpit:20767

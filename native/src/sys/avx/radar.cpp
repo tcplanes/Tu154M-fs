@@ -1,6 +1,7 @@
 #include "avx.h"
 #include "avx_screens.h"
 #include "avx_sound.h"
+#include <algorithm>
 
 namespace t154 {
 namespace avx {
@@ -66,8 +67,8 @@ static void sweep_emulate(double passed) {
   static double emu_dir = 1;
   double w = s_sec_width.get(), c = s_sec_az.get(), sps = s_sweep_spd.get(), sw = s_sweep.get();
   if (!(w > 0 && sps > 0 && s_wxr_mode.get() > 0)) return;
-  double lo = c - w / 2, hi = c + w / 2;
-  sw += emu_dir * w * sps * passed;
+  double lo = c - w, hi = c + w;
+  sw += emu_dir * 2 * w * sps * passed;
   if (sw >= hi) { sw = hi; emu_dir = -1; } else if (sw <= lo) { sw = lo; emu_dir = 1; }
   s_sweep.set(sw);
 }
@@ -169,6 +170,12 @@ static void update() {
     for (int i = 0; i < 203; i++) R.mask_arr[i] = std::fmin(1, R.mask_arr[i] + passed * 0.125);
     int ia = mode == 4 ? 102 - (int)std::floor(R.brg) : 102 - (int)std::floor(sweep);
     if (mode > 0 && ia >= 1 && ia <= 203) mark(R.mask_arr, ia, 0);
+    static int ia_prev = -1;
+    if (mode > 0 && mode < 4 && ia_prev > 0) {
+      int lo = std::max(1, std::min(ia, ia_prev)), hi = std::min(203, std::max(ia, ia_prev));
+      if (hi - lo < 40) for (int k = lo; k <= hi; k++) R.mask_arr[k - 1] = 0;
+    }
+    ia_prev = ia;
   }
   if (mode != 4) R.drift_fade_tmr = 0;
   if (sweep < sweep_prev) sweep_dir = -1; else if (sweep > sweep_prev) sweep_dir = 1;

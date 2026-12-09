@@ -1,4 +1,5 @@
 #include <cmath>
+#include <unordered_map>
 #include <cstring>
 #include <initializer_list>
 #include "apps.h"
@@ -58,9 +59,8 @@ static void select_box(float x, float y, float w, float h, uint32_t id, const Op
   text(x + 14, y + h / 2, fit(lab, 19, false, w - 54), 19, false, TL, dis ? C.text3 : C.text);
   glyph(open ? GL_chev_up : GL_chev_down, x + w - 34, y + (h - 20) / 2, 20, dis ? C.text3 : C.text2);
   if (dis) return;
-  static SelPop pend[16];
-  static int np = 0;
-  SelPop &p = pend[np++ & 15];
+  static std::unordered_map<uint32_t, SelPop> pend;
+  SelPop &p = pend[id];
   p = {true, id, opts, n, cur, fn, x + G.ox, y + G.oy, w, h, SET_S};
   hit(x, y, w, h, [](const Hit &h, float, float) {
     const SelPop &q = *(const SelPop *)h.p;
@@ -71,9 +71,8 @@ static void select_box(float x, float y, float w, float h, uint32_t id, const Op
 static void info_icon(float x, float y, uint32_t key, const char *title, const char *txt, const char *im) {
   bool on = INFO.on && INFO.key == key;
   glyph(GL_info, x, y, 22, on ? C.accent : C.text3);
-  static InfoPop pend[16];
-  static int np = 0;
-  InfoPop &p = pend[np++ & 15];
+  static std::unordered_map<uint32_t, InfoPop> pend;
+  InfoPop &p = pend[key];
   p = {true, key, title, txt, im, x + G.ox, y + G.oy, SET_S};
   hit(x - 8, y - 10, 38, 42, [](const Hit &h, float, float) {
     const InfoPop &q = *(const InfoPop *)h.p;
@@ -380,20 +379,25 @@ static float st_about(float x, float y, float w) {
   return y + 20;
 }
 
-static Opt O_SYNC[3], O_NW[2], O_FAIL[4], O_VEH[3];
+static Opt O_SYNC[3], O_NW[2], O_FAIL[4], O_VEH[3], O_AV[2];
 static void set_list(Opt *o, std::initializer_list<int> keys) { int k = 0; for (int t : keys) { o[k] = {k, L((Tx)t), nullptr, nullptr}; k++; } }
 static const char *T3(const char *ru, const char *en, const char *pl) { int l = lang(); return l == 0 ? ru : l == 2 ? pl : en; }
 static float sec_avionics(float x, float y, float w) {
   y = sec_title(x, y, w, TX_se_avionics, TX_se_avionics_sub);
   y = group(x, y, TX_se_g_nav);
-  const char *AVI = "av_uns";
-  y = row_value(x, y, w, L(TX_se_av),
-                T3("FMS + KAV-485 + MFD-640. Другие варианты (KLN 90B, GTN 750) пока отсутствуют в модели MSFS.",
-                   "FMS + KAV-485 + MFD-640. Other variants (KLN 90B, GTN 750) are not in the MSFS model yet.",
-                   "FMS + KAV-485 + MFD-640. Pozostałe warianty (KLN 90B, GTN 750) nie ma jeszcze w modelu MSFS."),
-                L(TX_av_uns_sub), "FMS + KAV-485");
+  int sg = ri(get(EDR("tu154b2/custom/anim/show_gns")));
+  bool kln = sg == 0;
+  const char *AVI = kln ? "av_kln" : "av_uns";
+  O_AV[0] = {0, "KLN 90B + GROZA", L(TX_av_kln_sub), "av_kln"};
+  O_AV[1] = {4, "FMS + KAV-485", L(TX_av_uns_sub), "av_uns"};
+  y = row_list(x, y, w, L(TX_se_av),
+               T3("KLN 90B + РЛС ГРОЗА или FMS + KAV-485 + MFD-640.",
+                  "KLN 90B + GROZA radar, or FMS + KAV-485 + MFD-640.",
+                  "KLN 90B + radar GROZA albo FMS + KAV-485 + MFD-640."),
+               kln ? L(TX_av_kln_sub) : L(TX_av_uns_sub), nullptr, O_AV, 2, kln ? 0 : 4,
+               [](int v) { set(EDR("tu154b2/custom/anim/show_gns"), v == 0 ? 0 : 4); if (v != 0) set(EDR("tu154b2/custom/uns/model3d"), 0); });
   y = picture(x, y, w, AVI, L(TX_se_av_cap));
-  y = row_value(x, y, w, L(TX_cg_wxr), L(TX_se_wxr_desc), L(TX_se_wxr_info), "KAV-485");
+  y = row_value(x, y, w, L(TX_cg_wxr), L(TX_se_wxr_desc), L(TX_se_wxr_info), kln ? "GROZA" : "KAV-485");
   y = group(x, y, TX_se_g_sync);
   set_list(O_SYNC, {TX_se_sync_off, TX_se_sync_cpt, TX_se_sync_fo});
   y = row_list(x, y, w, L(TX_cg_sync_baro), L(TX_se_baro_desc), L(TX_se_baro_info), nullptr, O_SYNC, 3, cyc_get(CFG("sync_baro")),

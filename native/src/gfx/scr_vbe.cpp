@@ -30,6 +30,7 @@ static void init() {
 
 static void draw_one(const inst::VbeDisplay &d) {
   bool p = d.power;
+  if (!p) g::rect(0, 0, 424, 424, g::rgba(0.035f, 0.04f, 0.035f, 1));
   if (p && d.mode == 0) g::tex(green_img, 0, 0, 424, 424);
   if (p && d.mode == 1) g::tex(yellow_img, 0, 0, 424, 424);
   if (p && !d.negative && d.altitude_100 >= 0) w::needle(needle_img, (float)d.needle_angle, 47.5f, 47, 320, 320);

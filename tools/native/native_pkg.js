@@ -89,7 +89,14 @@ fs.writeFileSync(path.join(panel, 'panel.cfg'), [
   '[VCockpit01]', 'size_mm = 4096,3096', 'pixel_size = 4096,3096', 'texture = TU154_PANEL', 'background_color = 0,0,0',
   NOG + 'htmlgauge00 = WasmInstrument/WasmInstrument.html?wasm_module=tu154_native.wasm&wasm_gauge=tu154_panel, 0,0,4096,3096', '',
   '[VCockpit02]', 'size_mm = 1536,1536', 'pixel_size = 1536,1536', 'texture = TU154_EFB', 'background_color = 0,0,0',
-  NOG + 'htmlgauge00 = WasmInstrument/WasmInstrument.html?wasm_module=tu154_native.wasm&wasm_gauge=tu154_efb, 0,0,1536,1536', ''].join('\r\n'));
+  NOG + 'htmlgauge00 = WasmInstrument/WasmInstrument.html?wasm_module=tu154_native.wasm&wasm_gauge=tu154_efb, 0,0,1536,1536', '',
+  '; 09/12 KLN 90B + GROZA option: the separate falcon71 KLN 90B package (not bundled), loaded by KLN90B_int (not installed:',
+  '; a download message on the KLN screen). Screen material TU154_KLN on the add-on KLN quad.',
+  '[VCockpit03]', 'size_mm = 860,388', 'pixel_size = 860,388', 'texture = TU154_KLN', 'background_color = 0,0,0',
+  'htmlgauge00 = NavSystems/TU154N_KLN/KLN90B_int/KLN90B_int.html, 0,0,860,388', ''].join('\r\n'));
+fs.copyFileSync(path.join(__dirname, 'kln_ext/panel.xml'), path.join(panel, 'panel.xml'));
+{ const kd = path.join(out, 'html_ui/Pages/VCockpit/Instruments/NavSystems/TU154N_KLN/KLN90B_int'); fs.mkdirSync(kd, { recursive: true });
+  fs.copyFileSync(path.join(__dirname, 'kln_ext/KLN90B_int.html'), path.join(kd, 'KLN90B_int.html')); }
 if (!CLASSIC) for (const t of ['thumbnail.png', 'thumbnail_button.png', 'thumbnail_side.png']) {
   const b = path.join(so, 'liveries/TU154M/Blank/thumbnail', t);
   if (fs.existsSync(b)) fs.copyFileSync(b, path.join(so, 'presets/TU154M/TU154M_NATIVE/thumbnail', t));
@@ -97,6 +104,12 @@ if (!CLASSIC) for (const t of ['thumbnail.png', 'thumbnail_button.png', 'thumbna
 fs.mkdirSync(path.join(out, 'InGamePanels'), { recursive: true });
 fs.copyFileSync(spb, path.join(out, 'InGamePanels/t154n-menu.spb'));
 
+{ const tsrc = process.env.T154N_TDB || path.join(process.env.USERPROFILE || '', 'Documents/Tu154M_terrain_src/tdb');
+  if (fs.existsSync(tsrc)) {
+    const td = path.join(out, 'html_ui/Pages/VCockpit/Instruments/TU154N/SASL/tdb'); fs.mkdirSync(td, { recursive: true });
+    for (const f of fs.readdirSync(tsrc)) if (/^B-?\d+_-?\d+\.bin$/.test(f)) fs.copyFileSync(path.join(tsrc, f), path.join(td, f));
+  } else console.log('WARNING: no terrain database at ' + tsrc + ' (TAWS look-ahead will miss)');
+}
 const files = [];
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {

@@ -48,6 +48,7 @@ struct SimRef {
 typedef bool (*TerrainFn)(double lat, double lon, double *elev_m);
 void set_terrain_probe(TerrainFn f);
 bool terrain_msl(double lat, double lon, double *elev_m);
+bool tdb_lookup(double lat, double lon, double *elev_m);
 void local_offset_to_latlon(double lat0, double lon0, double dx, double dz, double *lat, double *lon);
 
 typedef void (*FileDone)(const char *path, const char *data, unsigned len, void *ud);

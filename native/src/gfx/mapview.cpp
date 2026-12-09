@@ -17,7 +17,7 @@ struct View {
   int id = 0;
   bool failed = false;
   bool visible = false, used = false;
-  double range = -1, tilt = -99, gain = -1; int stab = -1; float cone = -1;
+  double range = -1, tilt = -99, gain = -1; int stab = -1; float cone = -1; int pal = -1, v2 = -1;
   double band_ft = -1e9;
   int calls = 0;
 };
@@ -49,6 +49,15 @@ static void wx_colors(FsContext ctx, int id, double gain) {
   fsMapViewSetWeatherRadarRainColors(ctx, id, c, 9);
 }
 
+static void groza_colors(FsContext ctx, int id, double gain, bool kontur) {
+  const double k = 1.0 / std::fmax(0.25, std::fmin(4.0, gain));
+  const FsColor face = col(0.012f, 0.016f, 0.014f), l1 = col(0.05f, 0.05f, 0.05f), l2 = col(0.38f, 0.38f, 0.38f),
+                l3 = kontur ? face : col(1, 1, 1);
+  FsRainRateColor c[9] = {{face, 0.0f},           {face, (float)(0.9 * k)}, {l1, (float)(1.0 * k)},
+                          {l1, (float)(3.9 * k)}, {l2, (float)(4.0 * k)},   {l2, (float)(11.9 * k)},
+                          {l3, (float)(12 * k)},  {l3, (float)(49 * k)},    {l3, (float)(50 * k)}};
+  fsMapViewSetWeatherRadarRainColors(ctx, id, c, 9);
+}
 static void terr_colors(FsContext ctx, int id) {
   FsColor c[32];
   for (int i = 0; i < 32; i++) {
@@ -115,7 +124,13 @@ int wxr(const WxCfg &c) {
   const int id = v->id;
   if (++v->calls >= 90) { v->calls = 0; wx_base_black(ctx, id); }
   if (c.range_nm != v->range) { v->range = c.range_nm; fsMapViewSet2DViewRadiusInMeters(ctx, id, (float)std::fmin(5e6, c.range_nm * NM)); }
-  if (c.gain != v->gain) { v->gain = c.gain; wx_colors(ctx, id, c.gain); }
+#ifndef T154_MSFS2020
+  if ((int)c.v2 != v->v2) { v->v2 = (int)c.v2; fsMapViewSetWeatherRadarV2(ctx, id, c.v2); v->tilt = -99; v->stab = -1; v->gain = -1; }
+#endif
+  if (c.gain != v->gain || c.palette != v->pal) {
+    v->gain = c.gain; v->pal = c.palette;
+    if (c.palette) groza_colors(ctx, id, c.gain, c.palette == 2); else wx_colors(ctx, id, c.gain);
+  }
   if (c.cone_deg != v->cone) { v->cone = c.cone_deg; fsMapViewSetWeatherRadarConeAngleInRadians(ctx, id, (float)(c.cone_deg * D2R)); }
 #ifndef T154_MSFS2020
   if (c.tilt_deg != v->tilt) { v->tilt = c.tilt_deg; fsMapViewSetWeatherRadarTiltInRadians(ctx, id, c.tilt_deg * D2R, 0, 0); }
@@ -214,6 +229,30 @@ void draw(int id, float cx, float cy, float w, float h, float rot_deg, g::Col c)
   nvgRestore(vg);
 #else
   (void)cx; (void)cy; (void)w; (void)h; (void)rot_deg; (void)c;
+#endif
+}
+
+void draw_wedge(int id, float cx, float cy, float w, float h, float px, float py, float r, float a0, float sweep, g::Col c) {
+  if (id <= 0 || c.a <= 0.003f) return;
+#ifdef T154_MAPVIEW
+  NVGcontext *vg = g::vg();
+  if (!vg) return;
+  nvgSave(vg);
+  nvgTranslate(vg, cx, cy);
+  nvgScale(vg, 1, -1);
+  NVGpaint p = nvgImagePattern(vg, -w / 2, -h / 2, w, h, 0, id, c.a);
+  p.innerColor = p.outerColor = nvgRGBAf(c.r, c.g, c.b, c.a);
+  const float ax = px - cx, ay = -(py - cy), A0 = a0 * (float)D2R, A1 = (a0 + sweep) * (float)D2R;
+  nvgBeginPath(vg);
+  nvgMoveTo(vg, ax, ay);
+  nvgLineTo(vg, ax + r * std::cos(A0), ay - r * std::sin(A0));
+  nvgLineTo(vg, ax + r * std::cos(A1), ay - r * std::sin(A1));
+  nvgClosePath(vg);
+  nvgFillPaint(vg, p);
+  nvgFill(vg);
+  nvgRestore(vg);
+#else
+  (void)cx; (void)cy; (void)w; (void)h; (void)px; (void)py; (void)r; (void)a0; (void)sweep; (void)c;
 #endif
 }
 

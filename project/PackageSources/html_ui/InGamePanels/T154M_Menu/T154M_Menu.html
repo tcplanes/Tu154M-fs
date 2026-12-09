@@ -18,6 +18,7 @@
   <script type="text/javascript" src="./T154M_Version.js"></script>
   <script type="text/javascript" src="./T154M_P2D_SCR.js"></script>
   <script type="text/javascript" src="./T154M_P2D_FMS.js"></script>
+  <script type="text/javascript" src="./T154M_P2D_KLN.js"></script>
   <script type="text/javascript" src="./T154M_P2D_MFD.js"></script>
   <script type="text/javascript" src="./T154M_P2D_OVHD.js"></script>
   <script type="text/javascript" src="./T154M_P2D.js"></script>
@@ -174,11 +175,19 @@
         <div class="card"><div class="card-h"><h3>Lights &amp; crew</h3></div><div id="ckopts" class="toggles"></div></div>
       </div>
       <div class="card">
-        <div class="card-h"><h3>Avionics</h3><span class="pill ok">fitted</span></div>
-        <div class="looks av ro" id="avionics">
-          <div class="lk on"><b>FMS + KAV-485</b><span>Two FMS units, MFD-640 display, KAV-485.</span></div>
+        <div class="card-h"><h3>Avionics</h3></div>
+        <div class="looks av" id="avionics">
+          <button data-av="4"><b>FMS + KAV-485</b><span>Two FMS units, MFD-640 display, KAV-485.</span></button>
+          <button data-av="0"><b>KLN 90B + GROZA</b><span>KLN 90B GPS, GROZA weather radar.</span></button>
         </div>
-        <div class="hint note">Other variants (KLN 90B, GTN 750) are not in the MSFS model yet.</div>
+        <div class="hint note">The choice is saved and used on the next flight too.</div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>SRPBZ (TAWS) warnings</h3></div>
+        <div class="looks av" id="tawswarn">
+          <button data-tw="0"><b>Off</b><span>No ground proximity warnings or voice.</span></button>
+          <button data-tw="1"><b>On</b><span>Warnings and voice. Also needs the SRPBZ switch on the overhead.</span></button>
+        </div>
       </div>
       <div class="card">
         <div class="card-h"><h3>Instrument sync</h3></div>

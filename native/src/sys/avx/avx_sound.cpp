@@ -28,7 +28,7 @@ bool terrain_msl(double lat, double lon, double *e) {
   double dy = (lat - la0) * 60, dl = lon - lo0;
   if (dl > 180) dl -= 360; else if (dl < -180) dl += 360;
   double dx = dl * 60 * std::cos(la0 * M_PI / 180);
-  if (dx * dx + dy * dy > 0.25) return false;
+  if (dx * dx + dy * dy > 0.25) return tdb_lookup(lat, lon, e);
   *e = s_el.get() - s_agl.get();
   return true;
 }

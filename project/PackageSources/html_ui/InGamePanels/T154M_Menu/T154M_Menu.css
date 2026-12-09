@@ -274,3 +274,13 @@ body.desk ingamepanel-t154m { width: 100%; height: 100%; }
 .p2d .hs:hover, .p2d-x .hs:hover { box-shadow: inset 0 0 0 2px rgba(217, 242, 107, 0.45); }
 .p2d .hs.dn, .p2d-x .hs.dn { transition: none; box-shadow: inset 0 0 0 3px rgba(217, 242, 107, 0.95), 0 0 10px 1px rgba(217, 242, 107, 0.45);
   background-color: rgba(78, 122, 92, 0.38); }
+.p2d-kln .kbz { background-size: 898px 501px; background-position: 0 -205px; pointer-events: none; }
+.p2d-kln .ksp { pointer-events: none; }
+.p2d-kln .kscr { background: #000; overflow: hidden; }
+.p2d-kln .kmir { position: absolute; left: 0; top: 0; width: 860px; height: 388px; transform-origin: 0 0; overflow: hidden; }
+.p2d-kln .kmir kln-90b { display: block; position: relative; width: 860px; height: 388px; }
+.p2d-kln .kmsg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  color: #00d109; font: 15px monospace; line-height: 20px; text-align: center; }
+.p2d-kln .hs { position: absolute; cursor: pointer; border-radius: 8px; z-index: 2; }
+.p2d-kln .hs:hover { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3); }
+.p2d-kln .hs.dn { background: rgba(255, 255, 255, 0.12); }

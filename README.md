@@ -14,6 +14,7 @@
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [First flight](#first-flight)
+- [Avionics options: FMS or KLN 90B](#avionics-options-fms-or-kln-90b)
 - [Navigation data](#navigation-data)
 - [FAQ](#faq)
 - [Troubleshooting](#troubleshooting)
@@ -31,6 +32,10 @@ The aircraft is one package, **`tu154m-fs-native`**, for MSFS 2024 or MSFS 2020:
 also with a Polish-cockpit variant), sounds, panel gauges and the simulation of every system (electrics, hydraulics,
 fuel, engines, ABSU, FMS, NVU, radios, EFB). Every system runs **inside the simulator** in a WebAssembly gauge, so
 there is nothing else to install or start.
+
+Two avionics fits are included: **FMS + KAV-485** (default) and **KLN 90B + GROZA** (KLN 90B GPS, GROZA weather radar
+and SRPBZ terrain warning). The KLN 90B unit itself is a separate free download, see
+[Avionics options](#avionics-options-fms-or-kln-90b).
 
 ## Liveries and paint kit
 
@@ -121,6 +126,41 @@ Each simulator has its own download. Take the zip whose name ends in your simula
    after landing, before the next takeoff.
 5. The yokes hide the HSI course and heading knobs and part of the lower panel from some angles. Untick **Show yokes**
    in the toolbar menu (cockpit options) to hide them.
+
+## Avionics options: FMS or KLN 90B
+
+Choose the fit in the **Tu-154M** toolbar menu, **Cockpit › Avionics**:
+
+- **FMS + KAV-485** (default): two FMS units, the MFD-640 display and the KAV-485 weather radar.
+- **KLN 90B + GROZA**: a KLN 90B GPS, the GROZA weather radar and the SRPBZ terrain awareness and warning system.
+
+The choice is saved and used on the next flight too.
+
+### Installing the KLN 90B
+
+The KLN 90B is **not included** in this aircraft. It is the free **KLN 90B** package by falcon71 (LGPL-3.0). Install
+the version that matches your simulator into your Community folder, next to `tu154m-fs-native`:
+
+| Simulator | KLN 90B version | Download |
+|---|---|---|
+| MSFS 2024 | 2.x (latest: 2.3.0) | [KLN 90B 2.3.0 for MSFS 2024](https://github.com/falcon71/kln90b/releases/tag/kln90b_v2.3.0) |
+| MSFS 2020 | 1.x (latest: 1.5.2) | [KLN 90B 1.5.2 for MSFS 2020](https://github.com/falcon71/kln90b/releases/tag/v1.5.2) |
+
+All versions are on the [KLN 90B releases page](https://github.com/falcon71/kln90b/releases). Take the newest release of
+the line for your simulator (not a beta). Version 2.x does not run in MSFS 2020, and version 1.x does not run in MSFS
+2024. With the wrong version the KLN 90B
+shows a start-up self-test error. Without the package, the KLN screen says where to download it.
+
+### GROZA weather radar
+
+The GROZA needs to warm up before it shows a picture: switch it on with the mode selector at **0** and wait about
+2 to 3 minutes (a little longer in cold air), then select a mode. If you switch it on directly in a working mode, the
+warm-up does not run and the screen stays dark.
+
+### SRPBZ (terrain warning)
+
+The SRPBZ warnings and voice are on by default. They also need the SRPBZ power switch on the overhead. You can switch
+the warnings off in the toolbar menu: **Cockpit › SRPBZ (TAWS) warnings**.
 
 ## Navigation data
 
@@ -316,6 +356,8 @@ the astro-compass mode.
 | Aircraft not listed in MSFS | The folder must be `Community\tu154m-fs-native` directly: not `Community\Community\tu154m-fs-native`, not `Community\tu154m-fs-native\tu154m-fs-native`, and not renamed. |
 | NAV (SD-67) displays blank | They need 115 V AC, 36 V and their SD-75 switches. In a cold cockpit they warm up for up to about half a minute, and they stay blank when the tuned station has no DME. |
 | FMS finds no waypoints | Give it a few seconds after loading. |
+| KLN 90B shows "Start-up self-test failed" | The KLN 90B version does not match the simulator: MSFS 2024 needs 2.x, MSFS 2020 needs 1.x (see [Installing the KLN 90B](#installing-the-kln-90b)). |
+| GROZA screen stays dark | Switch it on at mode **0**, wait 2 to 3 minutes, then select a mode. |
 | Something else | The `work` folder of the package (MSFS 2024 Steam: `%APPDATA%\Microsoft Flight Simulator 2024\WASM\MSFS2024\tu154m-fs-native\work`; MSFS 2020 Steam: `%APPDATA%\Microsoft Flight Simulator\Packages\tu154m-fs-native\work`) holds `native_log.txt`. Attach it when you report an issue. |
 
 ## Uninstall
@@ -363,7 +405,9 @@ This project stands on the shoulders of the Tu-154 community. Thank you to:
 - **Silver** and the **[Tu-154B2-CE](https://github.com/Unicode4all/Tu-154B2-CE)** project: systems scripts from the Tu-154B2.
 - **[TU-154M-CE](https://github.com/LincolnCFCruz/TU-154M-CE)** (community conversion of the Felis Tu-154M to SASL3): the
   X-Plane aircraft this MSFS version is ported from.
-- **todirbg** and **[kln90b](https://github.com/todirbg/kln90b)**: the KLN 90B GPS.
+- **todirbg** and **[kln90b](https://github.com/todirbg/kln90b)**: the KLN 90B GPS in the X-Plane aircraft.
+- **falcon71** and **[KLN 90B for MSFS](https://github.com/falcon71/kln90b)**: the KLN 90B unit used in the KLN 90B + GROZA
+  fit (a separate download, not included).
 - **Adam** for extensive research and deep knowledge of the aircraft characteristics. For test flights and FM feedback.
 - **Bartek** for test flying and continoous feedback and QoL improvements.
 - The **Tu154M-fs** contributors: the MSFS port, the native systems and the cockpit rework.

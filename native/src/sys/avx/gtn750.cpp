@@ -12,7 +12,7 @@ static bool vloc; static double vloc_timer;
 
 static void cycle(Phase ph, void *) {
   if (ph != BEGIN) return;
-  double unit = 4;
+  double unit = get(D_anim_show_gns) == 4 ? 0 : 4;
   if (unit == 4) set(D_uns_model3d, 0);
   set(D_anim_show_gns, unit);
 }
@@ -34,6 +34,7 @@ static bool av_read(double *out) {
   v = std::floor(v);
   if (v == 2) v = 3;
   if (v == 1) v = 0;
+  if (v == 3) v = 4;
   *out = v;
   return true;
 }
@@ -52,7 +53,7 @@ static void avionics_persist() {
   if (av_in_v1) { av_in_v1 = false; if (av_has_saved) set(D_anim_show_gns, av_saved); }
   if (av_has_saved && !av_reapplied && av_t > 8) { set(D_anim_show_gns, av_saved); av_reapplied = true; }
   double cur = get(D_anim_show_gns);
-  if (cur != 4) { cur = 4; set(D_anim_show_gns, 4); }
+  if (cur != 4 && cur != 0) { cur = 4; set(D_anim_show_gns, 4); }
   double mdl = get(D_uns_model3d);
   if (av_t > 9 && (!av_has_saved || cur != av_saved || !av_model_set || mdl != av_model)) {
     av_write(cur); av_saved = cur; av_has_saved = true; av_model = mdl; av_model_set = true;
@@ -60,8 +61,8 @@ static void avionics_persist() {
 }
 
 static void init() {
-  av_has_saved = av_read(&av_saved); if (!av_has_saved || av_saved != 4) { av_saved = 4; av_has_saved = false; }
-  set(D_anim_show_gns, 4);
+  av_has_saved = av_read(&av_saved); if (!av_has_saved || (av_saved != 4 && av_saved != 0)) { av_saved = 4; av_has_saved = false; }
+  set(D_anim_show_gns, av_has_saved ? av_saved : 4);
   av_model = 0; av_model_set = false; av_t = 0; av_reapplied = false; av_in_v1 = false;
   vloc = false; vloc_timer = 0;
   on_command(C_gps_nav_unit_cycle, cycle);

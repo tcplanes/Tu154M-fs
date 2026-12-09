@@ -26,7 +26,7 @@
   const C = { PAX: 1, CARGO: 2, KITCHEN: 3, CABIN: 4, PRESET: 5, FUEL: 6, TANK: 7, LOAD_NOW: 8, LOAD_SLOW: 9,
     STARTUP: 20, STARTUP_CANCEL: 21, STARTUP_DEFAULT: 22, DOOR: 23, GPU: 24, CHOCKS: 25, STAIRS: 26, GND_PRESET: 27, SERVICE: 28, DEICE_TYPE: 29, DEICE_START: 30,
     LOOK: 40, AVATARS: 41, EFB_SHOWN: 42, TABLET: 43, FLTNO: 44, CABIN_LIGHT: 45, LOADSCREEN: 46,
-    AVIONICS: 47, SYNC_BARO: 48, SYNC_LIGHTS: 49, NOSEWHEEL: 50, THRO_SPREAD: 51, REALISM: 52, GND_VEH: 53, AUTOLADDER: 54, ANTENNA: 55, YOKES: 56,
+    AVIONICS: 47, SYNC_BARO: 48, SYNC_LIGHTS: 49, NOSEWHEEL: 50, THRO_SPREAD: 51, REALISM: 52, GND_VEH: 53, AUTOLADDER: 54, ANTENNA: 55, YOKES: 56, TAWS_WARN: 57,
     ACFT_VOL: 60, CREW_VO: 61, EFB_VOL: 62, CALLOUT_VOL: 63, VOICE_LANG: 64, EFB_LANG: 80, FAIL_LEVEL: 81, SAVE_CFG: 82, P2D: 90 };
 
   const PREF_KEY = "T154M_MENU_PREFS";
@@ -87,7 +87,7 @@
     "ST_DEICE_TYPE", "ST_DEICE_RUN", "ST_DEICE_TIME", "ST_DEICE_HOLD", "ST_DEICE_CAN", "ST_DEICE_WAS",
     "ST_AVIONICS", "ST_SYNC_BARO", "ST_SYNC_LIGHTS", "ST_NOSEWHEEL", "ST_THRO_SPREAD",
     "ST_REAL_0", "ST_REAL_1", "ST_REAL_2", "ST_REAL_3", "ST_REAL_4", "ST_REAL_5", "ST_GND_VEH", "ST_AUTOLADDER", "ST_ANTENNA", "ST_YOKES",
-    "ST_P2D_L", "ST_P2D_S1", "ST_P2D_S2", "ST_P2D_TURN", "ST_P2D_MODE", "ST_STAB_IND"];
+    "ST_P2D_L", "ST_P2D_S1", "ST_P2D_S2", "ST_P2D_TURN", "ST_P2D_MODE", "ST_STAB_IND", "ST_TAWS_WARN"];
   function readAll() { for (const n of ST) S[n] = B.get("T154M_" + n); }
 
   const ZONES = [["I", 18], ["II", 44], ["IV", 48], ["V", 42], ["VI", 14]];
@@ -227,6 +227,8 @@
     $("savecfg").onclick = () => B.cmd(C.SAVE_CFG, 0, 0, "Saved for this livery");
     segPick("di_type", "data-t", (t) => B.cmd(C.DEICE_TYPE, +t, 0, "De-icing fluid: type " + FLUID[+t]));
     $("di_start").onclick = () => { if (S.ST_DEICE_CAN > 0 && !(S.ST_DEICE_RUN > 0)) B.cmd(C.DEICE_START, 0, 0, "De-icing started"); else toast("De-icing: aircraft stopped on stand, chocks removed"); };
+    segPick("tawswarn", "data-tw", (v) => B.cmd(C.TAWS_WARN, +v, 0, +v ? "SRPBZ warnings: on" : "SRPBZ warnings: off"));
+    segPick("avionics", "data-av", (v) => B.cmd(C.AVIONICS, +v, 0, +v === 0 ? "Avionics: KLN 90B + GROZA" : "Avionics: FMS + KAV-485"));
     segPick("sync_baro", "data-s", (v) => B.cmd(C.SYNC_BARO, +v));
     segPick("sync_lights", "data-s", (v) => B.cmd(C.SYNC_LIGHTS, +v));
     segPick("nosewheel", "data-n", (v) => B.cmd(C.NOSEWHEEL, +v));
@@ -285,6 +287,16 @@
     $("offline").classList.toggle("hidden", on);
     const cn = $("conn"); setText(cn, on ? "connected" : "aircraft module not running"); cn.className = "t-sub" + (on ? " ok" : "");
     for (const e of document.querySelectorAll("[data-unit]")) setText(e, wu());
+    if (on) {
+      const kln = S.ST_AVIONICS === 0, tb = $("tabs").querySelector('[data-tab="p2d:uns"],[data-tab="p2d:kln"]');
+      if (tb && (tb.getAttribute("data-tab") === "p2d:kln") !== kln) {
+        tb.setAttribute("data-tab", kln ? "p2d:kln" : "p2d:uns");
+        tb.title = kln ? "KLN 90B GPS (falcon71 KLN 90B package)" : "FMS control display unit (FMS 1 / FMS 2)";
+        setText(tb.querySelector("span"), kln ? "KLN 90B" : "FMS");
+        if (P.tab === (kln ? "p2d:uns" : "p2d:kln")) { P.tab = kln ? "p2d:kln" : "p2d:uns"; showTab(); }
+        else setOn(tb, tb.getAttribute("data-tab") === P.tab);
+      }
+    }
     setText("k_zfw", fmtn(Math.round(W(S.ST_ZFW) / 100) / 10, 1) + " t".replace("t", P.units === "lb" ? "klb" : "t"));
     setText("k_tow", fmtn(Math.round(W(S.ST_TOW) / 100) / 10, 1) + (P.units === "lb" ? " klb" : " t"));
     setText("k_cg", fmtn(S.ST_CG_TO, 1) + " %");
@@ -339,6 +351,8 @@
     setText("di_can", can ? "can come" : "not possible");
     $("di_warn").classList.toggle("hidden", can);
     setText("di_start", run ? "De-icing in progress..." : "Start de-icing"); $("di_start").classList.toggle("dis", run || !can);
+    segShow("avionics", "data-av", S.ST_AVIONICS === 0 ? 0 : 4);
+    segShow("tawswarn", "data-tw", S.ST_TAWS_WARN ? 1 : 0);
     segShow("sync_baro", "data-s", S.ST_SYNC_BARO); segShow("sync_lights", "data-s", S.ST_SYNC_LIGHTS);
     segShow("nosewheel", "data-n", S.ST_NOSEWHEEL); setText("spr_v", fmtn(S.ST_THRO_SPREAD, 1));
     segShow("gveh", "data-g", S.ST_GND_VEH);

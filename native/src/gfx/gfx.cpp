@@ -151,7 +151,19 @@ static int nvfont(int f) {
   return id;
 }
 
+static void bfont_retry(int &n);
+static void retry_failed() {
+  static int calls = 0, rounds = 0;
+  if (rounds >= 10 || ++calls % 240) return;
+  int n = 0;
+  for (auto &m : imgs()) if (m.st == A_FAILED) { m.st = A_NONE; for (bool &f : m.failed) f = false; n++; }
+  for (auto &m : fnts()) if (m.st == A_FAILED) { m.st = A_NONE; for (bool &f : m.failed) f = false; n++; }
+  bfont_retry(n);
+  if (n) { rounds++; t154::log("gfx: retrying %d missing assets (round %d)", n, rounds); }
+}
+
 void begin(NVGcontext *vg, int slot, int devW, int devH, float logW, float logH) {
+  retry_failed();
   gVg = vg; gSlot = slot < 0 || slot >= SLOTS ? 0 : slot; gLoads = 0; gDeferred = 0;
   nvgBeginFrame(vg, (float)devW, (float)devH, 1.0f);
   nvgResetTransform(vg);
@@ -347,6 +359,7 @@ float text_w(int f, const char *s, float size, bool bold) {
 struct BChar { short x, y, w, h, xo, yo, adv, page; bool ok; };
 struct BFont { std::string path; int st = A_NONE; int base = 0, lh = 0, sw = 256, sh = 256; int pages[4] = {0, 0, 0, 0}; BChar ch[256]; };
 static std::vector<BFont *> &bfonts() { static std::vector<BFont *> v(1, nullptr); return v; }
+static void bfont_retry(int &n) { for (BFont *F : bfonts()) if (F && F->st == A_FAILED) { F->st = A_NONE; n++; } }
 static int kv(const char *line, const char *key) {
   const char *p = strstr(line, key);
   return p ? atoi(p + strlen(key)) : 0;

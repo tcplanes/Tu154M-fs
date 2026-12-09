@@ -91,19 +91,19 @@ static const EngIds kE[3] = {
      D_lights_engines_eng1_vna33, D_lights_engines_eng1_high_vibro, D_lights_engines_eng1_chips, D_simc_gauges_eng_egt_1_new,
      D_lights_engines_eng1_t_high, D_SC_engine_rt_stop1, D_simc_lights_engines_eng1_stop_gas, D_fuel_eng_fuel_press_1,
      D_lights_engines_eng1_fuel_p, D_lights_engines_eng1_filter_fail, D_lights_engines_eng1_vna0, D_gauges_eng_brg_temp_1,
-     D_lights_engines_eng1_stp, D_simc_b2_stp_test_4, D_failures_stp_fail_1, 12, 73, 190},
+     D_lights_engines_eng1_stp, D_simc_b2_stp_test_4, D_failures_stp_fail_1, 12, 77.5, 190},
     {D_gauges_eng_vibra_2, D_lights_engines_eng2_dangerous_vibro, D_gauges_eng_oil_qty_2, D_switchers_eng_gauges_on_2,
      D_lights_engines_eng2_oil_level, D_gauges_eng_oil_press_2, D_lights_engines_eng2_oil_p, D_lights_engines_eng2_bypass_valve,
      D_lights_engines_eng2_vna33, D_lights_engines_eng2_high_vibro, D_lights_engines_eng2_chips, D_simc_gauges_eng_egt_2_new,
      D_lights_engines_eng2_t_high, D_SC_engine_rt_stop2, D_simc_lights_engines_eng2_stop_gas, D_fuel_eng_fuel_press_2,
      D_lights_engines_eng2_fuel_p, D_lights_engines_eng2_filter_fail, D_lights_engines_eng2_vna0, D_gauges_eng_brg_temp_2,
-     D_lights_engines_eng2_stp, D_simc_b2_stp_test_5, D_failures_stp_fail_2, 13, 78, 190},
+     D_lights_engines_eng2_stp, D_simc_b2_stp_test_5, D_failures_stp_fail_2, 13, 79, 190},
     {D_gauges_eng_vibra_3, D_lights_engines_eng3_dangerous_vibro, D_gauges_eng_oil_qty_3, D_switchers_eng_gauges_on_3,
      D_lights_engines_eng3_oil_level, D_gauges_eng_oil_press_3, D_lights_engines_eng3_oil_p, D_lights_engines_eng3_bypass_valve,
      D_lights_engines_eng3_vna33, D_lights_engines_eng3_high_vibro, D_lights_engines_eng3_chips, D_simc_gauges_eng_egt_3_new,
      D_lights_engines_eng3_t_high, D_SC_engine_rt_stop3, D_simc_lights_engines_eng3_stop_gas, D_fuel_eng_fuel_press_3,
      D_lights_engines_eng3_fuel_p, D_lights_engines_eng3_filter_fail, D_lights_engines_eng3_vna0, D_gauges_eng_brg_temp_3,
-     D_lights_engines_eng3_stp, D_simc_b2_stp_test_6, D_failures_stp_fail_3, 12.5, 75, 185}};
+     D_lights_engines_eng3_stp, D_simc_b2_stp_test_6, D_failures_stp_fail_3, 12.5, 78, 185}};
 static const D kN2[3] = {D_SC_engine_nk8_kvd1, D_SC_engine_nk8_kvd2, D_SC_engine_nk8_kvd3};
 static const char *const kFilter[3] = {"sim/operation/failures/rel_eng_lo0", "sim/operation/failures/rel_eng_lo1",
                                        "sim/operation/failures/rel_eng_lo2"};

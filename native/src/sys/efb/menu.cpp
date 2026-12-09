@@ -11,6 +11,7 @@
 #endif
 
 namespace t154 {
+namespace avx { namespace kln { void panel_cmd(int c); } }
 namespace efb {
 
 enum Cmd {
@@ -19,13 +20,14 @@ enum Cmd {
   M_GND_PRESET = 27, M_SERVICE = 28, M_DEICE_TYPE = 29, M_DEICE_START = 30,
   M_LOOK = 40, M_AVATARS = 41, M_EFB_SHOWN = 42, M_TABLET = 43, M_FLTNO = 44, M_CABIN_LIGHT = 45, M_LOADSCREEN = 46,
   M_AVIONICS = 47, M_SYNC_BARO = 48, M_SYNC_LIGHTS = 49, M_NOSEWHEEL = 50, M_THRO_SPREAD = 51, M_REALISM = 52, M_GND_VEH = 53,
-  M_AUTOLADDER = 54, M_ANTENNA = 55, M_YOKES = 56,
+  M_AUTOLADDER = 54, M_ANTENNA = 55, M_YOKES = 56, M_TAWS_WARN = 57,
   M_ACFT_VOL = 60, M_CREW_VO = 61, M_EFB_VOL = 62, M_CALLOUT_VOL = 63, M_VOICE_LANG = 64,
   M_EFB_LANG = 80, M_FAIL_LEVEL = 81, M_SAVE_CFG = 82,
   M_P2D = 90,
   M_P2D_OVHD = 91, M_P2D_OVHD_STEP = 92,
   M_P2D_CDU = 94,
   M_P2D_MFD = 95,
+  M_P2D_KLN = 96,
 };
 
 #define ABSU_SW "tu154b2/custom/switchers/console/absu_"
@@ -62,7 +64,7 @@ static int l_cmd, l_arg, l_arg2;
 static SimH door[7];
 static D z[5], c1, c2, kitch, cabin, tk[6], slow_btn, smooth, pax_req, cargo_req, fuel_req, nofuel, tow, cax[4],
     gpu, chocks, lad1, lad2, svc[4], look, look_busy, shown, ipad, cab_l[3], vol, crew_vo,
-    show_gns, uns3d, sync_baro, sync_lights, pedals, spread, real[6], gveh, hide_ladder, hide_ant,
+    taws_off, show_gns, uns3d, sync_baro, sync_lights, pedals, spread, real[6], gveh, hide_ladder, hide_ant,
     di_type, di_start, di_time, di_hold, di_was;
 static SimH h_gs, h_ongnd;
 static SimH h_mfuel[6];
@@ -227,7 +229,8 @@ static void run(int c, double a, double b) {
     case M_SAVE_CFG: cmd_once("t154cfg/savecfg"); break;
     case M_DEICE_TYPE: if (get(di_start) <= 0) set(di_type, clampd(floor(a), 0, 4)); break;
     case M_DEICE_START: if (deice_can() && get(di_start) <= 0) set(di_start, 1); break;
-    case M_AVIONICS: break;
+    case M_TAWS_WARN: set(taws_off, a != 0 ? 0 : 1); break;
+    case M_AVIONICS: set(show_gns, a == 0 ? 0 : 4); if (a != 0) set(uns3d, 0); break;
     case M_SYNC_BARO: cycle_to(sync_baro, "t154cfg/changesyncbaro", (int)clampd(a, 0, 2), 3); break;
     case M_SYNC_LIGHTS: cycle_to(sync_lights, "t154cfg/changesynclights", (int)clampd(a, 0, 2), 3); break;
     case M_NOSEWHEEL: set(pedals, a != 0); break;
@@ -240,6 +243,7 @@ static void run(int c, double a, double b) {
     case M_P2D_CDU:
       p2d_key(rnd(a) == 2 ? "tu154b2/custom/uns2/" : "tu154b2/custom/uns/", CDU_KEYS, (int)(sizeof CDU_KEYS / sizeof *CDU_KEYS), ib);
       return;
+    case M_P2D_KLN: avx::kln::panel_cmd(ib); return;
     case M_P2D_MFD: p2d_key("tu154b2/custom/mfd/", MFD_KEYS, (int)(sizeof MFD_KEYS / sizeof *MFD_KEYS), ib); return;
     case M_P2D:
       if (ib >= 0 && ib < P2D_N) {
@@ -275,6 +279,7 @@ static const char *const ST_N[] = {
   "T154M_ST_GND_VEH", "T154M_ST_AUTOLADDER", "T154M_ST_ANTENNA", "T154M_ST_YOKES",
   "T154M_ST_P2D_L", "T154M_ST_P2D_S1", "T154M_ST_P2D_S2", "T154M_ST_P2D_TURN", "T154M_ST_P2D_MODE",
   "T154M_ST_STAB_IND",
+  "T154M_ST_TAWS_WARN",
 };
 enum { NST = sizeof(ST_N) / sizeof(ST_N[0]) };
 static int ST_ID[NST];
@@ -343,9 +348,18 @@ static void collect() {
   V[n++] = rnd(get(p2d[P2D_TURN]));
   V[n++] = clampd(rnd(get(p2d_roll_mode)), 0, 2) + 3 * clampd(rnd(get(p2d_pitch_mode)), 0, 2);
   { static D si = dr("tu154b2/custom/gauges/misc/stab_ind"); V[n++] = rnd(get(si) * 10) / 10; }
+  V[n++] = get(taws_off) == 0 ? 1 : 0;
 }
 
+#if defined(_MSFS_WASM)
+static void kln_scr_relay(const char *buf, unsigned size, void *) {
+  if (buf && size) fsCommBusCall("T154N_KLN_SCR", buf, size, FsCommBusBroadcast_JS);
+}
+#endif
 static void init() {
+#if defined(_MSFS_WASM)
+  fsCommBusRegister("T154N_KLN_SCR_IN", kln_scr_relay, nullptr);
+#endif
   l_cmd = lvar_id("T154M_CMD"); l_arg = lvar_id("T154M_ARG"); l_arg2 = lvar_id("T154M_ARG2");
   l_scr = lvar_id("T154M_P2D_SCR"); l_hb = lvar_id("T154M_P2D_HB"); l_full = lvar_id("T154M_P2D_FULL");
   for (int i = 0; i < NST; i++) { ST_ID[i] = lvar_id(ST_N[i]); ST_LAST[i] = NAN; }
@@ -368,6 +382,7 @@ static void init() {
   cab_l[0] = dr("sim/custom/cabin/cent_light_efb"); cab_l[1] = dr("sim/custom/cabin/side_light_efb"); cab_l[2] = dr("sim/custom/cabin/stby_light_efb");
   vol = dr("tu154b2/custom/sounds_voulme"); crew_vo = dr("tu154b2/custom/sounds/enable_crew_vo");
   for (int i = 0; i < 6; i++) h_mfuel[i] = sim_h("sim/flightmodel/weight/m_fuel", i);
+  taws_off = dr("tu154b2/custom/taws/srpbz_off");
   show_gns = an("show_gns"); uns3d = dr("tu154b2/custom/uns/model3d");
   sync_baro = dr("sim/custom/t154cfg/sync_baro"); sync_lights = dr("sim/custom/t154cfg/sync_lights");
   pedals = dr("tu154b2/custom/have_pedals"); spread = dr("tu154b2/custom/engines/thro_spread");

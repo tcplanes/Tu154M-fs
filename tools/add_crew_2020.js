@@ -18,8 +18,10 @@ for (const dir of process.argv.slice(2)) {
     if (root.rotation || root.scale) { console.log(p + ': root has rotation/scale, skipped'); bad = 3; continue; }
     const rt = root.translation || [0, 0, 0];
     for (const [name, w] of Object.entries(SEAT)) {
-      if (g.nodes.some(n => n.name === name)) continue;
-      g.nodes.push({ name, translation: w.map((v, j) => +(v - rt[j]).toFixed(4)) });
+      const uid = { ASOBO_unique_id: { id: f.split('_')[0] + '_' + name } };
+      const have = g.nodes.find(n => n.name === name);
+      if (have) { if (!(have.extensions && have.extensions.ASOBO_unique_id)) { have.extensions = Object.assign(have.extensions || {}, uid); ng++; } continue; }
+      g.nodes.push({ name, translation: w.map((v, j) => +(v - rt[j]).toFixed(4)), extensions: uid });
       (root.children = root.children || []).push(g.nodes.length - 1);
       ng++;
     }

@@ -107,5 +107,14 @@ struct UnsScreen {
 };
 const UnsScreen &uns_screen();
 
+
+struct KlnScreen {
+  bool visible;
+  double brt;
+  char g[7][24], b[7][24];
+  bool cage;
+};
+const KlnScreen &kln_screen();
+
 }
 }
