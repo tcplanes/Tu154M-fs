@@ -5,6 +5,7 @@
 #include <cstring>
 
 namespace t154 {
+double alt_scatter_pref();
 namespace avx {
 
 namespace kav {
@@ -102,6 +103,7 @@ static void update() {
   double p = get(D_svs_p_s_smoothed);
   double pset = get(D_kav_baro_inhg) * 3386.389;
   double alt = pressure_alt(p, pset);
+  alt += (get(D_simc_t154cfg_ppd_icing) == 1 ? ::t154::alt_scatter_pref() : 0) * (25 + 0.0035 * std::fabs(alt));
   if (s_static_fail.get() != 6) alt_act = alt_act + (alt - alt_act) * std::fmin(1, dt * 6);
   double vs = s_vvi.get();
   if (get(D_tu154b2_crew_ismaster) == 1) vs = get(D_gauges_vvi_left);
