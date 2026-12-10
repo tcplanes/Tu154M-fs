@@ -1,0 +1,57 @@
+name: comment-guard
+
+on:
+  issue_comment:
+    types: [created, edited]
+  workflow_dispatch:
+    inputs:
+      comment_id:
+        description: "Issue comment ID to check (manual run, any author)"
+        required: true
+
+permissions:
+  issues: write
+
+jobs:
+  scan:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.comment.author_association != 'OWNER' &&
+       github.event.comment.author_association != 'MEMBER' &&
+       github.event.comment.author_association != 'COLLABORATOR')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            let comment, issueNumber;
+            if (context.eventName === 'workflow_dispatch') {
+              const id = Number(context.payload.inputs.comment_id);
+              comment = (await github.rest.issues.getComment({ owner, repo, comment_id: id })).data;
+              issueNumber = Number(comment.issue_url.split('/').pop());
+            } else {
+              comment = context.payload.comment;
+              issueNumber = context.issue.number;
+            }
+            const body = comment.body || "";
+            const bad = [
+              /\b(iex|invoke-expression)\b/i,
+              /\b(irm|iwr|invoke-restmethod|invoke-webrequest)\b/i,
+              /powershell(\.exe)?\s+-(e|enc|encodedcommand|w\s+hidden)\b/i,
+              /(curl|wget)[^\n|]*\|\s*(ba|z)?sh\b/i,
+              /\b(mshta|bitsadmin)\b|certutil\s+-urlcache/i,
+              /Win\s*\+\s*(X|R)\b/i,
+              /-f\s*["'][^"']*["']\s*,\s*["']/
+            ];
+            const hit = bad.find(r => r.test(body));
+            if (!hit) {
+              core.info(`Comment ${comment.id}: clean`);
+              return;
+            }
+            core.warning(`Comment ${comment.id} by ${comment.user.login} matched ${hit} - removing`);
+            await github.rest.issues.deleteComment({ owner, repo, comment_id: comment.id });
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: issueNumber,
+              body: "⚠️ A potentially malicious comment containing a malicious script was removed automatically. Never run commands posted by strangers; maintainers will never ask you to paste PowerShell."
+            });
