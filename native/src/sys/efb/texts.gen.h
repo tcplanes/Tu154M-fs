@@ -674,6 +674,8 @@ enum Tx {
   TX_t,
   TX_this_pc,
   TX_tv_none,
+  TX_fl_align_tks,
+  TX_fl_tks_aligned,
   TX_COUNT
 };
 extern const char *const kTx[TX_COUNT][3];

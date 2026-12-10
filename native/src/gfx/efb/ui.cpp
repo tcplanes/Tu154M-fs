@@ -161,7 +161,15 @@ void tex(int im, float x, float y, float w, float h, Col c) {
   nvgRestore(V);
 }
 void glyph(int gl, float x, float y, float s, Col c) { if (gl >= 0) texpart(T_GLYPHS, x, y, s, s, gl * 64.f, 0, 64, 64, c); }
-void icon(int ic, float x, float y, float s) { if (ic >= 0) texpart(T_ICONS, x, y, s, s, ic * 256.f, 0, 256, 256, WHITE_); }
+void icon(int ic, float x, float y, float s) {
+  if (ic == IC_X_CHECKLIST) {
+    static int t = g::image("panels_2d/checklist_tex.png");
+    rrect(x + s * 0.2f, y + s * 0.02f, s * 0.6f, s * 0.96f, s * 0.08f, rgba(0.13f, 0.14f, 0.15f));
+    texpart(t, x + s * 0.22f, y + s * 0.04f, s * 0.56f, s * 0.92f, 0, 1024 - 4 - 395, 240, 395, WHITE_);
+    return;
+  }
+  if (ic >= 0) texpart(T_ICONS, x, y, s, s, ic * 256.f, 0, 256, 256, WHITE_);
+}
 
 static void draw_text(int f, float x, float y, const char *s, float size, int align, Col c) {
   if (!V || !s || !*s || c.a <= 0 || clipped_out()) return;

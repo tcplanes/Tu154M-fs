@@ -674,6 +674,8 @@ const char *const kTx[TX_COUNT][3] = {
   {"т", "t", "t"},
   {"Этот компьютер", "This PC", "Ten komputer"},
   {"Нет открытых приложений", "No open apps", "Brak otwartych aplikacji"},
+  {"Выставить ТКС", "Align TKS", "Wyrównaj TKS"},
+  {"Гироагрегаты ТКС выставлены по магнитному курсу.", "TKS gyros aligned to the magnetic heading.", "Żyroskopy TKS wyrównane do kursu magnetycznego."},
 };
 const char *const kTxKey[TX_COUNT] = {
   "CREATORS",
@@ -1348,6 +1350,8 @@ const char *const kTxKey[TX_COUNT] = {
   "t",
   "this_pc",
   "tv_none",
+  "fl_align_tks",
+  "fl_tks_aligned",
 };
 }
 }

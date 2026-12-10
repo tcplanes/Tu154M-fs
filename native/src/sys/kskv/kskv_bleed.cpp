@@ -11,6 +11,7 @@ static double main_valve_L, main_valve_R, psvp_L, psvp_R, flow_left, flow_right,
     vlv_psvp_L, vlv_psvp_R, MF_psvp_L, MF_psvp_R;
 static bool notLoaded;
 
+void snap_valves(double v) { main_valve_L = main_valve_R = v; }
 static void init() {
   main_valve_L = main_valve_R = psvp_L = psvp_R = 1;
   flow_left = flow_right = flow_left_psvp = flow_right_psvp = flow_left_prev = flow_right_prev = 0;

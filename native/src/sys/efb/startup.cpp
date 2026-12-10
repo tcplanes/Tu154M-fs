@@ -12,7 +12,13 @@
 
 namespace t154 {
 namespace inst { namespace pkp { void erect(); } namespace mgv { void erect(); } }
+namespace apu_logic { void snap(bool run, double bleed); }
+namespace apu_panel { void snap(); }
+namespace kskv_bleed { void snap_valves(double v); }
+namespace fuel_engines { void snap(); }
+namespace engine_gauges { void snap_stopped(bool cold); void snap_n2(double v); }
 bool msfs_on_runway();
+void eng_snap(int i, bool run);
 namespace efb {
 
 struct R {
@@ -219,117 +225,79 @@ static Step &add(int text) {
   s.text = text;
   return s;
 }
-static void hot_start_steps() {
-  Step *s = &add(TX_st_fuel);
-  s->skip = [] { return n_running() == 3; };
-  s->fn = [] {
-    for (int k = 0; k < 4; k++) pump_t1[k].s(1);
-    for (int k = 0; k < 3; k++) fire_valve[k].s(1);
-    fire_main.s(1);
-    if (thr_all.v() > 0.1) warn_add(L(TX_ss_thr_warn));
-    J.rt12 = true; rt12_hold.s(1);
-    for (int i = 0; i < 3; i++) if (!eng_running(i)) MIX[i].s(0);
-  };
-  s->cond = [](double t) {
-    if (t < 2.5) return false;
-    bool ok = true;
-    for (int k = 0; k < 3; k++) if (fire_vlv_open[k].v() < 0.95) ok = false;
-    return ok || t > 6;
-  };
-  s = &add(TX_st_eng_start);
-  s->skip = [] { return n_running() == 3; };
-  s->fn = [] { for (int i = 0; i < 3; i++) J.hot[i] = !eng_running(i); };
-  s->each = [](double t) {
-    if (t > 2.5) return;
-    for (int i = 0; i < 3; i++)
-      if (J.hot[i]) { MIX[i].s(1); FUEL_IN[i].s(1); RUN[i].s(1); if (N2[i].v() < IDLE_N2 - 2) N2[i].s(IDLE_N2); }
-  };
-  s->cond = [](double t) { return t > 4 && n_running() == 3; };
-  s->timeout = 15;
-  s->on_timeout = [] {
-    char bad[16] = "";
-    for (int i = 0; i < 3; i++) if (!eng_running(i)) { char d[4]; snprintf(d, sizeof d, "%s%d", bad[0] ? ", " : "", i + 1); strncat(bad, d, sizeof bad - strlen(bad) - 1); }
-    if (bad[0]) { char m[160]; snprintf(m, sizeof m, L(TX_ss_eng_fail), bad); warn_add(m); }
-  };
-  s = &add(-1);
-  s->fn = [] { rt12_restore(); };
+static void engines_force_off() {
+  for (int i = 0; i < 3; i++) { MIX[i].s(0); FUEL_IN[i].s(0); RUN[i].s(0); N2[i].s(0); N1[i].s(0); }
+  engine_gauges::snap_stopped(false);
 }
-static void apu_start_steps() {
-  Step *s = &add(TX_st_apu_doors);
-  s->skip = apu_running;
-  s->fn = [] { apu_fire_crane.s(1); apu_fire_cap.s(0); apu_main.s(1); apu_mode.s(1); };
-  s->cond = [](double) { return apu_doors.v() > 0.92; };
-  s->timeout = 15;
-  s = &add(TX_st_apu_start);
-  s->skip = apu_running; s->delay = 0.5;
-  s->fn = [] { apu_start_btn.s(1); };
-  s->each = [](double t) { if (t > 1.0) apu_start_btn.s(0); };
-  s->cond = [](double t) { return t > 1.2 && apu_n1.v() > 92 && apu_ready.v() > 0; };
-  s->timeout = 90;
-  s->on_timeout = [] { warn_add(L(TX_ss_apu_fail)); J.apu_failed = true; };
-  s = &add(TX_st_apu_gen);
-  s->skip = [] { return J.apu_failed; };
-  s->fn = [] { apu_main.s(1); apu_mode.s(1); apu_rap.s(1); apu_gen.s(1); set_all(VUS, 2, 1); apu_air_bleed.s(1); };
-  s->hold = 6;
-  s = &add(-1);
-  s->fn = [] { apu_air_bleed.s(0); };
+static void engines_force_idle() {
+  for (int i = 0; i < 3; i++) {
+    MIX[i].s(1); FUEL_IN[i].s(1); RUN[i].s(1);
+    if (N2[i].v() < IDLE_N2 - 2) N2[i].s(IDLE_N2);
+    if (N1[i].v() < 26) N1[i].s(26);
+  }
+  engine_gauges::snap_n2(IDLE_N2);
 }
-static void apu_stop_steps() {
-  Step *s = &add(TX_st_apu_stop);
-  s->skip = [] { return apu_n1.v() < 5 && apu_doors.v() < 0.05 && apu_main.v() == 0; };
-  s->fn = [] { apu_air_bleed.s(-1); apu_rap.s(0); apu_gen.s(0); };
-  s->cond = [](double t) { return t > 1.5 && (apu_bleed_doors.v() < 0.05 || t > 7); };
-  s = &add(-1);
-  s->fn = [] { apu_air_bleed.s(0); apu_stop_btn.s(1); };
-  s->hold = 1.0;
-  s = &add(-1);
-  s->fn = [] { apu_stop_btn.s(0); apu_switches_off(); };
-  s->hold = 0.5;
+static void apu_on_line() {
+  apu_fire_crane.s(1); apu_fire_cap.s(0); apu_main.s(1); apu_mode.s(1); apu_rap.s(1); apu_gen.s(1); apu_air_bleed.s(0);
+  apu_start_btn.s(0); apu_stop_btn.s(0);
+  apu_logic::snap(true, 1); apu_panel::snap();
 }
-static void skv_steps() {
-  Step *s = &add(TX_st_skv);
-  s->fn = [] { air_valve_l.s(1); air_valve_r.s(1); };
-  s->hold = 12;
-  s = &add(-1);
-  s->fn = [] { air_valve_l.s(0); air_valve_r.s(0); };
+static void apu_off() { apu_switches_off(); apu_start_btn.s(0); apu_stop_btn.s(0); apu_logic::snap(false, 0); }
+static void eng_warn() {
+  char bad[16] = "";
+  for (int i = 0; i < 3; i++) if (!eng_running(i)) { char d[4]; snprintf(d, sizeof d, "%s%d", bad[0] ? ", " : "", i + 1); strncat(bad, d, sizeof bad - strlen(bad) - 1); }
+  if (bad[0]) { char m[160]; snprintf(m, sizeof m, L(TX_ss_eng_fail), bad); warn_add(m); }
 }
 static void build(int kind) {
   memset(&J, 0, sizeof J);
   J.kind = kind; J.text = TX_st_switches;
+  Step *s;
   if (kind == ST_COLD) {
-    Step *s = &add(TX_st_eng_stop);
-    s->fn = [] { engines_stop(); set_all(BATS, 4, 1); apply_list(ST_COLD); extras(ST_COLD); ground(ST_COLD); };
-    apu_stop_steps();
-    s = &add(TX_st_power_off);
-    s->fn = [] { apu_switches_off(); apu_fire_crane.s(0); };
-    s->cond = [](double t) { return t > 4 && (apu_doors.v() < 0.05 || t > 10); };
-    s = &add(-1);
-    s->fn = [] { set_all(GENS, 3, 0); set_all(VUS, 2, 0); set_all(BATS, 4, 0); };
-    s = &add(TX_st_spin_down);
-    s->cond = [](double) { return !any_turning(); };
-    s->timeout = 120;
-    s = &add(-1);
-    s->fn = [] { tks_state.s(2); cold_seq.s(cold_seq.v() + 1); };
-  } else if (kind == ST_TURN) {
-    Step *s = &add(TX_st_switches);
-    s->fn = [] { set_all(BATS, 4, 1); apply_list(ST_TURN); extras(ST_TURN); ground(ST_TURN); };
-    apu_start_steps();
     s = &add(TX_st_eng_stop);
-    s->fn = [] { engines_stop(); set_all(GENS, 3, 0); };
-    skv_steps();
+    s->fn = [] {
+      engines_stop(); engines_force_off(); engine_gauges::snap_stopped(true);
+      for (int i = 0; i < 3; i++) eng_snap(i, false);
+      apply_list(ST_COLD); extras(ST_COLD); ground(ST_COLD);
+      apu_off(); apu_fire_crane.s(0);
+      kskv_bleed::snap_valves(0); fuel_engines::snap();
+      set_all(GENS, 3, 0); set_all(VUS, 2, 0); set_all(BATS, 4, 0);
+      tks_state.s(2); cold_seq.s(cold_seq.v() + 1);
+    };
+    s->each = [](double t) { if (t < 2) engines_force_off(); };
+    s->hold = 2;
+  } else if (kind == ST_TURN) {
+    s = &add(TX_st_switches);
+    s->fn = [] {
+      set_all(BATS, 4, 1); apply_list(ST_TURN); extras(ST_TURN); ground(ST_TURN);
+      engines_stop(); engines_force_off(); set_all(GENS, 3, 0);
+      for (int i = 0; i < 3; i++) eng_snap(i, false);
+      apu_on_line(); set_all(VUS, 2, 1);
+      kskv_bleed::snap_valves(1); fuel_engines::snap();
+    };
+    s->each = [](double t) { if (t < 2) engines_force_off(); };
+    s->hold = 2;
   } else {
-    Step *s = &add(TX_st_switches);
+    s = &add(TX_st_switches);
     s->fn = [] {
       set_all(BATS, 4, 1); set_all(VUS, 2, 1); set_all(GENS, 3, 1);
       apply_list(ST_READY); extras(ST_READY); ground(ST_READY);
-      for (int i = 0; i < 3; i++) MIX[i].s(1);
-      inst::pkp::erect(); inst::mgv::erect();
+      for (int k = 0; k < 4; k++) pump_t1[k].s(1);
+      for (int k = 0; k < 3; k++) fire_valve[k].s(1);
+      fire_main.s(1);
+      if (thr_all.v() > 0.1) warn_add(L(TX_ss_thr_warn));
+      J.rt12 = true; rt12_hold.s(1);
+      fuel_engines::snap(); engines_force_idle();
+      for (int i = 0; i < 3; i++) if (!eng_running(i)) eng_snap(i, true);
+      apu_off();
+      kskv_bleed::snap_valves(1);
+      tks_state.s(1); inst::pkp::erect(); inst::mgv::erect();
     };
-    hot_start_steps();
+    s->each = [](double t) { if (t < 2.5) engines_force_idle(); };
+    s->cond = [](double t) { return t > 3 && n_running() == 3; };
+    s->timeout = 25;
+    s->on_timeout = eng_warn;
     s = &add(-1);
-    s->fn = [] { set_all(GENS, 3, 1); set_all(VUS, 2, 1); tks_state.s(1); inst::pkp::erect(); inst::mgv::erect(); };
-    apu_stop_steps();
-    skv_steps();
+    s->fn = [] { rt12_restore(); set_all(GENS, 3, 1); set_all(VUS, 2, 1); };
   }
   J.active = true;
 }

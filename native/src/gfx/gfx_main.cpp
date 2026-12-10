@@ -217,6 +217,11 @@ void draw_gauge(int gauge, NVGcontext *vg, int w, int h) {
   gFrames[gauge]++;
 }
 
+static GfxCtx gCtxId[2];
+static int gCtxGen[2];
+GfxCtx gauge_ctx(int g) { return g >= 0 && g < 2 ? gCtxId[g] : 0; }
+int gauge_gen(int g) { return g >= 0 && g < 2 ? gCtxGen[g] : 0; }
+
 }
 }
 
@@ -245,6 +250,7 @@ static void gfx_draw(int gauge, GfxCtx ctx, void *dd) {
   if (!gCtx[gauge].vg) gfx_init(gauge, ctx);
   NVGcontext *vg = gCtx[gauge].vg;
   if (!vg) return;
+  gCtxId[gauge] = ctx;
   double t0 = clock_ms();
   if (gauge == PANEL) touch_poll();
   int w = d && d->winWidth > 0 ? d->winWidth : (gauge ? 1536 : 4096);
@@ -281,6 +287,7 @@ static void gfx_draw(int gauge, GfxCtx ctx, void *dd) {
 
 static void gfx_kill(int gauge, GfxCtx) {
   if (gauge < 0 || gauge > 1 || !gCtx[gauge].vg) return;
+  gCtxId[gauge] = 0; gCtxGen[gauge]++;
   t154::mapview::kill_slot(gauge, gCtx[gauge].vg);
   g::forget_slot(gauge);
   nvgDeleteInternal(gCtx[gauge].vg);

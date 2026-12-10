@@ -22,6 +22,7 @@
   <script type="text/javascript" src="./T154M_P2D_MFD.js"></script>
   <script type="text/javascript" src="./T154M_P2D_OVHD.js"></script>
   <script type="text/javascript" src="./T154M_P2D.js"></script>
+  <script type="text/javascript" src="./T154M_CHK.js"></script>
   <script type="text/javascript" src="./T154M_Menu.js"></script>
 </head>
 <body class="border-box">
@@ -41,6 +42,7 @@
     <button data-tab="p2d:absu" class="on" title="ABSU-154 autopilot + autothrottle panel"><i><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM8 10a2 2 0 1 0 0 .1M12 9v6M16 10h2M16 14h2"/></svg></i><span>ABSU</span></button>
     <button data-tab="p2d:uns" title="FMS control display unit (FMS 1 / FMS 2)"><i><svg viewBox="0 0 24 24"><path d="M6 2h12v20H6zM8.5 4.5h7v6h-7zM9 14h1M12 14h1M15 14h1M9 17h1M12 17h1M15 17h1M9 20h7"/></svg></i><span>FMS</span></button>
     <button data-tab="p2d:ovhd" title="Overhead panel"><i><svg viewBox="0 0 24 24"><path d="M3 4h18v7H3zM6.5 7.5h.01M10 7.5h.01M14 7.5h.01M17.5 7.5h.01M5 11l2 9h10l2-9M9 15h6"/></svg></i><span>OVHD</span></button>
+    <button data-tab="chk" title="Checklists (the 2D slider checklist card)"><i><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM9 5h6M9 8.5h6M9 12h6M9 15.5h6M9 19h6M13 4v16"/></svg></i><span>Checklist</span></button>
     <button data-tab="lb"><i><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg></i><span>Load &amp; Balance</span></button>
     <button data-tab="ac"><i><svg viewBox="0 0 24 24"><path d="M12 2c1 0 1.5 1 1.5 2.5V10l8 4.5v2l-8-2.5v5l2.5 2v1.5L12 21l-4 1.5V21l2.5-2v-5l-8 2.5v-2l8-4.5V4.5C10.5 3 11 2 12 2z"/></svg></i><span>Aircraft</span></button>
     <button data-tab="ck"><i><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4M7 9h4M7 12h6"/></svg></i><span>Cockpit</span></button>
@@ -59,6 +61,8 @@
         </div>
       </div>
     </section>
+
+    <section class="page" id="p_chk"><div class="chk" id="chk_root"></div></section>
 
     <section class="page" id="p_lb">
       <div class="card">
@@ -169,6 +173,11 @@
           <div class="row"><label>Flight number</label><div class="inp"><input id="fltno" maxlength="4" placeholder="2CH" spellcheck="false"/></div><button class="btn" id="fltno_set">Set</button></div>
           <div class="hint">Shown on the card on the pedestal; a SimBrief plan fetched in the EFB sets it too.</div>
         </div>
+        <div class="card">
+          <div class="card-h"><h3>Datalink</h3></div>
+          <div class="row"><label>Hoppie logon</label><div class="inp"><input id="hoppie" maxlength="40" placeholder="Ctrl+V here" spellcheck="false"/></div><button class="btn" id="hoppie_set">Set</button></div>
+          <div class="hint">Sets the FMS DATALINK logon code directly (saved with the FMS settings). Empty + Set clears it.</div>
+        </div>
       </div>
       <div class="grid2">
         <div class="card"><div class="card-h"><h3>EFB / laptop</h3></div><div id="efbopts" class="toggles"></div></div>
@@ -180,7 +189,8 @@
           <button data-av="4"><b>FMS + KAV-485</b><span>Two FMS units, MFD-640 display, KAV-485.</span></button>
           <button data-av="0"><b>KLN 90B + GROZA</b><span>KLN 90B GPS, GROZA weather radar.</span></button>
         </div>
-        <div class="hint note">The choice is saved and used on the next flight too.</div>
+        <div class="groza-warm hidden" id="groza_warm"><span>GROZA warm-up</span><b id="groza_warm_v">-</b></div>
+        <div class="hint note" id="groza_warm_h">The choice is saved and used on the next flight too.</div>
       </div>
       <div class="card">
         <div class="card-h"><h3>SRPBZ (TAWS) warnings</h3></div>

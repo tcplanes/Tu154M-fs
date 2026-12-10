@@ -6,12 +6,13 @@
 #include "../../core/core_int.h"
 #include "../../gfx/gfx_swr.h"
 #include "menu_ovhd.h"
+#include "checklist.h"
 #if defined(_MSFS_WASM)
 #include <MSFS/MSFS_CommBus.h>
 #endif
 
 namespace t154 {
-namespace avx { namespace kln { void panel_cmd(int c); } }
+namespace avx { int groza_warmup(double *remain); namespace kln { void panel_cmd(int c); } namespace uns { void dl_set_logon_panel(const char *code); } }
 namespace efb {
 
 enum Cmd {
@@ -21,6 +22,7 @@ enum Cmd {
   M_LOOK = 40, M_AVATARS = 41, M_EFB_SHOWN = 42, M_TABLET = 43, M_FLTNO = 44, M_CABIN_LIGHT = 45, M_LOADSCREEN = 46,
   M_AVIONICS = 47, M_SYNC_BARO = 48, M_SYNC_LIGHTS = 49, M_NOSEWHEEL = 50, M_THRO_SPREAD = 51, M_REALISM = 52, M_GND_VEH = 53,
   M_AUTOLADDER = 54, M_ANTENNA = 55, M_YOKES = 56, M_TAWS_WARN = 57,
+  M_CLIP = 58,
   M_ACFT_VOL = 60, M_CREW_VO = 61, M_EFB_VOL = 62, M_CALLOUT_VOL = 63, M_VOICE_LANG = 64,
   M_EFB_LANG = 80, M_FAIL_LEVEL = 81, M_SAVE_CFG = 82,
   M_P2D = 90,
@@ -28,6 +30,7 @@ enum Cmd {
   M_P2D_CDU = 94,
   M_P2D_MFD = 95,
   M_P2D_KLN = 96,
+  M_CHK = 97,
 };
 
 #define ABSU_SW "tu154b2/custom/switchers/console/absu_"
@@ -126,6 +129,26 @@ static double pack_fltno() {
   }
   return v;
 }
+static char CLIP[40], CLIP_IN[40];
+const char *panel_clipboard() { return CLIP; }
+static void clip_chunk(double a, int ib) {
+  int idx = ib & 15; bool last = (ib & 16) != 0, logon = (ib & 32) != 0;
+  if (idx == 0) CLIP_IN[0] = 0;
+  size_t n = strlen(CLIP_IN);
+  if (n != (size_t)idx * 4) { CLIP_IN[0] = 0; t154::log("menu: text chunk %d lost, transfer dropped", idx); return; }
+  long v = (long)a; char c4[5]; int m = 0;
+  for (int k = 3; k >= 0; k--) {
+    int d = (int)((v >> (6 * k)) & 63);
+    if (!d) break;
+    c4[m++] = d <= 10 ? (char)(48 + d - 1) : d <= 36 ? (char)(65 + d - 11) : d <= 62 ? (char)(97 + d - 37) : (char)95;
+  }
+  c4[m] = 0;
+  if (n + m < sizeof CLIP_IN) { memcpy(CLIP_IN + n, c4, m + 1); }
+  if (!last) return;
+  if (logon) { avx::uns::dl_set_logon_panel(CLIP_IN); t154::log("menu: Hoppie logon code set (%d chars)", (int)strlen(CLIP_IN)); }
+  else { memcpy(CLIP, CLIP_IN, sizeof CLIP); t154::log("menu: clipboard set (%d chars)", (int)strlen(CLIP)); }
+  CLIP_IN[0] = 0;
+}
 static void unpack_fltno(double v, char out[8]) {
   long long n = (long long)v;
   int d[4];
@@ -217,6 +240,7 @@ static void run(int c, double a, double b) {
     case M_EFB_SHOWN: set(shown, a != 0); break;
     case M_TABLET: set(ipad, a != 0); break;
     case M_FLTNO: { char s[8]; unpack_fltno(a, s); set_flight_number(s); break; }
+    case M_CLIP: clip_chunk(a, ib); break;
     case M_CABIN_LIGHT: if (ib >= 0 && ib < 3 && (get(cab_l[ib]) != 0) != (a != 0)) cmd_once(CAB_CMD[ib]); break;
     case M_LOADSCREEN: set_loadscreen(a != 0); break;
     case M_ACFT_VOL: set(vol, floor(clampd(a, 0, 1) * 20 + 0.5) * 50); break;
@@ -243,7 +267,21 @@ static void run(int c, double a, double b) {
     case M_P2D_CDU:
       p2d_key(rnd(a) == 2 ? "tu154b2/custom/uns2/" : "tu154b2/custom/uns/", CDU_KEYS, (int)(sizeof CDU_KEYS / sizeof *CDU_KEYS), ib);
       return;
-    case M_P2D_KLN: avx::kln::panel_cmd(ib); return;
+    case M_P2D_KLN:
+      if (ib >= 1000) {
+#if defined(_MSFS_WASM)
+        char k[16]; snprintf(k, sizeof k, "%d", ib - 1000);
+        fsCommBusCall("T154N_KLN_KEY", k, (unsigned)strlen(k) + 1, FsCommBusBroadcast_JS);
+#endif
+        return;
+      }
+      avx::kln::panel_cmd(ib); return;
+    case M_CHK:
+      if (ib >= 1 && ib <= chk::NSEC) chk::choose(ib);
+      else if (ib >= 21 && ib <= 20 + chk::NROW) chk::toggle(ib - 20);
+      else if (ib == 50 || ib == 51) chk::set_side(ib - 50);
+      else if (ib == 60) chk::stop();
+      return;
     case M_P2D_MFD: p2d_key("tu154b2/custom/mfd/", MFD_KEYS, (int)(sizeof MFD_KEYS / sizeof *MFD_KEYS), ib); return;
     case M_P2D:
       if (ib >= 0 && ib < P2D_N) {
@@ -280,6 +318,8 @@ static const char *const ST_N[] = {
   "T154M_ST_P2D_L", "T154M_ST_P2D_S1", "T154M_ST_P2D_S2", "T154M_ST_P2D_TURN", "T154M_ST_P2D_MODE",
   "T154M_ST_STAB_IND",
   "T154M_ST_TAWS_WARN",
+  "T154M_ST_CHK",
+  "T154M_ST_GROZA",
 };
 enum { NST = sizeof(ST_N) / sizeof(ST_N[0]) };
 static int ST_ID[NST];
@@ -349,6 +389,8 @@ static void collect() {
   V[n++] = clampd(rnd(get(p2d_roll_mode)), 0, 2) + 3 * clampd(rnd(get(p2d_pitch_mode)), 0, 2);
   { static D si = dr("tu154b2/custom/gauges/misc/stab_ind"); V[n++] = rnd(get(si) * 10) / 10; }
   V[n++] = get(taws_off) == 0 ? 1 : 0;
+  V[n++] = chk::pack();
+  { double rem = 0; const int st = avx::groza_warmup(&rem); V[n++] = st * 10000.0 + ceil(rem); }
 }
 
 #if defined(_MSFS_WASM)

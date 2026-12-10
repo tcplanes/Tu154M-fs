@@ -18,6 +18,10 @@ static const SimRef true_psi = XP("sim/flightmodel/position/psi"), mag_psi = XP(
   oat = XP("sim/weather/aircraft/temperature_ambient_deg_c"), pushback = XP("bp/connected"),
   eng1_N1 = XPI("sim/flightmodel/engine/ENGN_N1_", 0), chok = XPI("sim/flightmodel2/gear/is_chocked", 1);
 
+void align() {
+  g1.corr = g1.angle - mag_psi(); g2.corr = g2.angle - mag_psi();
+  log("tks: gyros aligned to %.1f mag (EFB)", mag_psi());
+}
 void init() {
   start_timer = 0; vk_timer = 0; notLoaded = true; lat_prev = lon_prev = psi_rep_prev = 1e9;
   double o = oat();

@@ -5,6 +5,8 @@
 #include <cmath>
 
 namespace t154 { namespace eu {
+static const double kKpvClose[3] = {77.0, 79.3, 78.2}, kKpvHyst = 1.5;
+static const D kKvdGauge[3] = {D_gauges_engine_rpm_high_1, D_gauges_engine_rpm_high_2, D_gauges_engine_rpm_high_3};
 
 struct Pt { double x, y; };
 

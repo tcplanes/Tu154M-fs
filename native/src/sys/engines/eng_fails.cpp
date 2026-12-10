@@ -79,6 +79,8 @@ static void update() {
   for (int e = 0; e < 3; e++) fire_used[e] = get(kExt[e]);
   for (int e = 0; e < 3; e++) new_ext[e] = fire_used[e] > 0 && ext_prev[e] == 0;
   for (int e = 0; e < 3; e++) ext_prev[e] = fire_used[e];
+  static double off_last = -1;
+  const bool clr = fail_off_edge(off_last, get(D_failures_failures_enabled));
   double FAIL = get(D_failures_failures_enabled);
   FAIL = FAIL * 0.05 * std::pow(4, FAIL * 0.5);
 
@@ -136,27 +138,24 @@ static void update() {
       if (sim(kEngFir[e]) == 6) sim_set(kEngFla[e], 6);
   } else {
     fail_counter = 0;
-    for (int e = 0; e < 3; e++) put(kOilLeak[e], 0);
-    for (int e = 0; e < 3; e++) sim_set(kOilPmp[e], 0);
-    for (int e = 0; e < 3; e++) put(kFlowm[e], 0);
-    for (int e = 0; e < 3; e++) {
-      if (fire_used[e] > 0) {
-        if (new_ext[e]) sim_set(kEngFai[e], 6);
-      } else {
-        sim_set(kEngFai[e], 0);
-      }
+    for (int e = 0; e < 3; e++) if (new_ext[e]) sim_set(kEngFai[e], 6);
+    if (clr) {
+      for (int e = 0; e < 3; e++) put(kOilLeak[e], 0);
+      for (int e = 0; e < 3; e++) sim_set(kOilPmp[e], 0);
+      for (int e = 0; e < 3; e++) put(kFlowm[e], 0);
+      for (int e = 0; e < 3; e++) if (fire_used[e] == 0) sim_set(kEngFai[e], 0);
+      for (int e = 0; e < 3; e++) sim_set(kEngFir[e], 0);
+      for (int e = 0; e < 3; e++) sim_set(kEngFla[e], 0);
+      for (int e = 0; e < 3; e++) put(kKppFail[e], 0);
+      for (int e = 0; e < 3; e++) put(kStpFail[e], 0);
+      for (int e = 0; e < 3; e++) put(kFuelPmp[e], 0);
+      for (int e = 0; e < 3; e++) sim_set(kEngLo[e], 0);
+      for (int e = 0; e < 3; e++) sim_set(kStartr[e], 0);
+      for (int e = 0; e < 3; e++) sim_set(kIgnitr[e], 0);
+      sim_set(kRevers0, 0);
+      sim_set(kRevers2, 0);
     }
-    for (int e = 0; e < 3; e++) sim_set(kEngFir[e], 0);
-    for (int e = 0; e < 3; e++) sim_set(kEngFla[e], 0);
-    for (int e = 0; e < 3; e++) put(kKppFail[e], 0);
-    for (int e = 0; e < 3; e++) put(kStpFail[e], 0);
     stall_check();
-    for (int e = 0; e < 3; e++) put(kFuelPmp[e], 0);
-    for (int e = 0; e < 3; e++) sim_set(kEngLo[e], 0);
-    for (int e = 0; e < 3; e++) sim_set(kStartr[e], 0);
-    for (int e = 0; e < 3; e++) sim_set(kIgnitr[e], 0);
-    sim_set(kRevers0, 0);
-    sim_set(kRevers2, 0);
     for (int e = 0; e < 3; e++) put(kOilQty[e], 29.5);
     for (int e = 0; e < 3; e++) sim_set("sim/flightmodel/engine/ENGN_oil_quan", 0.85, e);
     for (int e = 0; e < 3; e++) put(kRuntime[e], 300 * 3600);

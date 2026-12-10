@@ -20,6 +20,12 @@ static const char *const kFuelfl[3] = {"sim/operation/failures/rel_fuelfl0", "si
                                        "sim/operation/failures/rel_fuelfl2"};
 static double valve[3], press_count[3];
 
+void snap() {
+  for (int e = 0; e < 3; e++) {
+    valve[e] = get(kFireSw[e]) != 0 ? 1 : 0; press_count[e] = valve[e];
+    put(kVlv[e], valve[e]); put(kFill[e], 1);
+  }
+}
 static void init() {
   for (int e = 0; e < 3; e++) { valve[e] = 0.7; press_count[e] = 1; }
 }

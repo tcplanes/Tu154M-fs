@@ -154,12 +154,12 @@ static int nvfont(int f) {
 static void bfont_retry(int &n);
 static void retry_failed() {
   static int calls = 0, rounds = 0;
-  if (rounds >= 10 || ++calls % 240) return;
+  if (++calls % (rounds < 10 ? 240 : 1800)) return;
   int n = 0;
   for (auto &m : imgs()) if (m.st == A_FAILED) { m.st = A_NONE; for (bool &f : m.failed) f = false; n++; }
   for (auto &m : fnts()) if (m.st == A_FAILED) { m.st = A_NONE; for (bool &f : m.failed) f = false; n++; }
   bfont_retry(n);
-  if (n) { rounds++; t154::log("gfx: retrying %d missing assets (round %d)", n, rounds); }
+  if (n && ++rounds <= 20) t154::log("gfx: retrying %d missing assets (round %d)", n, rounds);
 }
 
 void begin(NVGcontext *vg, int slot, int devW, int devH, float logW, float logH) {

@@ -18,6 +18,8 @@ void init() { fail_counter = 0; check_time = rnd_int(15, 30); }
 void update() {
   const double passed = dt();
   if (G(D_tu154b2_crew_ismaster) == 1) return;
+  static double off_last = -1;
+  const bool clr = fail_off_edge(off_last, G(D_failures_failures_enabled));
   double FAIL = G(D_failures_failures_enabled);
   FAIL = FAIL * 0.05 * std::pow(4.0, FAIL * 0.5);
   if (FAIL > 0) {
@@ -32,9 +34,11 @@ void update() {
     }
   } else {
     fail_counter = 0;
-    for (D id : kCustom) P(id, 0);
-    for (const SimRef &r : kRel) r.put(0);
-    P(D_failures_so72_fail, 0);
+    if (clr) {
+      for (D id : kCustom) P(id, 0);
+      for (const SimRef &r : kRel) r.put(0);
+      P(D_failures_so72_fail, 0);
+    }
   }
 }
 }}}

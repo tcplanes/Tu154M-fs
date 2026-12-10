@@ -382,6 +382,21 @@ static float st_about(float x, float y, float w) {
 static Opt O_SYNC[3], O_NW[2], O_FAIL[4], O_VEH[3], O_AV[2];
 static void set_list(Opt *o, std::initializer_list<int> keys) { int k = 0; for (int t : keys) { o[k] = {k, L((Tx)t), nullptr, nullptr}; k++; } }
 static const char *T3(const char *ru, const char *en, const char *pl) { int l = lang(); return l == 0 ? ru : l == 2 ? pl : en; }
+}
+namespace avx { int groza_warmup(double *remain); }
+namespace efbg {
+static const char *groza_warm_text() {
+  double rem = 0;
+  const int st = avx::groza_warmup(&rem);
+  const int sec = (int)ceil(rem), mm = sec / 60, ss = sec % 60;
+  switch (st) {
+    case 4: return T3("Готова", "Ready", "Gotowy");
+    case 2: return fmt(T3("Прогрев: ещё %d:%02d", "Warming up: %d:%02d left", "Nagrzewanie: jeszcze %d:%02d"), mm, ss);
+    case 3: return fmt(T3("Ждёт режима «Г» (%d:%02d)", "Waiting for READY mode (%d:%02d)", "Czeka na tryb GOTOWOŚĆ (%d:%02d)"), mm, ss);
+    case 1: return T3("Нет питания", "No power", "Brak zasilania");
+    default: return fmt(T3("Выключена (прогрев %d:%02d)", "Off (warm-up %d:%02d)", "Wyłączony (nagrzewanie %d:%02d)"), mm, ss);
+  }
+}
 static float sec_avionics(float x, float y, float w) {
   y = sec_title(x, y, w, TX_se_avionics, TX_se_avionics_sub);
   y = group(x, y, TX_se_g_nav);
@@ -398,6 +413,15 @@ static float sec_avionics(float x, float y, float w) {
                [](int v) { set(EDR("tu154b2/custom/anim/show_gns"), v == 0 ? 0 : 4); if (v != 0) set(EDR("tu154b2/custom/uns/model3d"), 0); });
   y = picture(x, y, w, AVI, L(TX_se_av_cap));
   y = row_value(x, y, w, L(TX_cg_wxr), L(TX_se_wxr_desc), L(TX_se_wxr_info), kln ? "GROZA" : "KAV-485");
+  if (kln) {
+    y = row_value(x, y, w, T3("Прогрев РЛС ГРОЗА", "GROZA warm-up", "Nagrzewanie radaru GROZA"),
+                  T3("Около 2-2,5 мин: питание РЛС включено, переключатель режимов в положении «Г» (готовность). В режимах погоды прогрев не идёт.",
+                     "About 2-2.5 min with the radar power ON and the mode knob at READY (G). It does not warm up in the weather modes.",
+                     "Około 2-2,5 min przy włączonym zasilaniu radaru i przełączniku trybów w pozycji GOTOWOŚĆ (G). W trybach pogody nie nagrzewa się."),
+                  nullptr, groza_warm_text());
+    static double next_tick = 0;
+    if (UI_now >= next_tick) { next_tick = UI_now + 1.0; later(1.0, [] { dirty(); }); }
+  }
   y = group(x, y, TX_se_g_sync);
   set_list(O_SYNC, {TX_se_sync_off, TX_se_sync_cpt, TX_se_sync_fo});
   y = row_list(x, y, w, L(TX_cg_sync_baro), L(TX_se_baro_desc), L(TX_se_baro_info), nullptr, O_SYNC, 3, cyc_get(CFG("sync_baro")),

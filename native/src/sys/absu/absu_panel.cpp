@@ -42,7 +42,7 @@ static void lamps() {
   P(D_lights_button_absu_stab_m, L(power115 && ps == 3));
   P(D_lights_button_absu_stab_v, L(power115 && ps == 2));
   P(D_lights_button_absu_stab_h, L(power115 && ps == 4));
-  P(D_lights_button_absu_stab, 0);
+  P(D_lights_button_absu_stab, L(power115 && (roll_mode == 2 || pitch_mode == 2)));
   double AT_mode = G(D_absu_stu_mode);
   P(D_lights_button_absu_stab_spd, L(AT_mode > 2));
   P(D_lights_button_absu_thro1, L(AT_mode > 2 && G(D_buttons_console_absu_throt_off_1) == 1));

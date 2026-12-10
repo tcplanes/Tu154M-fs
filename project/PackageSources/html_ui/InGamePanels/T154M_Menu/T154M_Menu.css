@@ -284,3 +284,40 @@ body.desk ingamepanel-t154m { width: 100%; height: 100%; }
 .p2d-kln .hs { position: absolute; cursor: pointer; border-radius: 8px; z-index: 2; }
 .p2d-kln .hs:hover { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3); }
 .p2d-kln .hs.dn { background: rgba(255, 255, 255, 0.12); }
+
+#p_chk.on { display: flex; flex-direction: column; height: 100%; }
+.chk { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; height: 100%; }
+.chk-top { display: flex; flex-direction: row; justify-content: space-between; margin-bottom: 10px; }
+.chk-sides { flex: 0 1 380px; }
+.chk-lang { flex: 0 0 auto; margin-left: 10px; }
+.chk-lang button { padding: 8px 10px; }
+.chk-body { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+.chk-cardwrap { position: relative; flex: 0 0 auto; overflow: hidden; margin: 0 14px 10px 0; border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); }
+.chk-card { position: absolute; left: 0; top: 0; width: 240px; height: 850px; transform-origin: 0 0; background-repeat: no-repeat;
+  background-size: 512px 1024px; }
+.chk-sl { position: absolute; cursor: pointer; background-repeat: no-repeat; background-size: 512px 1024px; }
+.chk-hit { position: absolute; cursor: pointer; }
+.chk-strip.sel { box-shadow: 0 0 0 5px var(--acc); border-radius: 4px; }
+.chk-list { flex: 1 1 220px; min-width: 220px; display: flex; flex-direction: column; }
+.chk-row { position: relative; background: var(--card2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 70px 10px 12px;
+  margin-bottom: 8px; cursor: pointer; min-height: 22px; }
+.chk-row:hover { border-color: var(--acc); }
+.chk-row.sel { border-color: var(--acc); background: var(--acc-a); }
+.chk-row b { font-size: 13px; color: var(--tx); font-weight: 600; }
+.chk-row .chk-prog { position: absolute; right: 12px; top: 10px; font-size: 13px; font-weight: 700; color: var(--tx2); }
+.chk-row .chk-prog.ok, .chk-row i.ok { color: #5cc27a; }
+.chk-row i { position: absolute; right: 12px; bottom: 6px; font-size: 11px; font-style: normal; color: var(--acc); }
+.chk-stop { margin: 2px 0 10px 0; }
+.chk-list .hint { margin-top: 4px; }
+.chk-list .hint.warn { color: #e0a040; font-weight: 600; }
+
+.groza-warm { display: flex; flex-direction: row; justify-content: space-between; align-items: center; margin-top: 10px; padding: 9px 12px;
+  background: var(--card2); border: 1px solid var(--line); border-radius: 8px; font-size: 13px; color: var(--tx2); }
+.groza-warm.hidden { display: none; }
+.groza-warm b { color: var(--tx); font-weight: 700; }
+.groza-warm b.ok { color: #5cc27a; }
+.groza-warm b.run { color: #e0a040; }
+
+.p2d-kln .kkb { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; pointer-events: none; }
+.p2d-kln .hs.kon { outline: 2px solid #7fd36b; outline-offset: -2px; border-radius: 3px; }

@@ -8202,7 +8202,7 @@
 		</Component>
 		<Component ID="VIS_cockpit_chairs_m279" Node="cockpit_chairs_m279">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154_panels_show_checklist_panel, number) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>0</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gns430_m007" Node="gns430_m007">
@@ -34966,28 +34966,6 @@
 				</CallbackCode>
 			</MouseRect>
 		</Component>
-		<Component ID="CLICK_tu154_cockpit_m506" Node="tu154_cockpit_m506">
-			<MouseRect>
-				<IMCursorsInstances>
-					<IMDefault>
-						<Cursor>Hand</Cursor>
-					</IMDefault>
-				</IMCursorsInstances>
-				<IMMouseFlagsInstances>
-					<IMDefault>LeftSingle+WheelUp+WheelDown</IMDefault>
-				</IMMouseFlagsInstances>
-				<IMTooltipsInstances>
-					<IMDefault>
-						<TooltipID>panels show checklist panel</TooltipID>
-					</IMDefault>
-				</IMTooltipsInstances>
-				<CallbackCode>
-					<IMCodeInstances>
-						<IMDefault>(M:Event) &apos;WheelUp&apos; scmi 0 == if{ (L:T154_panels_show_checklist_panel, number) 0.5 &lt; if{ (L:T154_panels_show_checklist_panel, number) 0 == if{ 1 } els{ 0 } (&gt;L:T154_panels_show_checklist_panel, number) } quit } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ (L:T154_panels_show_checklist_panel, number) 0.5 &gt; if{ (L:T154_panels_show_checklist_panel, number) 0 == if{ 1 } els{ 0 } (&gt;L:T154_panels_show_checklist_panel, number) } quit } (M:Event) &apos;LeftSingle&apos; scmi 0 == if{ (L:T154_panels_show_checklist_panel, number) 0 == if{ 1 } els{ 0 } (&gt;L:T154_panels_show_checklist_panel, number) quit }</IMDefault>
-					</IMCodeInstances>
-				</CallbackCode>
-			</MouseRect>
-		</Component>
 		<Component ID="CLICK_tu154_cockpit_m507" Node="tu154_cockpit_m507">
 			<MouseRect>
 				<IMCursorsInstances>
@@ -47311,28 +47289,6 @@
 				</CallbackCode>
 			</MouseRect>
 		</Component>
-		<Component ID="CLICK_tu154_cockpit_m1050" Node="tu154_cockpit_m1050">
-			<MouseRect>
-				<IMCursorsInstances>
-					<IMDefault>
-						<Cursor>Hand</Cursor>
-					</IMDefault>
-				</IMCursorsInstances>
-				<IMMouseFlagsInstances>
-					<IMDefault>LeftSingle+WheelUp+WheelDown</IMDefault>
-				</IMMouseFlagsInstances>
-				<IMTooltipsInstances>
-					<IMDefault>
-						<TooltipID>Checklist</TooltipID>
-					</IMDefault>
-				</IMTooltipsInstances>
-				<CallbackCode>
-					<IMCodeInstances>
-						<IMDefault>(M:Event) &apos;WheelUp&apos; scmi 0 == if{ (L:T154_panels_show_checklist_panel, number) 0.5 &lt; if{ (L:T154_panels_show_checklist_panel, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_panels_show_checklist_panel, number) } quit } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ (L:T154_panels_show_checklist_panel, number) 0.5 &gt; if{ (L:T154_panels_show_checklist_panel, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_panels_show_checklist_panel, number) } quit } (M:Event) &apos;LeftSingle&apos; scmi 0 == if{ (L:T154_panels_show_checklist_panel, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_panels_show_checklist_panel, number) quit }</IMDefault>
-					</IMCodeInstances>
-				</CallbackCode>
-			</MouseRect>
-		</Component>
 		<Component ID="CLICK_tu154_cockpit_m1017" Node="tu154_cockpit_m1017_clk">
 			<MouseRect>
 				<IMCursorsInstances>
@@ -52918,13 +52874,10 @@
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_nav_select, number) 0.5 &lt; if{ (L:T154_switchers_nav_select, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_switchers_nav_select, number) } quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_nav_select, number) 0.5 &gt; if{ (L:T154_switchers_nav_select, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_switchers_nav_select, number) } quit } (M:Event) 'LeftSingle' scmi 0 == if{ (L:T154_switchers_nav_select, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_switchers_nav_select, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
-		<Component ID="CLICK_K_tu154_cockpit_m047" Node="K_tu154_cockpit_m047_clk">
-			<MouseRect>
-				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
-				<IMMouseFlagsInstances><IMDefault>LeftSingle+LeftRelease+Leave</IMDefault></IMMouseFlagsInstances>
-				<IMTooltipsInstances><IMDefault><TooltipID>Toggle KLN90B Window</TooltipID></IMDefault></IMTooltipsInstances>
-				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154C_custom_KLN90_Toggle_KLN_90B_Panel, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154C_custom_KLN90_Toggle_KLN_90B_Panel, number) 0 &gt; if{ -1 (&gt;L:T154C_custom_KLN90_Toggle_KLN_90B_Panel, number) } quit }</IMDefault></IMCodeInstances></CallbackCode>
-			</MouseRect>
+		<Component ID="VIS_K_tu154_cockpit_m047_clk" Node="K_tu154_cockpit_m047_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>0</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m048" Node="K_tu154_cockpit_m048">
 			<MouseRect>

@@ -55,13 +55,15 @@
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_sim_custom_engines_nk_rotation_1</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_sim_custom_engines_nk_rotation_1) 0 - 20 / 100 * 0 max 100 min</ANIM_CODE>
-				<ANIM_LENGTH>100</ANIM_LENGTH>
+				<ANIM_CODE>(L:T154_fan_angle_1) 360 / 1000 *</ANIM_CODE>
+				<ANIM_LENGTH>1000</ANIM_LENGTH>
+				<ANIM_WRAP>True</ANIM_WRAP>
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_sim_custom_engines_nk_rotation_3</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_sim_custom_engines_nk_rotation_3) 0 - 20 / 100 * 0 max 100 min</ANIM_CODE>
-				<ANIM_LENGTH>100</ANIM_LENGTH>
+				<ANIM_CODE>(L:T154_fan_angle_3) 360 / 1000 *</ANIM_CODE>
+				<ANIM_LENGTH>1000</ANIM_LENGTH>
+				<ANIM_WRAP>True</ANIM_WRAP>
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_sim_flightmodel2_controls_slat1_deploy_ratio</ANIM_NAME>
@@ -70,13 +72,13 @@
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_sim_flightmodel2_engines_engine_rotation_angle_deg_0</ANIM_NAME>
-				<ANIM_CODE>(E:SIMULATION TIME, seconds) sp0 l0 (O:XMLVAR_T154_FanT0) - 0 max 0.1 min (L:T154SC_MIR) if{ (L:T154SC_A2) } els{ (A:TURB ENG N1:1, percent) } * 36 * (O:XMLVAR_T154_FanA0) + 360 % (&gt;O:XMLVAR_T154_FanA0) l0 (&gt;O:XMLVAR_T154_FanT0) (O:XMLVAR_T154_FanA0) 360 % 360 / 1000 *</ANIM_CODE>
+				<ANIM_CODE>(L:T154_fan_angle_1) 360 / 1000 *</ANIM_CODE>
 				<ANIM_LENGTH>1000</ANIM_LENGTH>
 				<ANIM_WRAP>True</ANIM_WRAP>
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_sim_flightmodel2_engines_engine_rotation_angle_deg_2</ANIM_NAME>
-				<ANIM_CODE>(E:SIMULATION TIME, seconds) sp0 l0 (O:XMLVAR_T154_FanT2) - 0 max 0.1 min (L:T154SC_MIR) if{ (L:T154SC_A3) } els{ (A:TURB ENG N1:3, percent) } * 36 * (O:XMLVAR_T154_FanA2) + 360 % (&gt;O:XMLVAR_T154_FanA2) l0 (&gt;O:XMLVAR_T154_FanT2) (O:XMLVAR_T154_FanA2) 360 % 360 / 1000 *</ANIM_CODE>
+				<ANIM_CODE>(L:T154_fan_angle_3) 360 / 1000 *</ANIM_CODE>
 				<ANIM_LENGTH>1000</ANIM_LENGTH>
 				<ANIM_WRAP>True</ANIM_WRAP>
 			</UseTemplate>
@@ -301,42 +303,42 @@
 		</Component>
 		<Component ID="VIS_engines_m001" Node="engines_m001">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154SC_MIR) if{ (L:T154SC_A2) } els{ (A:TURB ENG N1:1, percent) } sp8 l8 1 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154_fan_lp_1) sp8 l8 1 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_engines_m003" Node="engines_m003">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154SC_MIR) if{ (L:T154SC_A2) } els{ (A:TURB ENG N1:1, percent) } sp8 l8 0 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154SC_MIR) if{ (L:T154SC_A2) } els{ (A:TURB ENG N1:1, percent) } sp8 l8 5 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154_fan_lp_1) sp8 l8 0 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_fan_lp_1) sp8 l8 5 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_engines_m004" Node="engines_m004">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154SC_MIR) if{ (L:T154SC_A2) } els{ (A:TURB ENG N1:1, percent) } sp8 l8 0 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154SC_MIR) if{ (L:T154SC_A2) } els{ (A:TURB ENG N1:1, percent) } sp8 l8 10 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154_fan_lp_1) sp8 l8 0 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_fan_lp_1) sp8 l8 10 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_engines_m005" Node="engines_m005">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154SC_MIR) if{ (L:T154SC_A2) } els{ (A:TURB ENG N1:1, percent) } sp8 l8 0 &gt;= l8 10 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154_fan_lp_1) sp8 l8 0 &gt;= l8 10 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_engines_m006" Node="engines_m006">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154SC_MIR) if{ (L:T154SC_A3) } els{ (A:TURB ENG N1:3, percent) } sp8 l8 1 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154_fan_lp_3) sp8 l8 1 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_engines_m008" Node="engines_m008">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154SC_MIR) if{ (L:T154SC_A3) } els{ (A:TURB ENG N1:3, percent) } sp8 l8 0 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154SC_MIR) if{ (L:T154SC_A3) } els{ (A:TURB ENG N1:3, percent) } sp8 l8 5 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154_fan_lp_3) sp8 l8 0 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_fan_lp_3) sp8 l8 5 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_engines_m009" Node="engines_m009">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154SC_MIR) if{ (L:T154SC_A3) } els{ (A:TURB ENG N1:3, percent) } sp8 l8 0 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154SC_MIR) if{ (L:T154SC_A3) } els{ (A:TURB ENG N1:3, percent) } sp8 l8 10 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154_fan_lp_3) sp8 l8 0 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_fan_lp_3) sp8 l8 10 &gt;= l8 10000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_engines_m010" Node="engines_m010">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154SC_MIR) if{ (L:T154SC_A3) } els{ (A:TURB ENG N1:3, percent) } sp8 l8 0 &gt;= l8 10 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154_fan_lp_3) sp8 l8 0 &gt;= l8 10 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gears_m000" Node="gears_m000">

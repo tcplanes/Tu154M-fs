@@ -13,6 +13,9 @@ const char *gets(DS id);
 void sets(DS id, const char *s);
 int dyn(const char *name, char type);
 
+inline bool fail_off_edge(double &last, double level) { bool e = last > 0 && level <= 0; last = level; return e; }
+inline void set_on_change(double &last, D id, double v) { if (v != last) { last = v; set(id, v); } }
+
 double frame_dt();
 double run_time();
 bool sim_paused_held();

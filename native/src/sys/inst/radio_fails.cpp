@@ -6,6 +6,8 @@ void init() { fail_counter = 0; check_time = rnd_int(15, 30); }
 void update() {
   double passed = dt();
   if (G(D_tu154b2_crew_ismaster) == 1) return;
+  static double off_last = -1;
+  const bool clr = fail_off_edge(off_last, G(D_failures_failures_enabled));
   double F = G(D_failures_failures_enabled);
   F = F * 0.05 * std::pow(4.0, F * 0.5);
   if (F > 0) {
@@ -20,8 +22,8 @@ void update() {
     }
   } else {
     fail_counter = 0;
-    adf1.put(0); adf2.put(0);
-    P(D_failures_nav1_fail, 0); P(D_failures_nav2_fail, 0); P(D_failures_dme1_fail, 0); P(D_failures_dme2_fail, 0); P(D_failures_mrp_fail, 0);
+    if (clr) { adf1.put(0); adf2.put(0); }
+    if (clr) P(D_failures_nav1_fail, 0); if (clr) { P(D_failures_nav2_fail, 0); P(D_failures_dme1_fail, 0); P(D_failures_dme2_fail, 0); P(D_failures_mrp_fail, 0); }
   }
 }
 }}}

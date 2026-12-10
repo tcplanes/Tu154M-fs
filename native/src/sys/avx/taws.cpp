@@ -234,7 +234,7 @@ static void update() {
     bool flaps = s_flapL.get() > 35 && s_flapR.get() > 35;
     bool flaps_warn = get(D_switchers_ovhd_egpws_alarm_2) == 1;
     double GSlope = get(D_radio_nav1_gs), GSflag = get(D_radio_nav1_gs_flag);
-    bool gear_touch = s_defl[1].get() > 0.05 || s_defl[2].get() > 0.05;
+    bool gear_touch = s_defl[1].get() > 0.05 || s_defl[2].get() > 0.05 || s_onground.get() == 1;
     bool eng_TO = (b2i(get(D_controlls_throttle_1) > 0.77) + b2i(get(D_controlls_throttle_2) > 0.77) + b2i(get(D_controlls_throttle_3) > 0.77)) > 1;
     if (gear_touch) flight_phase = 0;
     else if (gears && eng_TO && !gear_touch && rv_alt < 500 && last_flight_phase == 0) flight_phase = 1;
@@ -332,6 +332,7 @@ static void update() {
     if (mode7_counter > 1) mode7_counter = 0;
     double m7 = 0;
     if (rppz_fail == 0) m7 = std::fmax(res_left, std::fmax(res_ctr, res_right));
+    if (gear_touch || flight_phase == 1 || flight_phase == 5 || sm_vbe_vvi > 2.5) { m7 = 0; m2A = 0; m2B = 0; }
     double eng = get(D_simc_kontur_dist_mode_l), alarm = get(D_switchers_ovhd_egpws_alarm_1);
     bool rppz_ok = get(D_egpws_dis_rppz) < 1;
     auto co = [&](double lo, double hi) { return baro_vvi < 0 && rv_alt > lo && rv_alt < hi; };

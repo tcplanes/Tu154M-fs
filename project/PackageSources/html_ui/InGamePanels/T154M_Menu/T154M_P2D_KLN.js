@@ -1,10 +1,11 @@
 (function () {
   const REG = window.T154M_P2D_REG = window.T154M_P2D_REG || [];
   const K = { PWR: 0, BRT_UP: 1, BRT_DN: 2, LCRSR: 3, RCRSR: 4, SCAN: 5, LL_CCW: 6, LS_CCW: 7, LS_CW: 8, LL_CW: 9,
-    MSG: 10, ALT: 11, DTO: 12, CLR: 13, ENT: 14, RL_CCW: 15, RS_CCW: 16, RS_CW: 17, RL_CW: 18 };
+    MSG: 10, ALT: 11, DTO: 12, CLR: 13, ENT: 14, RL_CCW: 15, RS_CCW: 16, RS_CW: 17, RL_CW: 18, LKYBD: 23, RKYBD: 24 };
   const W = 898, H = 296, IMG = "./T154M_P2D_KLN_bk.png", KLN_CSS = "/Pages/VCockpit/Instruments/NavSystems/GPS/KLN90B/KLN90B.css";
   const SX = 249, SY = 26, SW = 399, SH = 202;
-  let root = null, ctxRef = null, mirror = null, ic = null, msgEl = null, lastTxt = null, lastAt = 0, listener = null;
+  let root = null, ctxRef = null, mirror = null, ic = null, msgEl = null, lastTxt = null, lastAt = 0, listener = null, lastMaps = "";
+  let kb = null, kbSide = 0, kbMark = [];
   const ang = { ll: 0, ls: 0, rl: 0, rs: 0 };
   const send = (c) => ctxRef.cmd(96, 0, c);
 
@@ -40,7 +41,38 @@
     lastAt = Date.now();
     if (!ic) return;
     ic.style.opacity = d.on ? (d.o || "1") : "0";
-    if (ic.innerHTML !== d.h) ic.innerHTML = d.h || "";
+    if (ic.innerHTML !== d.h) { ic.innerHTML = d.h || ""; lastMaps = ""; }
+    const mj = d.m ? JSON.stringify(d.m) : "";
+    if (d.m && mj !== lastMaps) {
+      lastMaps = mj;
+      ic.querySelectorAll("canvas[data-ki]").forEach((cv) => {
+        const m = d.m[+cv.getAttribute("data-ki")]; if (!m) return;
+        if (cv.width !== m.w) cv.width = m.w;
+        if (cv.height !== m.h) cv.height = m.h;
+        const g = cv.getContext("2d"); g.clearRect(0, 0, m.w, m.h);
+        for (const o of m.ops || []) {
+          try {
+            if (o[0] === "s") { g.fillStyle = o[1]; g.font = o[2]; g.textBaseline = o[3]; g.textAlign = o[4]; }
+            else if (o[0] === "r") { const r = o[1]; for (let i = 0; i + 3 < r.length; i += 4) g.fillRect(r[i], r[i + 1], r[i + 2], r[i + 3]); }
+            else if (o[0] === "t") g.fillText(o[1], o[2], o[3]);
+            else if (o[0] === "k") { g.strokeStyle = o[1]; g.lineWidth = o[2]; g.strokeText(o[3], o[4], o[5]); }
+            else if (o[0] === "c") g.clearRect(o[1], o[2], o[3], o[4]);
+          } catch (e) { }
+        }
+      });
+    }
+  }
+  function kbMarks() { kbMark.forEach((e, i) => { if (e) e.classList.toggle("kon", kbSide === i); }); }
+  function kbEnd(leave) {
+    const s = kbSide; kbSide = 0; kbMarks();
+    if (leave && s) send(1900);
+    if (kb && document.activeElement === kb) kb.blur();
+  }
+  function kbToggle(side) {
+    if (kbSide === side) { kbEnd(true); return; }
+    if (kbSide) kbEnd(true);
+    kbSide = side; kbMarks(); send(1900 + side);
+    setTimeout(() => { if (kbSide && kb) { kb.value = ""; kb.focus(); } }, 50);
   }
   function listen() {
     if (listener) return;
@@ -87,6 +119,29 @@
       hs(814, 162, 70, 120, "Right outer knob (click: right, wheel)", () => RL(1), RL);
       hs(754, 162, 60, 120, "Right inner knob (click left / right half, wheel)", RS, RS);
       hs(760, 205, 50, 34, "PULL SCAN", () => send(K.SCAN));
+      kbMark[1] = hs(SX + 0.04 * SW, SY + 0.80 * SH, 0.20 * SW, 0.20 * SH, "Left CRSR field: keyboard mode (KYBD) on / off", () => kbToggle(1));
+      kbMark[2] = hs(SX + 0.76 * SW, SY + 0.80 * SH, 0.20 * SW, 0.20 * SH, "Right CRSR field: keyboard mode (KYBD) on / off", () => kbToggle(2));
+      kb = document.createElement("input"); kb.className = "kkb"; kb.id = "t154n_kln_kb"; kb.setAttribute("autocomplete", "off");
+      root.appendChild(kb);
+      kb.addEventListener("focus", () => { try { Coherent.trigger("FOCUS_INPUT_FIELD", kb.id, "", "", "", false); } catch (e) { } });
+      kb.addEventListener("blur", () => { try { Coherent.trigger("UNFOCUS_INPUT_FIELD", kb.id); } catch (e) { } if (kbSide) kbEnd(false); });
+      kb.addEventListener("keydown", (ev) => {
+        if (!kbSide) return;
+        const k = ev.keyCode || ev.which; ev.preventDefault(); ev.stopPropagation(); kb.value = "";
+        if (k === 13 || k === 27) return;
+        send(1000 + k);
+      });
+      kb.addEventListener("keypress", (ev) => {
+        if (!kbSide) return;
+        const k = ev.keyCode || ev.which;
+        if (k !== 13 && k !== 27) return;
+        ev.preventDefault(); ev.stopPropagation(); kb.value = "";
+        if (k === 27) { kbEnd(true); return; }
+        send(1000 + k);
+      });
+      kb.addEventListener("keyup", (ev) => {
+        if (kbSide && (ev.keyCode || ev.which) === 27) { ev.preventDefault(); kbEnd(true); }
+      });
       rot(); listen();
     },
     render(S) {

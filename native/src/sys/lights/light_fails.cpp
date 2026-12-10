@@ -20,6 +20,8 @@ static void init() {
 static void update() {
   const double passed = dt();
   if (!master()) return;
+  static double off_last = -1;
+  const bool clr = fail_off_edge(off_last, get(D_failures_failures_enabled));
   double FAIL = get(D_failures_failures_enabled);
   FAIL = FAIL * 0.05 * std::pow(4.0, FAIL * 0.5);
   if (FAIL > 0) {
@@ -40,9 +42,11 @@ static void update() {
     }
   } else {
     fail_counter = 0;
-    for (int i = 0; i < 4; i++) setf(kFail[i], 0);
-    simsetf("sim/operation/failures/rel_lites_nav", 0);
-    simsetf("sim/operation/failures/rel_lites_beac", 0);
+    if (clr) {
+      for (int i = 0; i < 4; i++) setf(kFail[i], 0);
+      simsetf("sim/operation/failures/rel_lites_nav", 0);
+      simsetf("sim/operation/failures/rel_lites_beac", 0);
+    }
   }
 }
 

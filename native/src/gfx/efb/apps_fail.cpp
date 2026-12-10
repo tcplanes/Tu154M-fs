@@ -60,7 +60,10 @@ static float fail_page(float w) {
   else text(116, y + 78, fmt(L(TX_fl_items), kFailN), 18, false, TL, C.text2);
   float bw = fminf(260, (w - 40) * 0.34f);
   { BtnOpt o; o.primary = true; o.bg = bad ? &C.red : nullptr; o.glyph = GL_check; o.gs = 22; o.disabled = !bad; o.id = hid("flra");
-    button(w - 40 - bw, y + 33, bw - 10, 46, L(TX_fl_repair_all), [](const Hit &, float, float) { mx(0, TX_fl_all_repaired); }, 0, 0, o); }
+    button(w - 40 - bw, y + 10, bw - 10, 44, L(TX_fl_repair_all), [](const Hit &, float, float) { mx(0, TX_fl_all_repaired); }, 0, 0, o); }
+  { BtnOpt o; o.glyph = GL_refresh; o.gs = 20; o.size = 17; o.id = hid("fltks");
+    button(w - 40 - bw, y + 60, bw - 10, 40, L(TX_fl_align_tks), [](const Hit &, float, float) {
+      tks_align(); toast_tx(TX_app_fail, TX_fl_tks_aligned, GL_check); }, 0, 0, o); }
   y += 126;
   card(20, y, w - 40, 128, nullptr);
   text(38, y + 30, L(TX_fl_level), 19, false, TL, C.text2);

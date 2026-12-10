@@ -347,7 +347,8 @@ static void fpl_changed() {
 
 static int k_ll, k_ls, k_rl, k_rs; static bool k_ent, k_clr, k_dto, k_msg;
 enum Cmd { C_PWR, C_BRT_UP, C_BRT_DN, C_LCRSR, C_RCRSR, C_SCAN, C_LL_CCW, C_LS_CCW, C_LS_CW, C_LL_CW, C_MSG, C_ALT, C_DTO, C_CLR,
-           C_ENT, C_RL_CCW, C_RS_CCW, C_RS_CW, C_RL_CW, C_NAVGPS, C_APR, C_OBS, C_TEST };
+           C_ENT, C_RL_CCW, C_RS_CCW, C_RS_CW, C_RL_CW, C_NAVGPS, C_APR, C_OBS, C_TEST,
+           C_LKYBD, C_RKYBD };
 struct CmdName { const char *n; int c; };
 static const CmdName CMDS[] = {
   {"custom/KLN90/Toggle_Power_Switch", C_PWR}, {"custom/KLN90/Increase_Brightness", C_BRT_UP}, {"custom/KLN90/Decrease_Brightness", C_BRT_DN},
@@ -378,6 +379,10 @@ static void ext_event(int c) {
   char code[96]; snprintf(code, sizeof code, "(>H:%s)", HEVT[c]); plat::calc(code);
 }
 void panel_cmd(int c) {
+  if (c == C_LKYBD || c == C_RKYBD) {
+    if (EXTERNAL && variant()) plat::calc(c == C_LKYBD ? "(>H:KLN90B_LeftKeyboard_Toggle)" : "(>H:KLN90B_RightKeyboard_Toggle)");
+    return;
+  }
   for (const CmdName &n : CMDS) if (n.c == c) { on_cmd(BEGIN, (void *)&n); return; }
 }
 static void on_cmd(Phase ph, void *ud) {
@@ -747,6 +752,14 @@ static void update_external() {
   const bool v = variant();
   plat::calc(v ? "0 (>L:KLN90B_Disabled)" : "1 (>L:KLN90B_Disabled)");
   plat::calc(v && get(d_kln_pow) > 0 ? "1 (>L:T154_KLN90B_ELEC)" : "0 (>L:T154_KLN90B_ELEC)");
+#ifdef T154_MSFS2020
+  {
+    static int cool = 0;
+    const bool want = v && get(d_kln_pow) > 0, on = plat::calc_num("(A:CIRCUIT SWITCH ON:11, bool)") > 0.5;
+    if (cool > 0) cool--;
+    else if (want != on) { plat::calc("11 (>K:ELECTRICAL_CIRCUIT_TOGGLE)"); cool = 30; }
+  }
+#endif
   gK.visible = false;
   if (!v) {
     if (was_active) { outputs_off(); set(d_kln_fail, 0); set(d_state, 0); was_active = false; }
@@ -764,11 +777,28 @@ static void update_external() {
   set(d_kln_fail, fail ? 1 : 0);
   if (!fail && tf > 0.5) {
     set(d_kln_course, plat::calc_num("(A:GPS WP DESIRED TRACK, degrees)"));
-    set(d_kln_dev, plat::calc_num("(L:KLN90B_XTK, number)"));
+#ifdef T154_MSFS2020
+    set(d_kln_dev, plat::calc_num("(A:GPS WP CROSS TRK, nautical miles)"));
+#else
+    set(d_kln_dev, -plat::calc_num("(L:KLN90B_XTK, nautical miles)"));
+#endif
     set(d_kln_flag, tf > 1.5 ? 2 : 1);
     set(d_wpt, plat::calc_num("(L:KLN90B_WptLight, bool)") > 0.5 ? 1 : 0);
     set(d_msg, plat::calc_num("(L:KLN90B_MsgLight, bool)") > 0.5 ? 1 : 0);
   } else outputs_off();
+  {
+    static int n = 0;
+    if (++n >= 300) {
+      n = 0;
+      log("KLN chain: pwr %.0f state %.0f tf %.0f integ %.0f xtk_num %.4f xtk_nm %.4f gps_xtk_nm %.4f dtk %.1f -> course %.1f dev %.4f flag %.0f fail %.0f",
+          pwr, get(d_state), tf, plat::calc_num("(L:KLN90B_IntegrityWarn, bool)"), plat::calc_num("(L:KLN90B_XTK, number)"),
+          plat::calc_num("(L:KLN90B_XTK, nautical miles)"), plat::calc_num("(A:GPS WP CROSS TRK, nautical miles)"),
+          plat::calc_num("(A:GPS WP DESIRED TRACK, degrees)"), get(d_kln_course), get(d_kln_dev), get(d_kln_flag), get(d_kln_fail));
+      log("KLN chain: ABSU nav_select %.0f nav_on %.0f roll mode %.0f/%.0f roll cmd %.1f gyro course %.1f", get(D_switchers_nav_select),
+          get(D_switchers_console_absu_nav_on), get(D_absu_roll_main_mode), get(D_absu_roll_sub_mode), get(D_absu_absu_roll_ind),
+          get(D_gauges_compas_pkp_gyro_course_L));
+    }
+  }
 }
 
 static void update() {

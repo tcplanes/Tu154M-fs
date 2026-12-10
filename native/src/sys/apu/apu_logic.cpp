@@ -21,6 +21,15 @@ static double false_bleed, apu_fire, start_timer, cold_seq_seen;
 
 static double oat() { return sim("sim/cockpit2/temperature/outside_air_temp_degc"); }
 
+void snap(bool run, double bleed) {
+  RPM = run ? 100 : 0; apu_doors_pos = run ? 1 : 0; bleed_doors_pos = run ? bleed : 0; bleed_doors_pos_prev = bleed_doors_pos;
+  apu_burning_fuel = run ? 1 : 0; apu_starter = 0; apd_work_time = 100; starter_worked = false; start_current = 0;
+  apu_emerg_off = 0; rpm_offset = 0; starter_run = 0;
+  egt_current = run ? 420 : oat(); oil_temp = run ? 60 : fmax2(-30, oat());
+  put(D_eng_apu_fuel_p, run ? 1 : 0); put(D_eng_apu_n1, RPM); put(D_anim_apu_doors, apu_doors_pos);
+  put(D_eng_apu_air_doors, bleed_doors_pos); put(D_eng_apu_egt, egt_current); put(D_eng_apu_oil_t, oil_temp);
+  put(D_elec_apu_burning_fuel, apu_burning_fuel);
+}
 static void init() {
   put(D_failures_apu_runtime, lrandom(280, 320) * 3600);
   RPM = 0;
@@ -282,6 +291,8 @@ static void update() {
   if (RPM > 105) apu_emerg_off = 1;
   if (system_on == 0) apu_emerg_off = 0;
 
+  static double off_last = -1;
+  const bool clr = fail_off_edge(off_last, get(D_failures_failures_enabled));
   if (get(D_failures_failures_enabled) > 0) {
     minusTimer = minusTimer + passed * RPM * 0.01;
     if (minusTimer >= 1) {
@@ -290,10 +301,12 @@ static void update() {
     }
   } else {
     put(D_failures_apu_runtime, 300 * 3600);
-    put(D_failures_apu_fail_fuel_left, 0);
-    put(D_failures_apu_fail_egt, 0);
-    put(D_failures_apu_fail_oilt, 0);
-    put(D_failures_apu_start_fail, 0);
+    if (clr) {
+      put(D_failures_apu_fail_fuel_left, 0);
+      put(D_failures_apu_fail_egt, 0);
+      put(D_failures_apu_fail_oilt, 0);
+      put(D_failures_apu_start_fail, 0);
+    }
   }
 
   put(D_eng_apu_system_on, system_on);

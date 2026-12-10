@@ -11,7 +11,9 @@ inline D dr(const char *name) { return (D)dyn(name, 'f'); }
 inline double gv(D id) { return get(id); }
 
 int lang();
-inline const char *L(Tx t) { int l = lang(); return (t >= 0 && t < TX_COUNT) ? kTx[t][l < 0 || l > 2 ? 1 : l] : ""; }
+enum { TX_X_CHECKLIST = TX_COUNT };
+const char *tx_extra(int t, int l);
+inline const char *L(Tx t) { int l = lang(); return (t >= 0 && t < TX_COUNT) ? kTx[t][l < 0 || l > 2 ? 1 : l] : tx_extra((int)t, l); }
 const char *L_day(int wd);
 const char *L_month(int m);
 
@@ -28,6 +30,10 @@ void lb_live(Live &o);
 double lb_cg_pct(double cg_offset_z_m);
 void lb_preset(int k);
 void lb_load_now();
+void lb_load_stations(double pax_frac, double cargo_frac);
+double lb_planned_pax();
+double lb_planned_tanks(double o[6]);
+bool ground_link_ext_power();
 extern const char *const kZoneName[5];
 extern const int kZoneSeats[5];
 extern const char *const kZoneRef[5];
@@ -131,6 +137,7 @@ bool fail_is(int k);
 void fail_set(int k, bool failed);
 int fail_scan(int &ncrit, int cnt[16], int tot[16], bool bad[]);
 double mx_value(int group, int k);
+void tks_align();
 void mx_do(int which);
 int fail_level();
 void fail_set_level(int v);

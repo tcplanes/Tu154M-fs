@@ -1,6 +1,8 @@
 #include "elec_util.h"
 #include "elec_snd.h"
 
+namespace t154 { namespace efb { bool ground_link_ext_power(); } }
+
 namespace t154 { namespace elec { namespace gpu {
 
 static double work_timer = 0;
@@ -17,7 +19,7 @@ static void init() {
 
 static void update() {
   const double passed = dt();
-  const double present = get(D_anim_gpu_present);
+  const double present = (get(D_anim_gpu_present) == 1 || efb::ground_link_ext_power()) ? 1 : 0;
   if (std::fabs(sim("sim/flightmodel/position/groundspeed")) > 0.1) gpu_eject_timer = gpu_eject_timer + passed;
   else gpu_eject_timer = 0;
   const bool new_tech = get(D_simc_t154cfg_hide_def) == 0;

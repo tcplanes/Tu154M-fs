@@ -615,6 +615,7 @@ void save_now() {
   put_bytes("DEST", &FPL.dest, sizeof FPL.dest); put_bytes("HDEST", &FPL.has_dest, 1);
   put_bytes("DEP", &FPL.dep, sizeof FPL.dep); put_bytes("ARR", &FPL.arr, sizeof FPL.arr);
   put_bytes("CRZ", &FPL.crz, sizeof FPL.crz); put_bytes("FLTID", &FPL.flt_id, sizeof FPL.flt_id);
+  put_bytes("HOPLOG", &DL.logon, sizeof DL.logon);
   write_file("work/uns1_save.bin", save_buf, (unsigned)save_len);
 }
 static int hexv(char c) { return c >= '0' && c <= '9' ? c - '0' : (c >= 'a' && c <= 'f' ? c - 'a' + 10 : -1); }
@@ -655,6 +656,7 @@ static bool load_sink(const char *tag, const unsigned char *b, unsigned n) {
       while (new_uid() < mx) {}
     }
   }
+  else if (!std::strcmp(tag, "HOPLOG")) { cp(&DL.logon, sizeof DL.logon); DL.logon.s[sizeof DL.logon.s - 1] = 0; }
   else if (!std::strcmp(tag, "ORIG")) cp(&FPL.orig, sizeof FPL.orig);
   else if (!std::strcmp(tag, "HORIG")) cp(&FPL.has_orig, 1);
   else if (!std::strcmp(tag, "DEST")) cp(&FPL.dest, sizeof FPL.dest);

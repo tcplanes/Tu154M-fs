@@ -410,7 +410,7 @@ double regular_talk() {
   if (G(nosewheel_turn_sel) == 0.0) {
     VV.turn63on_said = 0.0;
   }
-  if (!(VV.valves_closed_said) && G(rpm_high_1) > 73.0 && G(rpm_high_2) > 78.0 && G(rpm_high_3) > 75.0 && (flight_status == 1.0 || flight_status == 2.0)) {
+  if (!(VV.valves_closed_said) && G(rpm_high_1) >= 77.0 && G(rpm_high_2) >= 79.3 && G(rpm_high_3) >= 78.2 && (flight_status == 1.0 || flight_status == 2.0)) {
     VV.valves_closed_said = 1.0;
     double num = find_empty();
     put(num, PH(ENG, "valves_closed"), 3.0);

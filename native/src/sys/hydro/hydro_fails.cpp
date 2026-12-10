@@ -19,6 +19,8 @@ static void init() {
 static void update() {
   const double passed = get(D_time_frame_time);
   if (get(D_tu154b2_crew_ismaster) == 1) return;
+  static double off_last = -1;
+  const bool clr = fail_off_edge(off_last, get(D_failures_failures_enabled));
   const double FAIL = fail_k(get(D_failures_failures_enabled));
   if (FAIL > 0) {
     fail_counter = fail_counter + passed;
@@ -30,7 +32,7 @@ static void update() {
     }
   } else {
     fail_counter = 0;
-    for (D f : kFails) set(f, 0);
+    if (clr) for (D f : kFails) set(f, 0);
     set(D_hydro_gs_qty_1, 58);
     set(D_hydro_gs_qty_2, 58);
     set(D_hydro_gs_qty_3, 45);

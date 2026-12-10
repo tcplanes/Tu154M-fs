@@ -20,7 +20,7 @@ static void hoppie_file(const char *, const char *data, unsigned len, void *) {
   DL.logon = t;
 }
 void dl_init() {
-  DL.logon = SETTINGS.hoppie_logon;
+  if (DL.logon.empty()) DL.logon = SETTINGS.hoppie_logon;
   if (DL.logon.empty()) read_file("work/uns1_hoppie.txt", hoppie_file, nullptr);
   DL.callsign = SETTINGS.callsign;
   DL.enabled = SETTINGS.dl_enabled;

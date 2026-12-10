@@ -31,6 +31,8 @@ static const D kPumps[6] = {D_failures_fuel_pump_2l_fail, D_failures_fuel_pump_2
 static void update() {
   const double passed = get(D_time_frame_time);
   if (get(D_tu154b2_crew_ismaster) == 1) return;
+  static double off_last = -1;
+  const bool clr = fail_off_edge(off_last, get(D_failures_failures_enabled));
   double FAIL = get(D_failures_failures_enabled);
   FAIL = FAIL * 0.05 * std::pow(4, FAIL * 0.5);
   if (FAIL > 0) {
@@ -52,9 +54,11 @@ static void update() {
     }
   } else {
     fail_counter = 0;
-    for (D d : kSimple1) put(d, 0);
-    for (D d : kPumps) put(d, 0);
-    for (D d : kMeters) put(d, 0);
+    if (clr) {
+      for (D d : kSimple1) put(d, 0);
+      for (D d : kPumps) put(d, 0);
+      for (D d : kMeters) put(d, 0);
+    }
   }
 }
 

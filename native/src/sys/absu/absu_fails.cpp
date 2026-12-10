@@ -1,7 +1,7 @@
 #include "../inst/inst.h"
 namespace t154 { namespace absu { namespace fails {
 using namespace ::t154::inst;
-static double fail_counter, check_time;
+static double fail_counter, check_time, off_last = -1;
 static const D kRoll[] = {
   D_failures_absu_bdg_tet_1_fail, D_failures_absu_bdg_tet_1_fail, D_failures_absu_bdg_tet_1_fail,
   D_failures_absu_bdg_psi_1_fail, D_failures_absu_bdg_psi_1_fail, D_failures_absu_bdg_psi_1_fail,
@@ -44,6 +44,7 @@ static void ra56(D id, double p) {
 void update() {
   double passed = dt();
   if (G(D_tu154b2_crew_ismaster) == 1) return;
+  const bool clr = fail_off_edge(off_last, G(D_failures_failures_enabled));
   double F = G(D_failures_failures_enabled);
   F = F * 0.05 * std::pow(4.0, F * 0.5);
   if (F > 0) {
@@ -58,7 +59,7 @@ void update() {
     }
   } else {
     fail_counter = 0;
-    for (D id : kClear) P(id, 0);
+    if (clr) for (D id : kClear) P(id, 0);
   }
 }
 }}}

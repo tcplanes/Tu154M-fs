@@ -10,7 +10,7 @@ static float BODY_H[64];
 
 void app_draw(int i, float w, float h) {
   switch (i) {
-    case A_EFTAB: app_eftab(w, h, i); break;
+    case A_CHECKLIST: app_checklist(w, h, i); break;
     case A_LOAD: app_load(w, h, i); break;
     case A_CALC: app_calc(w, h, i); break;
     case A_SPEEDS: app_speeds(w, h, i); break;
@@ -21,6 +21,7 @@ void app_draw(int i, float w, float h) {
     case A_FAIL: app_fail(w, h, i); break;
     case A_KNEEBOARD: app_kneeboard(w, h, i); break;
     case A_STUDY: app_study(w, h, i); break;
+    case A_CHARTS: app_charts(w, h, i); break;
     default: break;
   }
 }

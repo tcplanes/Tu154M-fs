@@ -206,6 +206,8 @@ static double pitch_holder(double elev_cmd) {
   return elev_pos;
 }
 static const double kZkBankRate = 3.0;
+static double nav_bank; static bool nav_bank_on;
+static bool nav_target_ramped;
 static double roll_holder(double roll_hold, double passed) {
   double rs = G(D_absu_roll_sub_mode), roll_now = G(D_bkk_bkk_roll);
   double Pp = (roll_hold - roll_now) * 2;
@@ -215,7 +217,14 @@ static double roll_holder(double roll_hold, double passed) {
     const double st = kZkBankRate * passed;
     zk_bank += clampv(tgt - zk_bank, -st, st);
     Pp = (zk_bank - roll_now) * 2;
+  } else if (rs >= 3 && rs <= 5 && !(rs == 3 && nav_target_ramped)) {
+    zk_bank_on = false;
+    if (!nav_bank_on) { nav_bank = roll_now; nav_bank_on = true; }
+    const double st = kZkBankRate * passed;
+    nav_bank += clampv(roll_hold - nav_bank, -st, st);
+    Pp = (nav_bank - roll_now) * 2;
   } else zk_bank_on = false;
+  if (rs < 3 || rs > 5) nav_bank_on = false;
   double roll_W = roll_rate();
   if (G(D_failures_absu_damp_roll_fail) == 1) roll_W = 0;
   return clampv((Pp - roll_W * 1.5) * 1 / 20, -0.5, 0.5);
@@ -392,6 +401,7 @@ static double pitch_channel(double passed, bool power, double pitch_mode, double
 
 static void roll_nvu(double passed, bool nav_on, double &course_now) {
   bool fd_bank_set = false; double fd_bank = 0;
+  nav_target_ramped = false;
   double nvu_course = G(D_nvu_nvu_res_course), nvu_z = G(D_nvu_nvu_res_z);
   bool kln_mode = G(D_switchers_nav_select) == 1;
   double nav_unit = G(D_anim_show_gns);
@@ -437,11 +447,9 @@ static void roll_nvu(double passed, bool nav_on, double &course_now) {
   if (!kln_mode || (G(D_anim_show_gns) >= 1 && kln_mode)) {
     if (passed != 0 && std::fabs(nvu_course - gps_course_prev) < 2) PZ = (nvu_z - nvu_z_last) / passed;
   } else {
-    if (nvu_z != nvu_z_last) {
-      if (kln_frame_timer != 0 && std::fabs(nvu_course - gps_course_prev) < 2) kln_spd = (nvu_z - kln_Z_last) / kln_frame_timer;
-      kln_Z_last = nvu_z; kln_frame_timer = 0;
-    } else kln_frame_timer += passed;
-    PZ = kln_spd;
+    const double trk_err = wrap180(gps_trk() - nvu_course) * D2R;
+    PZ = gs() / 1000 * std::sin(trk_err);
+    kln_spd = PZ; kln_Z_last = nvu_z; kln_frame_timer = 0;
   }
   gps_course_prev = nvu_course; nvu_z_last = nvu_z;
   double side_spd = clampv(PZ * 1000, -160, 160);
@@ -480,6 +488,7 @@ static void roll_nvu(double passed, bool nav_on, double &course_now) {
       roll_need += clampv(gtn_roll + boost - roll_need, -step, step);
       GTN_turn_dir = 0; GTN_trim = 0;
     } else roll_need = roll_need * 1.5 / (1.5 + passed) + (trk_err * 1.2) * passed / (1.5 + passed);
+    nav_target_ramped = G(D_SC_GTN750_roll_valid) == 1;
   } else if (fd_bank_set) roll_need = roll_need * 1.5 / (1.5 + passed) + fd_bank * passed / (1.5 + passed);
   else roll_need = roll_need * 3 / (3 + passed) + (-side * KZ - side_spd * KPZ) * passed / (3 + passed);
   double roll_lim = 25 + b2i(nav_unit >= 1);
@@ -491,7 +500,7 @@ static void roll_nvu(double passed, bool nav_on, double &course_now) {
 static void roll_channel(double passed, bool power, double roll_mode, double roll_submode, double pitch_submode, double roll_W,
                          double roll_cmd, bool nav_on, bool secondNav, double dev_spd, double dev_spd2) {
   double course_now = G(D_tks_course_gpk);
-  if (!power) { zk_bank_on = false; roll_res_need = 0; loc_dev = 0; gliss_dev = 0; loc_dev2 = 0; gliss_dev2 = 0; return; }
+  if (!power) { zk_bank_on = false; nav_bank_on = false; roll_res_need = 0; loc_dev = 0; gliss_dev = 0; loc_dev2 = 0; gliss_dev2 = 0; return; }
   double roll_handle = G(D_switchers_console_absu_turn_handle) * 28 / 50;
   if (std::fabs(roll_handle) <= 1 && roll_mode == 2 && roll_submode == 1) course_stab_timer += passed;
   else { course_stab_timer = 0; course_stab_act = course_now; }

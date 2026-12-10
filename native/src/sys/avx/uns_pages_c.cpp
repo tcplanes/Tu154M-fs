@@ -519,12 +519,11 @@ static void dlsetup_build(View &v, int) {
   LB(v, 6, 1, "SIMBRIEF ID"); FLD(v, 7, 1, sb[0] ? sb : "-----", C_G, "sbid", 12);
   LBR(v, 4, "NETWORK"); TR(v, 5, "HOPPIE", C_G);
   int c; LB(v, 8, 1, "STATUS"); T(v, 9, 1, dl_state_txt(&c), C_C);
-  if (cur_is("logon") || cur_is("sbid")) PL(v, 11, "PASTE", C_C);
   PR(v, 3, DL.enabled ? "DISABLE" : "ENABLE", DL.enabled ? C_G : C_Y); PR(v, 11, "RETURN");
 }
+static int dlsetup_fields(const char *id, int op, const char *b, const char **err);
 static void dlsetup_lsk(char s, int r, int) {
-  if (s == 'L' && r == 5 && (cur_is("logon") || cur_is("sbid"))) flash("INVALID CLIPBOARD");
-  else if (s == 'L' && r == 3) set_cursor("sbid");
+  if (s == 'L' && r == 3) set_cursor("sbid");
   else if (s == 'L' && r == 1) set_cursor("logon");
   else if (s == 'L' && r == 2) set_cursor("cs");
   else if (s == 'R' && r == 1) { DL.enabled = !DL.enabled; SETTINGS.dl_enabled = DL.enabled; save_request(); dlog(1, "datalink %s", DL.enabled ? "enabled" : "disabled"); }
@@ -539,6 +538,10 @@ static int dlsetup_fields(const char *id, int op, const char *b, const char **er
   if (f == 1) { if (!l || l > 8) { *err = "INVALID ENTRY"; return 0; } DL.callsign = b; FPL.flt_id = b; SETTINGS.callsign = b; save_request(); return 1; }
   if (!l || l > 32) { *err = "INVALID ENTRY"; return 0; }
   SETTINGS.simbrief_id = b; save_request(); return 1;
+}
+void dl_set_logon_panel(const char *code) {
+  DL.logon = code ? code : ""; SETTINGS.hoppie_logon = code ? code : ""; save_request();
+  dlog(1, "datalink logon code set from the toolbar (%d chars)", slen(DL.logon.c()));
 }
 
 static bool sb_isalpha(char c) { return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'); }

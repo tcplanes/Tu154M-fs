@@ -64,7 +64,8 @@ bool open_sc() {
     g_kidx[kNames[i]] = i;
     SimConnect_MapClientEventToSimEvent(g_h, EV_WATCH0 + i, kNames[i]);
 #ifdef T154_MSFS2020
-    SimConnect_AddClientEventToNotificationGroup(g_h, GRP_KEYS, EV_WATCH0 + i, strstr(kNames[i], "TRIM") ? TRUE : FALSE);
+    const bool fc = strstr(kNames[i], "TRIM") || strstr(kNames[i], "ELEV") || strstr(kNames[i], "AILER") || strstr(kNames[i], "RUDDER");
+    SimConnect_AddClientEventToNotificationGroup(g_h, GRP_KEYS, EV_WATCH0 + i, fc ? TRUE : FALSE);
 #else
     SimConnect_AddClientEventToNotificationGroup(g_h, GRP_KEYS, EV_WATCH0 + i, TRUE);
 #endif

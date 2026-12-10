@@ -432,6 +432,31 @@ static void tachometers() {
   put(D_engines_rna_3, b2i(rna[2] > 5));
   put(D_engines_nk_rotation_1, fan_1);
   put(D_engines_nk_rotation_3, fan_3);
+  {
+    static double fan_vis[2] = {37, 211}, lp_vis[2], lp_prev[2];
+    static int lv_ang[2] = {-2, -2}, lv_lp[2] = {-2, -2};
+    if (lv_ang[0] == -2) {
+      lv_ang[0] = lvar_id("T154_fan_angle_1"); lv_ang[1] = lvar_id("T154_fan_angle_3");
+      lv_lp[0] = lvar_id("T154_fan_lp_1"); lv_lp[1] = lvar_id("T154_fan_lp_3");
+    }
+    for (int k = 0; k < 2; k++) {
+      const int e = k ? 2 : 0;
+      const double lp_model = fmax2(0, N2_need[e]);
+      if (flame[e] >= 0.5 || gnd_fade <= 0) lp_vis[k] = lp_model;
+      else {
+        const double d = lp_model - lp_prev[k];
+        lp_vis[k] = fmax2(0, fmin2(lp_model, lp_vis[k] + d - (d <= 0 ? 0.15 * gnd_fade * passed : 0)));
+      }
+      lp_prev[k] = lp_model;
+      const double lp = lp_vis[k];
+      const double real_dps = lp / 100 * rpm_knd / 60 * 360;
+      const double one_pct = rpm_knd / 6000 * 360;
+      const double vis_dps = lp <= 1 ? real_dps : fmin2(one_pct + (lp - 1) * (600 - one_pct) / 24, 600);
+      fan_vis[k] = std::fmod(fan_vis[k] + vis_dps * passed, 360);
+      if (lv_ang[k] >= 0) lvar_set(lv_ang[k], fan_vis[k]);
+      if (lv_lp[k] >= 0) lvar_set(lv_lp[k], lp);
+    }
+  }
   put(D_engines_knd_1, N2_need[0]);
   put(D_engines_knd_3, N2_need[2]);
 }
@@ -459,6 +484,13 @@ static void oil_qty_gau() {
   power_115_prev = power_115;
 }
 
+void snap_stopped(bool cold) {
+  for (int e = 0; e < 3; e++) {
+    n2_runout[e] = 0;
+    if (cold) { t_turb[e] = sim_thermo(); oil_tmp[e] = case_temp[e] = brg_temp[e] = sim_thermo(); }
+  }
+}
+void snap_n2(double v) { for (int e = 0; e < 3; e++) if (n2_runout[e] < v) n2_runout[e] = v; }
 static void init() {
   mach_eff_id = dyn("tu154b2/custom/sc/mach_eff", 'f');
   MASTER = get(D_tu154b2_crew_ismaster) != 1;

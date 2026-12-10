@@ -26,6 +26,8 @@ static const double panel_x = -0.02691454, dist_gain = 5;
 static double panel_z, sweep_dir, tme, start_timer, power_sw_last, mode_sw_last, range_last, sweep_prev, az_sw_last;
 static double brg_set, wx_gain, wx_tilt, wx_mode, wx_az, wx_speed, wx_sect, range;
 static bool notLoaded;
+static bool warm_sw, warm_el, warm_mode0;
+static double warm_rate = 1.3;
 static double drift_timer;
 
 static void zero4(double *a) { for (int i = 0; i < 4; i++) a[i] = 0; }
@@ -105,6 +107,7 @@ static void update() {
   else if ((power_switch == 0 || !power_el) && R.power_counter > 180) R.power_counter = 180;
   else if ((power_switch == 0 || !power_el) && R.power_counter > 0) R.power_counter -= passed;
   R.power = R.power_counter > 180;
+  warm_sw = power_switch == 1; warm_el = power_el; warm_mode0 = mode == 0; warm_rate = 0.005 * s_oat.get() + 1.3;
   if (mode_sw_last != mode && (mode_sw_last == 0 || mode_sw_last == 4)) R.mode_timer = 0;
   else if (R.mode_timer < 2) R.mode_timer += passed;
   R.sweep = s_sweep.get();
@@ -194,6 +197,15 @@ static void update() {
   s_wx_alpha.set(1);
   set(D_radio_radar_cc, b2i(power_el) * power_switch);
 }
+}
+
+int groza_warmup(double *remain) {
+  const double c = gR.power_counter, rate = radar::warm_rate > 0.2 ? radar::warm_rate : 0.2;
+  if (remain) *remain = c > 180 ? 0 : (180 - c) / rate;
+  if (gR.power) return 4;
+  if (!radar::warm_sw) return 0;
+  if (!radar::warm_el) return 1;
+  return radar::warm_mode0 ? 2 : 3;
 }
 
 namespace kontur {

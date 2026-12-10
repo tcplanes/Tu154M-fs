@@ -206,12 +206,12 @@ static void update() {
 
   const double ail_L_now = sim("sim/flightmodel/controls/wing3l_ail1def") / 20;
   const double ail_R_now = sim("sim/flightmodel/controls/wing3r_ail1def") / 20;
-  const double spd_brk_inn_L_now = sim("sim/flightmodel/controls/wing1l_spo1def") / 50;
-  const double spd_brk_inn_R_now = sim("sim/flightmodel/controls/wing1r_spo1def") / 50;
-  const double spd_brk_mid_L_now = sim("sim/flightmodel/controls/wing2l_spo2def") / 45;
-  const double spd_brk_mid_R_now = sim("sim/flightmodel/controls/wing2r_spo2def") / 45;
-  const double elevon_L_now = sim("sim/flightmodel/controls/wing2l_spo1def") / 45;
-  const double elevon_R_now = sim("sim/flightmodel/controls/wing2r_spo1def") / 45;
+  const double spd_brk_inn_L_now = get(D_anim_spd_brk_inn_left) / 50;
+  const double spd_brk_inn_R_now = get(D_anim_spd_brk_inn_right) / 50;
+  const double spd_brk_mid_L_now = sim("sim/cockpit2/controls/speedbrake_ratio");
+  const double spd_brk_mid_R_now = spd_brk_mid_L_now;
+  const double elevon_L_now = get(D_controlls_spoil_L_phys) / 45;
+  const double elevon_R_now = get(D_controlls_spoil_R_phys) / 45;
   const double elev_L_now = sim("sim/flightmodel/controls/hstab1_elv1def") / get(D_controlls_elev_coeff) / 22.5;
   const double elev_R_now = sim("sim/flightmodel/controls/hstab2_elv1def") / get(D_controlls_elev_coeff) / 22.5;
   const double rudder_now = sim("sim/flightmodel/controls/vstab2_rud1def") / 25;

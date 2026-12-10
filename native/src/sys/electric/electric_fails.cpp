@@ -31,6 +31,8 @@ static void init() {
 static void update() {
   const double passed = dt();
   if (!master()) return;
+  static double off_last = -1;
+  const bool clr = fail_off_edge(off_last, get(D_failures_failures_enabled));
   double FAIL = get(D_failures_failures_enabled);
   FAIL = FAIL * 0.05 * std::pow(4.0, FAIL * 0.5);
   if (FAIL > 0) {
@@ -51,9 +53,11 @@ static void update() {
     }
   } else {
     fail_counter = 0;
-    for (D id : kFails) setf(id, 0);
-    for (int i = 0; i < 3; i++) simsetf(kSimFails[i], 0);
-    for (D id : kFails2) setf(id, 0);
+    if (clr) {
+      for (D id : kFails) setf(id, 0);
+      for (int i = 0; i < 3; i++) simsetf(kSimFails[i], 0);
+      for (D id : kFails2) setf(id, 0);
+    }
   }
 }
 

@@ -95,17 +95,31 @@ static void lb_slow_target() {
   set(cg_set, (zfw_cg - 45.0) * 5.2845 / 100);
 }
 
+double lb_planned_pax() { double p = 0; for (int i = 0; i < 5; i++) p += get(z[i]); return p; }
+void lb_load_stations(double pax_frac, double cargo_frac) {
+  pax_frac = std::fmin(1.0, std::fmax(0.0, pax_frac)); cargo_frac = std::fmin(1.0, std::fmax(0.0, cargo_frac));
+  double st[9] = {std::floor(get(c1) * cargo_frac + 0.5), std::floor(get(c2) * cargo_frac + 0.5), get(crew) * 80,
+                  get(cabin) * 80 + get(kitch) + get(various), 0, 0, 0, 0, 0};
+  for (int i = 0; i < 5; i++) st[4 + i] = std::floor(get(z[i]) * pax_frac + 0.5) * 75;
+  for (int i = 0; i < 9; i++) sim_set("sim/flightmodel/weight/m_stations", st[i], i);
+  double zfw_cg = std::floor(get(cax_nf) * 100 + 0.5) / 100;
+  if (!(zfw_cg > 1)) zfw_cg = 45.0;
+  sim_set("sim/flightmodel/misc/cgz_ref_to_default", (zfw_cg - 45.0) * 5.2845 / 100);
+}
+double lb_planned_tanks(double o[6]) {
+  double planned = 0;
+  for (int i = 0; i < 6; i++) planned += get(tk[i]);
+  if (planned < 100 && get(fc_full) > 0) lb_set_fuel(get(fc_full));
+  o[0] = get(tk[0]); o[1] = get(tk[1]); o[2] = get(tk[3]); o[3] = get(tk[2]); o[4] = get(tk[5]); o[5] = get(tk[4]);
+  return o[0] + o[1] + o[2] + o[3] + o[4] + o[5];
+}
+
 void lb_load_now() {
   double fc = get(fc_full);
   double planned = 0;
   for (int i = 0; i < 6; i++) planned += get(tk[i]);
   if (fc > 0 && planned < 100) lb_set_fuel(fc);
-  double st[9] = {get(c1), get(c2), get(crew) * 80, get(cabin) * 80 + get(kitch) + get(various),
-                  get(z[0]) * 75, get(z[1]) * 75, get(z[2]) * 75, get(z[3]) * 75, get(z[4]) * 75};
-  for (int i = 0; i < 9; i++) sim_set("sim/flightmodel/weight/m_stations", st[i], i);
-  double zfw_cg = std::floor(get(cax_nf) * 100 + 0.5) / 100;
-  if (!(zfw_cg > 1)) zfw_cg = 45.0;
-  sim_set("sim/flightmodel/misc/cgz_ref_to_default", (zfw_cg - 45.0) * 5.2845 / 100);
+  lb_load_stations(1, 1);
   sim_set("sim/flightmodel/weight/m_fuel", get(tk[0]), 0);
   sim_set("sim/flightmodel/weight/m_fuel", get(tk[1]), 1);
   sim_set("sim/flightmodel/weight/m_fuel", get(tk[3]), 2);

@@ -94,7 +94,9 @@ fs.writeFileSync(path.join(panel, 'panel.cfg'), [
   '; a download message on the KLN screen). Screen material TU154_KLN on the add-on KLN quad.',
   '[VCockpit03]', 'size_mm = 860,388', 'pixel_size = 860,388', 'texture = TU154_KLN', 'background_color = 0,0,0',
   'htmlgauge00 = NavSystems/TU154N_KLN/KLN90B_int/KLN90B_int.html, 0,0,860,388', ''].join('\r\n'));
-fs.copyFileSync(path.join(__dirname, 'kln_ext/panel.xml'), path.join(panel, 'panel.xml'));
+{ let px = fs.readFileSync(path.join(__dirname, 'kln_ext/panel.xml'), 'utf8');
+  if (CLASSIC) px = px.replace('<ElectricitySimVar>L:T154_KLN90B_ELEC</ElectricitySimVar>', '<ElectricitySimVar>CIRCUIT ON:11</ElectricitySimVar>');
+  fs.writeFileSync(path.join(panel, 'panel.xml'), px); }
 { const kd = path.join(out, 'html_ui/Pages/VCockpit/Instruments/NavSystems/TU154N_KLN/KLN90B_int'); fs.mkdirSync(kd, { recursive: true });
   fs.copyFileSync(path.join(__dirname, 'kln_ext/KLN90B_int.html'), path.join(kd, 'KLN90B_int.html')); }
 if (!CLASSIC) for (const t of ['thumbnail.png', 'thumbnail_button.png', 'thumbnail_side.png']) {
@@ -103,6 +105,9 @@ if (!CLASSIC) for (const t of ['thumbnail.png', 'thumbnail_button.png', 'thumbna
 }
 fs.mkdirSync(path.join(out, 'InGamePanels'), { recursive: true });
 fs.copyFileSync(spb, path.join(out, 'InGamePanels/t154n-menu.spb'));
+{ const prof = path.join(__dirname, 'ground_profile.cfg');
+  const to = CLASSIC ? [so] : [path.join(so, 'presets/TU154M/TU154M_NATIVE/config'), path.join(so, 'common/config')];
+  for (const d of to) { fs.mkdirSync(d, { recursive: true }); fs.copyFileSync(prof, path.join(d, 'gsx.cfg')); } }
 
 { const tsrc = process.env.T154N_TDB || path.join(process.env.USERPROFILE || '', 'Documents/Tu154M_terrain_src/tdb');
   if (fs.existsSync(tsrc)) {

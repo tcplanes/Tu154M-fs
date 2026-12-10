@@ -218,12 +218,12 @@ static void update() {
   const double thr_max = fmin2(97.5, 97.5 - b2i(alt_baro < 4000) * (30 - temp - 4.5) * 0.1411);
   const double thr_max1 = thr_max;
 
-  static const double kUp[3] = {74.6, 74.1, 74.55}, kDn[3] = {73, 73.5, 73.8};
   for (int i = 0; i < 3; i++) {
-    if (kvd[i] > kUp[i] && kpp_[i] > 0 && !kp_fail[i]) {
+    const double kvd_g = get(kKvdGauge[i]);
+    if (kvd_g >= kKpvClose[i] && kpp_[i] > 0 && !kp_fail[i]) {
       kpp_[i] = kpp_[i] - passed;
       if (kpp_[i] < 0) kpp_[i] = 0;
-    } else if (kvd[i] < kDn[i] && kpp_[i] < 1) {
+    } else if (kvd_g < kKpvClose[i] - kKpvHyst && kpp_[i] < 1) {
       kpp_[i] = kpp_[i] + passed;
       if (kpp_[i] > 1) kpp_[i] = 1;
     }

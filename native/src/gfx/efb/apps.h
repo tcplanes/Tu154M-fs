@@ -7,7 +7,13 @@ namespace efbg {
 struct App { const char *id; int icon; int title; float minw, minh; bool hidden; };
 enum { NAPP = 12 };
 extern const App APPS[NAPP + 1];
-enum { A_EFTAB = 1, A_LOAD, A_CALC, A_SPEEDS, A_GROUND, A_CONFIG, A_SIMBRIEF, A_SETTINGS, A_FAIL, A_KNEEBOARD, A_STUDY, A_BROWSER };
+enum { A_EFTAB = 1, A_CHECKLIST = 1, A_LOAD, A_CALC, A_SPEEDS, A_GROUND, A_CONFIG, A_SIMBRIEF, A_SETTINGS, A_FAIL, A_KNEEBOARD, A_STUDY, A_CHARTS };
+
+#if defined(_MSFS_WASM) && !defined(T154_MSFS2020)
+#define T154_HAS_CHARTS 1
+#else
+#define T154_HAS_CHARTS 0
+#endif
 
 void win_open(int i);
 void win_close(int i);
@@ -37,6 +43,7 @@ void stepper_dr(float x, float y, float w, const char *val, const char *unit, St
 inline Step *stp(Step &s, D id, float d, float lo, float hi) { s = Step{id, d, lo, hi}; return &s; }
 
 void app_eftab(float w, float h, int i);
+void app_checklist(float w, float h, int i);
 void app_load(float w, float h, int i);
 void app_calc(float w, float h, int i);
 void app_speeds(float w, float h, int i);
@@ -45,7 +52,7 @@ void app_simbrief(float w, float h, int i);
 void app_settings(float w, float h, int i);
 void app_fail(float w, float h, int i);
 void app_kneeboard(float w, float h, int i);
-void app_browser(float w, float h, int i);
+void app_charts(float w, float h, int i);
 void app_study(float w, float h, int i);
 void app_callouts(float w, float h, int i);
 void study_frame();

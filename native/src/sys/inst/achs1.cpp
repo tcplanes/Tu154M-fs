@@ -49,8 +49,9 @@ void update() {
   double fe = G(D_failures_failures_enabled);
   bool MASTER = G(D_tu154b2_crew_ismaster) != 1;
   double sec_a = mt * 360 / 60, min_a = sec_a / 60, hour_a = min_a / 12;
-  for (auto &k : c) if (fe * G(k.fail) == 0) P(k.hours, w180(hour_a));
-  for (auto &k : c) if (fe * G(k.fail) == 0) P(k.mins, w180(min_a));
+  (void)fe;
+  for (auto &k : c) if (G(k.fail) == 0) P(k.hours, w180(hour_a));
+  for (auto &k : c) if (G(k.fail) == 0) P(k.mins, w180(min_a));
   if (!MASTER) return;
   for (auto &k : c) {
     double cm, cs;
@@ -59,7 +60,7 @@ void update() {
       if (k.sec_mode == 1) { k.sec_time = st - k.start_sec; k.sec_time = std::floor(k.sec_time * 5) / 5; }
       cm = k.sec_time * 360 / (60 * 60); cs = cm * 60;
     }
-    if (fe * G(k.fail) == 0) { P(k.secs, w180(cs)); P(k.sw_mins, w180(cm)); }
+    if (G(k.fail) == 0) { P(k.secs, w180(cs)); P(k.sw_mins, w180(cm)); }
   }
   for (auto &k : c) {
     double fh, fm;

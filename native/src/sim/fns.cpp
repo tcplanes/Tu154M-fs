@@ -670,6 +670,22 @@ void tcas_traffic(const Traffic *t, int n) {
 void sim_frame_end() { gear_tick(); eng_tick(); fuel_cut_tick(); }
 bool efb_engine_cranking(int i) { return i >= 0 && i < 3 && ENGW[i].crank; }
 AV ON_RWY{"ON ANY RUNWAY", "bool"};
+void eng_snap(int i, bool run) {
+  if (i < 0 || i > 2) return;
+  EngW &e = ENGW[i];
+  char ev[40];
+  e.want = false;
+  if (e.crank) {
+    e.crank = false;
+    snprintf(ev, sizeof ev, "SET_STARTER%d_HELD", i + 1); kev(ev, 0);
+    snprintf(ev, sizeof ev, "STARTER%d_SET", i + 1); kev(ev, 0);
+  }
+  if (e.ign) { e.ign = false; if (sim("sim/cockpit2/engine/actuators/igniter_on", i) < 0.5) { snprintf(ev, sizeof ev, "TURBINE_IGNITION_SWITCH_SET%d", i + 1); kev(ev, 0); } }
+  COMB.set(run ? 1 : 0, i + 1);
+  e.litT = run ? run_time() - 10 : -1;
+  gN1C[i].hold = gN2C[i].hold = 0; gN1C[i].out = gN2C[i].out = -1;
+  gLit[i] = run;
+}
 bool msfs_on_runway() { return ON_RWY.get() > 0.5; }
 bool msfs_pushback_attached() { return PUSHBACK.get() < 3; }
 void ext_cabin_lights(double c1, double c2, double s1, double s2, double d1, double d2, double v) {

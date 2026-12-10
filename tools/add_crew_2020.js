@@ -1,5 +1,5 @@
 const fs = require('fs'), path = require('path');
-const SEAT = { PILOT_0: [-0.491, -0.068, 19.283], PILOT_1: [0.491, -0.068, 19.283] };
+const SEAT = { PILOT_0: [0.491, -0.068, 19.283] };
 let bad = 0;
 for (const dir of process.argv.slice(2)) {
   const md = path.join(dir, 'model');
@@ -17,6 +17,14 @@ for (const dir of process.argv.slice(2)) {
     const root = g.nodes[g.scenes[0].nodes[0]];
     if (root.rotation || root.scale) { console.log(p + ': root has rotation/scale, skipped'); bad = 3; continue; }
     const rt = root.translation || [0, 0, 0];
+    for (const n of g.nodes) if (n.name === 'PILOT_0' && n.translation && n.translation[0] < 0) { n.translation[0] = -n.translation[0]; ng++; }
+    for (const n of g.nodes) if (n.name === 'PILOT_0' && !n.scale) { n.scale = [0.001, 0.001, 0.001]; ng++; }
+    for (const n of g.nodes) if (n.name === 'CREW_FO_NONE' && !n.scale) { n.scale = [0.001, 0.001, 0.001]; ng++; }
+    for (const n of g.nodes) if (n.name === 'PILOT_1') {
+      n.name = 'CREW_FO_NONE'; n.scale = [0.001, 0.001, 0.001];
+      if (n.extensions && n.extensions.ASOBO_unique_id) n.extensions.ASOBO_unique_id.id = f.split('_')[0] + '_CREW_FO_NONE';
+      ng++;
+    }
     for (const [name, w] of Object.entries(SEAT)) {
       const uid = { ASOBO_unique_id: { id: f.split('_')[0] + '_' + name } };
       const have = g.nodes.find(n => n.name === name);
@@ -31,11 +39,19 @@ for (const dir of process.argv.slice(2)) {
   let a = fs.readFileSync(ap, 'utf8');
   if (!/pilot_attach_node/.test(a)) {
     const nl = a.includes('\r\n') ? '\r\n' : '\n';
-    const add = ['pilot = "Pilot_Male_Uniform"', 'copilot = "Pilot_Female_Uniform"', 'pilot_default_animation = "Idle1_PoseAirliner"',
-      'copilot_default_animation = "Idle2_PoseAirliner"', 'pilot_attach_node = "PILOT_0"', 'copilot_attach_node = "PILOT_1"'].join(nl);
+    const add = ['pilot = "T154N_NO_PILOT"', 'pilot_default_animation = "Idle1_PoseAirliner"', 'pilot_attach_node = "PILOT_0"',
+      'copilot = "T154N_NO_COPILOT"', 'copilot_attach_node = "CREW_FO_NONE"'].join(nl);
     a = a.replace(/\[PILOT\]\r?\n/, m => m + add + nl);
     if (!/pilot_attach_node/.test(a)) { console.log(ap + ': no [PILOT]'); bad = 3; }
     fs.writeFileSync(ap, a);
+  }
+  {
+    const b = fs.readFileSync(ap, 'utf8'), c = b.replace(/^pilot = (?!"T154N_NO_PILOT").*$/m, 'pilot = "T154N_NO_PILOT"');
+    if (c !== b) fs.writeFileSync(ap, c);
+  }
+  {
+    const b = fs.readFileSync(ap, 'utf8'), c = b.replace(/^copilot(_default_animation|_attach_node)? = (?!"T154N_NO_COPILOT"|"CREW_FO_NONE").*\r?\n/gm, '');
+    if (c !== b) fs.writeFileSync(ap, c);
   }
   console.log(dir + ': showInterior + ' + ng + ' attach nodes + [PILOT] avatars');
 }

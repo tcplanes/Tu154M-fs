@@ -30,8 +30,12 @@ const LiveryRow *lookup(const std::string &name) {
 void livery_tick() {
   if (run_time() - gT < 1 && gLivName[0] != '\x01') return;
   gT = run_time();
+#ifdef T154_MSFS2020
+  std::string name = plat::calc_str("(A:TITLE, string)");
+#else
   std::string name = plat::calc_str("(A:LIVERY NAME, string)");
   if (name.empty()) name = plat::calc_str("(A:LIVERY FOLDER, string)");
+#endif
   if (name == gLivName) return;
   gLivName = name;
   const LiveryRow *r = lookup(name);

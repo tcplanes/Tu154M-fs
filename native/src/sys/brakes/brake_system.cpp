@@ -132,12 +132,13 @@ static void update() {
   termo_right = termo_right + (air_temp - termo_right) * passed * (1 + gear_vent * 4) * 0.01;
   set(D_failures_brake_heat_left, termo_left);
   set(D_failures_brake_heat_right, termo_right);
-  set(D_failures_sard_brake_L_overheat_1, b2i(termo_left > 190));
-  set(D_failures_sard_brake_L_overheat_2, b2i(termo_left > 250));
-  set(D_failures_sard_brake_L_overheat_3, b2i(termo_left > 300));
-  set(D_failures_sard_brake_R_overheat_1, b2i(termo_right > 190));
-  set(D_failures_sard_brake_R_overheat_2, b2i(termo_right > 250));
-  set(D_failures_sard_brake_R_overheat_3, b2i(termo_right > 300));
+  static double ovh[6] = {-1, -1, -1, -1, -1, -1};
+  set_on_change(ovh[0], D_failures_sard_brake_L_overheat_1, b2i(termo_left > 190));
+  set_on_change(ovh[1], D_failures_sard_brake_L_overheat_2, b2i(termo_left > 250));
+  set_on_change(ovh[2], D_failures_sard_brake_L_overheat_3, b2i(termo_left > 300));
+  set_on_change(ovh[3], D_failures_sard_brake_R_overheat_1, b2i(termo_right > 190));
+  set_on_change(ovh[4], D_failures_sard_brake_R_overheat_2, b2i(termo_right > 250));
+  set_on_change(ovh[5], D_failures_sard_brake_R_overheat_3, b2i(termo_right > 300));
 
   if (outputs_allowed()) {
     const double final_L = maxd(left_blake * friction_boost * antiskid_L, left_blake_emer);

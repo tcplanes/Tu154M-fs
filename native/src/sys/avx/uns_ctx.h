@@ -13,7 +13,8 @@ struct DlMsg {
 enum DlCb { CB_NONE, CB_PAGE };
 struct DlReq { S8 kind; S16 to; Str<256> packet; int cb = CB_NONE; };
 struct Dl {
-  int status = 0; S16 logon; S16 callsign; S16 station; S16 cpdlc; S16 cpdlc_state = "OFF"; S16 cpdlc_pending; int min = 1;
+  int status = 0; Str<40> logon; S16 callsign;
+  S16 station; S16 cpdlc; S16 cpdlc_state = "OFF"; S16 cpdlc_pending; int min = 1;
   S16 cpdlc_next; Str<28> cpdlc_name; double cpdlc_wait = 0;
   int nq = 0; DlReq queue[16]; int ninbox = 0; DlMsg inbox[40];
   double poll_t = 20; bool busy = false; double busy_t = 0; S16 last_result; bool enabled = false; int unread = 0;

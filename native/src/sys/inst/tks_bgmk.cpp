@@ -3,6 +3,7 @@ namespace t154 { namespace inst { namespace bgmk {
 static double c1, c2, cold_seen, start_timer; static bool notLoaded;
 static const SimRef n1 = XPI("sim/flightmodel/engine/ENGN_N1_", 0), n2 = XPI("sim/flightmodel/engine/ENGN_N1_", 1),
   n3 = XPI("sim/flightmodel/engine/ENGN_N1_", 2);
+void align() { c1 = c2 = 0; }
 void init() { c1 = c2 = 0; notLoaded = true; cold_seen = G(D_startup_cold_seq); start_timer = 0; }
 static double w180(double d) { while (d > 180) d -= 360; while (d < -180) d += 360; return d; }
 static void chase(double &corr, double cur, double mag, double ga, double rate) {

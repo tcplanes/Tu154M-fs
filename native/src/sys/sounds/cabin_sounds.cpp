@@ -217,6 +217,8 @@ static void update() {
     gain(lights_noise, std::fmax(IAS - 150, 0) * light_R * (1 - external) * run); pitch(lights_noise, 250 + IAS);
   } else stop(lights_noise);
   if (MASTER) {
+    static double off_last = -1;
+    const bool clr = fail_off_edge(off_last, G(failures_enabled));
     double FAIL = G(failures_enabled);
     FAIL = FAIL * 0.05 * std::pow(4.0, FAIL * 0.5);
     if (FAIL > 0) {
@@ -226,7 +228,7 @@ static void update() {
         if (G(main_alarm_fail) != 1) SET(main_alarm_fail, b2i(lua_random() < 0.00001 * FAIL * 0.3));
         if (G(speaker_alarm_fail) != 1) SET(speaker_alarm_fail, b2i(lua_random() < 0.00001 * FAIL * 0.3));
       }
-    } else { fail_counter = 0; SET(main_alarm_fail, 0); SET(speaker_alarm_fail, 0); }
+    } else { fail_counter = 0; if (clr) { SET(main_alarm_fail, 0); SET(speaker_alarm_fail, 0); } }
   }
 }
 }

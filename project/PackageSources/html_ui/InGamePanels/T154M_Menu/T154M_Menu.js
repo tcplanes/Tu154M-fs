@@ -26,8 +26,8 @@
   const C = { PAX: 1, CARGO: 2, KITCHEN: 3, CABIN: 4, PRESET: 5, FUEL: 6, TANK: 7, LOAD_NOW: 8, LOAD_SLOW: 9,
     STARTUP: 20, STARTUP_CANCEL: 21, STARTUP_DEFAULT: 22, DOOR: 23, GPU: 24, CHOCKS: 25, STAIRS: 26, GND_PRESET: 27, SERVICE: 28, DEICE_TYPE: 29, DEICE_START: 30,
     LOOK: 40, AVATARS: 41, EFB_SHOWN: 42, TABLET: 43, FLTNO: 44, CABIN_LIGHT: 45, LOADSCREEN: 46,
-    AVIONICS: 47, SYNC_BARO: 48, SYNC_LIGHTS: 49, NOSEWHEEL: 50, THRO_SPREAD: 51, REALISM: 52, GND_VEH: 53, AUTOLADDER: 54, ANTENNA: 55, YOKES: 56, TAWS_WARN: 57,
-    ACFT_VOL: 60, CREW_VO: 61, EFB_VOL: 62, CALLOUT_VOL: 63, VOICE_LANG: 64, EFB_LANG: 80, FAIL_LEVEL: 81, SAVE_CFG: 82, P2D: 90 };
+    AVIONICS: 47, SYNC_BARO: 48, SYNC_LIGHTS: 49, NOSEWHEEL: 50, THRO_SPREAD: 51, REALISM: 52, GND_VEH: 53, AUTOLADDER: 54, ANTENNA: 55, YOKES: 56, TAWS_WARN: 57, CLIP: 58,
+    ACFT_VOL: 60, CREW_VO: 61, EFB_VOL: 62, CALLOUT_VOL: 63, VOICE_LANG: 64, EFB_LANG: 80, FAIL_LEVEL: 81, SAVE_CFG: 82, P2D: 90, CHK: 97 };
 
   const PREF_KEY = "T154M_MENU_PREFS";
   const P = { units: "kg", accent: 0, tab: "p2d", hdr: 1 };
@@ -87,7 +87,7 @@
     "ST_DEICE_TYPE", "ST_DEICE_RUN", "ST_DEICE_TIME", "ST_DEICE_HOLD", "ST_DEICE_CAN", "ST_DEICE_WAS",
     "ST_AVIONICS", "ST_SYNC_BARO", "ST_SYNC_LIGHTS", "ST_NOSEWHEEL", "ST_THRO_SPREAD",
     "ST_REAL_0", "ST_REAL_1", "ST_REAL_2", "ST_REAL_3", "ST_REAL_4", "ST_REAL_5", "ST_GND_VEH", "ST_AUTOLADDER", "ST_ANTENNA", "ST_YOKES",
-    "ST_P2D_L", "ST_P2D_S1", "ST_P2D_S2", "ST_P2D_TURN", "ST_P2D_MODE", "ST_STAB_IND", "ST_TAWS_WARN"];
+    "ST_P2D_L", "ST_P2D_S1", "ST_P2D_S2", "ST_P2D_TURN", "ST_P2D_MODE", "ST_STAB_IND", "ST_TAWS_WARN", "ST_CHK", "ST_GROZA"];
   function readAll() { for (const n of ST) S[n] = B.get("T154M_" + n); }
 
   const ZONES = [["I", 18], ["II", 44], ["IV", 48], ["V", 42], ["VI", 14]];
@@ -148,6 +148,7 @@
     }
   }
   function build() {
+    if (window.T154M_CHK) window.T154M_CHK.build($("chk_root"), { cmd: (c, a, b) => B.cmd(c, a, b), get S() { return S; }, prefs: P, save: savePrefs });
     for (let i = 0; i < 5; i++) {
       const z = ZONES[i];
       R.zones.push(stepper($("zones"), "Cabin " + z[0], '<small class="hint">' + z[1] + " seats</small>", z[1], 1,
@@ -210,7 +211,23 @@
     segPick("gpresets", "data-gp", (k) => B.cmd(C.GND_PRESET, +k, 0, ["Arrival", "Full turnaround", "Ready for pushback", "Overnight"][k]));
     $("fltno_set").onclick = () => { const s = $("fltno").value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4); $("fltno").value = s; B.cmd(C.FLTNO, packFlt(s), 0, "Flight number " + (s || "cleared")); };
     $("fltno").addEventListener("keydown", (e) => { if (e.keyCode === 13) $("fltno_set").onclick(); });
-    for (const id of ["fuel_in", "fltno"]) {
+    const sendText = (s, flag, done) => {
+      const code = (ch) => { const c = ch.charCodeAt(0); return c >= 48 && c <= 57 ? 1 + c - 48 : c >= 65 && c <= 90 ? 11 + c - 65 : c >= 97 && c <= 122 ? 37 + c - 97 : 63; };
+      const n = Math.max(1, Math.ceil(s.length / 4));
+      for (let i = 0; i < n; i++) {
+        let v = 0; const part = s.slice(i * 4, i * 4 + 4);
+        for (let k = 0; k < 4; k++) v = v * 64 + (k < part.length ? code(part[k]) : 0);
+        B.cmd(C.CLIP, v, i | (i === n - 1 ? 16 : 0) | flag, i === n - 1 ? done : null);
+      }
+    };
+    $("hoppie_set").onclick = () => {
+      const s = $("hoppie").value.trim().replace(/[^A-Za-z0-9_]/g, ""); $("hoppie").value = s;
+      if (s.length > 39) { toast("Logon code too long (max 39 characters)"); return; }
+      if (s && s.length < 4) { toast("Logon code too short"); return; }
+      sendText(s, 32, s ? "Hoppie logon code set (" + s.length + " chars)" : "Hoppie logon code cleared");
+    };
+    $("hoppie").addEventListener("keydown", (e) => { if (e.keyCode === 13) $("hoppie_set").onclick(); });
+    for (const id of ["fuel_in", "fltno", "hoppie"]) {
       const el = $(id);
       if (!el) continue;
       el.addEventListener("focus", () => { try { Coherent.trigger("FOCUS_INPUT_FIELD", id, "", "", "", false); } catch (e) { } });
@@ -297,6 +314,7 @@
         else setOn(tb, tb.getAttribute("data-tab") === P.tab);
       }
     }
+    if (window.T154M_CHK && P.tab === "chk") window.T154M_CHK.render(S);
     setText("k_zfw", fmtn(Math.round(W(S.ST_ZFW) / 100) / 10, 1) + " t".replace("t", P.units === "lb" ? "klb" : "t"));
     setText("k_tow", fmtn(Math.round(W(S.ST_TOW) / 100) / 10, 1) + (P.units === "lb" ? " klb" : " t"));
     setText("k_cg", fmtn(S.ST_CG_TO, 1) + " %");
@@ -352,6 +370,15 @@
     $("di_warn").classList.toggle("hidden", can);
     setText("di_start", run ? "De-icing in progress..." : "Start de-icing"); $("di_start").classList.toggle("dis", run || !can);
     segShow("avionics", "data-av", S.ST_AVIONICS === 0 ? 0 : 4);
+    {
+      const kln = S.ST_AVIONICS === 0, g = S.ST_GROZA || 0, st = Math.floor(g / 10000), sec = Math.max(0, g % 10000);
+      const mmss = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+      $("groza_warm").classList.toggle("hidden", !kln);
+      const T = ["Off (warm-up " + mmss + ")", "No power", "Warming up: " + mmss + " left", "Waiting for READY mode (" + mmss + ")", "Ready"];
+      setText("groza_warm_v", T[st] || "-");
+      $("groza_warm_v").className = st === 4 ? "ok" : st === 2 ? "run" : "";
+      setText("groza_warm_h", kln ? "GROZA warms up in about 2-2.5 min with its power ON and the mode knob at READY (G); not in the weather modes. The avionics choice is saved for the next flight too." : "The choice is saved and used on the next flight too.");
+    }
     segShow("tawswarn", "data-tw", S.ST_TAWS_WARN ? 1 : 0);
     segShow("sync_baro", "data-s", S.ST_SYNC_BARO); segShow("sync_lights", "data-s", S.ST_SYNC_LIGHTS);
     segShow("nosewheel", "data-n", S.ST_NOSEWHEEL); setText("spr_v", fmtn(S.ST_THRO_SPREAD, 1));

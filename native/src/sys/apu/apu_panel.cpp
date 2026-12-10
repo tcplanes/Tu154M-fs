@@ -4,6 +4,8 @@ namespace t154 { namespace apu_panel {
 using namespace eu;
 
 static double passed;
+static bool snap_ready;
+void snap() { snap_ready = true; }
 static double n1_actual, EGT_actual, oil_t_actual, n1_prev, tme, tme_lk, vychod_timer, power27_L_prev;
 static double low_oil_press_sign, high_temp_sign, high_rpm_sign, start_ready_brt;
 
@@ -92,6 +94,7 @@ static void lamps() {
   } else {
     vychod_timer = 0;
   }
+  if (snap_ready) { if (rpm > 92 && main_sw) vychod_timer = 3; snap_ready = false; }
   double work_mode_brt = vychod_timer >= 3 ? 1 : 0;
   put(D_eng_apu_ready, work_mode_brt);
   put(D_lights_apu_work_mode, fmax2(work_mode_brt * lamps_brt, test_btn));

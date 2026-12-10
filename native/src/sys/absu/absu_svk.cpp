@@ -45,6 +45,7 @@ static const D f_bshu_gam[3] = {D_failures_bshu_gam_1_fail, D_failures_bshu_gam_
 static const D f_bns_tet[3] = {D_failures_bns_tet_1_fail, D_failures_bns_tet_2_fail, D_failures_bns_tet_3_fail};
 static const D f_bns_gam[3] = {D_failures_bns_gam_1_fail, D_failures_bns_gam_2_fail, D_failures_bns_gam_3_fail};
 
+static double LW[11];
 static double s_reg, s_run, skipped, init_timer, test1, test2, test3, demp1_timer, demp2_timer, demp3_timer;
 
 struct M3 {
@@ -63,6 +64,7 @@ void init() {
   }
   vkv_mem = vkv2_mem = 0;
   s_reg = -2; s_run = 0; skipped = 0; init_timer = 10;
+  for (double &v : LW) v = -1;
   test1 = -0.5; test2 = -0.55; test3 = -0.45;
   demp1_timer = demp2_timer = demp3_timer = 0;
 }
@@ -73,6 +75,13 @@ static void zero_locals() {
     vu[i] = stu_tet[i] = stu_gam[i] = at[i] = mgv_tet[i] = mgv_gam[i] = mgv_tet_sau[i] = mgv_gam_sau[i] = 0;
   }
   vkv_mem = vkv2_mem = 0;
+}
+void clear_memories() {
+  zero_locals();
+  P(ute_mem[0], 0); P(ute_mem[1], 0);
+  for (int i = 0; i < 3; i++) { P(bshu_tet_mem[i], 0); P(bshu_gam_mem[i], 0); P(bns_tet_mem[i], 0); P(bns_gam_mem[i], 0); }
+  for (int i = 0; i < 3; i++) { P(f_mgv_tet[i], 0); P(f_mgv_gam[i], 0); }
+  demp1_timer = demp2_timer = demp3_timer = 0;
 }
 static void lamps_off() {
   for (int k = 1; k <= 24; k++) P(kLamp[k], 0);
@@ -113,7 +122,8 @@ static void demp(double &t, bool bad, double passed) {
   if (bad) { if (t < 0.25) t += passed; }
   else if (t > 0) { t -= passed * 2.5; if (t < 0) t = 0; }
 }
-static void demp_out(double t, D id) { if (t == 0) P(id, 0); else if (t >= 0.2) P(id, 1); }
+static void W(int i, D id, double v) { set_on_change(LW[i], id, v); }
+static void demp_out(int i, double t, D id) { if (t == 0) W(i, id, 0); else if (t >= 0.2) W(i, id, 1); }
 static inline double rfail() { return b2i(rnd01() < 0.00001 * 0.3); }
 
 void update() {
@@ -312,20 +322,20 @@ void update() {
     demp(demp1_timer, demf_tang > 1 || !power, passed);
     demp(demp2_timer, demf_kren > 1 || !power, passed);
     demp(demp3_timer, demf_kurs > 1 || !power, passed);
-    demp_out(demp1_timer, D_failures_absu_damp_pitch_fail);
-    demp_out(demp2_timer, D_failures_absu_damp_roll_fail);
-    demp_out(demp3_timer, D_failures_absu_damp_yaw_fail);
-    P(D_failures_absu_contr_roll_fail, b2i(m_mgv_gam_sau.sum() > 1));
+    demp_out(4, demp1_timer, D_failures_absu_damp_pitch_fail);
+    demp_out(7, demp2_timer, D_failures_absu_damp_roll_fail);
+    demp_out(9, demp3_timer, D_failures_absu_damp_yaw_fail);
+    W(6, D_failures_absu_contr_roll_fail, b2i(m_mgv_gam_sau.sum() > 1));
     P(D_failures_absu_bap_roll_fail, b2i(m_bap_gam.sum() > 1));
-    P(D_failures_absu_contr_pitch_fail, b2i(m_mgv_tet_sau.sum() > 1 || G(ute_mem[0]) + G(ute_mem[1]) > 1));
+    W(3, D_failures_absu_contr_pitch_fail, b2i(m_mgv_tet_sau.sum() > 1 || G(ute_mem[0]) + G(ute_mem[1]) > 1));
     P(D_failures_absu_bap_pitch_fail, b2i(m_bap_tet.sum() > 1));
     if (G(D_absu_roll_sub_mode) == 6 && stu_gam[0] + stu_gam[1] + stu_gam[2] > 0) stu_gam[0] = stu_gam[1] = stu_gam[2] = 1;
     if (G(D_absu_pitch_sub_mode) == 5 && stu_tet[0] + stu_tet[1] + stu_tet[2] > 0) stu_tet[0] = stu_tet[1] = stu_tet[2] = 1;
-    P(D_failures_absu_calc_roll_fail, b2i(stu_gam[0] + stu_gam[1] + stu_gam[2] > 1 || m_mgv_gam.sum() > 1 || stu_check > 0 ||
+    W(5, D_failures_absu_calc_roll_fail, b2i(stu_gam[0] + stu_gam[1] + stu_gam[2] > 1 || m_mgv_gam.sum() > 1 || stu_check > 0 ||
                                           m_bns_gam.sum() > 1));
-    P(D_failures_absu_calc_pitch_fail, b2i(stu_tet[0] + stu_tet[1] + stu_tet[2] > 1 || m_mgv_tet.sum() > 1 || stu_check > 0 ||
+    W(2, D_failures_absu_calc_pitch_fail, b2i(stu_tet[0] + stu_tet[1] + stu_tet[2] > 1 || m_mgv_tet.sum() > 1 || stu_check > 0 ||
                                            m_bns_tet.sum() > 1));
-    P(D_failures_absu_calc_toga_fail, b2i(vu[0] + vu[1] + vu[2] > 1 || m_mgv_tet.sum() > 1 || vkv2_mem > 0 || vu_check > 0));
+    W(8, D_failures_absu_calc_toga_fail, b2i(vu[0] + vu[1] + vu[2] > 1 || m_mgv_tet.sum() > 1 || vkv2_mem > 0 || vu_check > 0));
     const double vl = v_left(), vr = v_right();
     if (std::fabs(vl - vr) > 10 && vl + vr > 100) vkv2_mem = 1;
     P(D_failures_absu_alt_fail, b2i(vkv_mem > 0));
@@ -334,9 +344,9 @@ void update() {
     if (G(D_absu_at_fail_signal) > 0) { at[0] = 1; at[1] = 1; }
     if (at[0] + at[1] > 1 || at[2] > 0) { P(D_failures_absu_at_fail, 1); at[0] = 1; at[1] = 1; }
     else P(D_failures_absu_at_fail, 0);
-    P(D_failures_absu_at1_fail, at[0]);
-    P(D_failures_absu_at2_fail, at[1]);
-    rel_trim_elv.put(G(ute_mem[0]) + G(ute_mem[1]) > 1 ? 6 : 0);
+    W(0, D_failures_absu_at1_fail, at[0]);
+    W(1, D_failures_absu_at2_fail, at[1]);
+    { const double v = G(ute_mem[0]) + G(ute_mem[1]) > 1 ? 6 : 0; if (v != LW[10]) { LW[10] = v; rel_trim_elv.put(v); } }
     P(D_failures_bshu_tet_fail, b2i(m_bshu_tet.sum() > 1));
     P(D_failures_bshu_gam_fail, b2i(m_bshu_gam.sum() > 1));
     P(D_failures_bns_tet_fail, b2i(m_bns_tet.sum() > 1));
@@ -363,9 +373,9 @@ void update() {
     lamps_off();
     P(D_failures_bns_tet_fail, 1);
     P(D_failures_bns_gam_fail, 1);
-    P(D_failures_absu_damp_pitch_fail, 0);
-    P(D_failures_absu_damp_roll_fail, 0);
-    P(D_failures_absu_damp_yaw_fail, 0);
+    W(4, D_failures_absu_damp_pitch_fail, 0);
+    W(7, D_failures_absu_damp_roll_fail, 0);
+    W(9, D_failures_absu_damp_yaw_fail, 0);
     P(D_failures_absu_work_state, 0);
     s_run = 0; s_reg = -2;
   }

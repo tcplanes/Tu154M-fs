@@ -36,6 +36,8 @@ static bool roll(double p) { return rng().next() < p; }
 static void update() {
   const double passed = get(D_time_frame_time);
   if (get(D_tu154b2_crew_ismaster) != 1) {
+    static double off_last = -1;
+    const bool clr = fail_off_edge(off_last, get(D_failures_failures_enabled));
     const double FAIL = fail_k(get(D_failures_failures_enabled));
     if (FAIL > 0) {
       fail_counter = fail_counter + passed;
@@ -94,14 +96,16 @@ static void update() {
                                D_failures_fail_spoil_out_right, D_failures_rudder_fail,        D_failures_elev_fail_left,
                                D_failures_elev_fail_right,     D_failures_ute_1_fail,          D_failures_ute_2_fail,
                                D_failures_trim_emerg_elv_fail};
-      for (D d : zero) set(d, 0);
+      if (clr) for (D d : zero) set(d, 0);
       slat_counter = 1;
       stab_counter = 1;
       static const char *const zs[] = {"rel_lagear1", "rel_lagear2", "rel_lagear3", "rel_gear_act", "rel_collapse1",
                                        "rel_collapse2", "rel_collapse3", "rel_trim_rud", "rel_trim_ail"};
-      for (const char *n : zs) sfs(n, 0);
+      if (clr) for (const char *n : zs) sfs(n, 0);
     }
-    sfs("rel_trim_elv", get(D_failures_ute_1_fail) + get(D_failures_ute_2_fail) > 1 ? 6 : 0);
+    static double trim_last = -1;
+    const double trim_v = get(D_failures_ute_1_fail) + get(D_failures_ute_2_fail) > 1 ? 6 : 0;
+    if (trim_v != trim_last) { trim_last = trim_v; sfs("rel_trim_elv", trim_v); }
   }
   for (int i = 1; i <= 5; i++) { char n[16]; snprintf(n, sizeof n, "rel_tire%d", i); sfs(n, 0); }
 }

@@ -12,7 +12,7 @@ using namespace efb;
 
 const App APPS[NAPP + 1] = {
   {"", -1, 0, 0, 0, true},
-  {"eftab", IC_eftab, TX_app_eftab, 520, 400, true},
+  {"checklist", IC_X_CHECKLIST, TX_X_CHECKLIST, 560, 640, false},
   {"load", IC_load, TX_app_load, 720, 600, false},
   {"calc", IC_calc, TX_app_calc, 660, 560, false},
   {"speeds", IC_speeds, TX_app_speeds, 620, 520, false},
@@ -23,7 +23,7 @@ const App APPS[NAPP + 1] = {
   {"fail", IC_fail, TX_app_fail, 700, 560, false},
   {"kneeboard", IC_kneeboard, TX_app_kneeboard, 640, 560, false},
   {"study", IC_thispc, TX_app_study, 760, 520, false},
-  {"browser", IC_browser, TX_app_browser, 760, 560, true},
+  {"charts", IC_charts, TX_app_charts, 760, 560, !T154_HAS_CHARTS},
 };
 static int napp_shown() { int n = 0; for (int i = 1; i <= NAPP; i++) if (!APPS[i].hidden) n++; return n; }
 
@@ -290,12 +290,11 @@ static void draw_taskbar() {
   if (SH.sound_fly) rect(rx, y, 44, TASKBAR_H, C.bar_sel);
   glyph(GL_volume, rx + 8, y + 16, 28, C.white);
   hit(rx, y, 44, TASKBAR_H, [](const Hit &, float, float) { SH.sound_fly = !SH.sound_fly; SH.bright_fly = false; set_start_menu(0); }).tip = L(TX_snd_title);
-  rx -= 70;
+  rx -= 40;
   int pct = (int)floor(battery() + 0.5);
   glyph(GL_battery, rx + 4, y + 16, 28, C.white);
   rect(rx + 8, y + 26, fmaxf(1, 17.f * pct / 100), 9, pct < 15 ? C.red : C.white);
   if (charging()) glyph(GL_charge, rx + 12, y + 18, 13, C.accent);
-  textf(rx + 38, y + TASKBAR_H / 2, 15, false, TL, C.white, "%d%%", pct);
   rx -= 44;
   if (SH.bright_fly) rect(rx, y, 44, TASKBAR_H, C.bar_sel);
   glyph(GL_brightness, rx + 8, y + 16, 28, C.white);
@@ -529,7 +528,7 @@ static void draw_task_view() {
 enum { K_BS = 100, K_SH, K_OK, K_HIDE, K_PASTE, K_SPACE, K_CLR };
 static const int KB[5][11] = {{'1', '2', '3', '4', '5', '6', '7', '8', '9', '0', K_BS}, {'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '-'},
                               {'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', '_', K_OK}, {K_SH, 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '.', '@', K_HIDE},
-                              {K_PASTE, K_SPACE, K_CLR, 0, 0, 0, 0, 0, 0, 0, 0}};
+                              {K_SPACE, K_CLR, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
 void osk_key(int k) {
   Field *f = FOCUS;
   if (k == K_HIDE) { FOCUS = nullptr; OSK_FORCED = false; dirty(); return; }
@@ -542,7 +541,6 @@ void osk_key(int k) {
   else if (k == K_OK) { FOCUS = nullptr; if (f->enter) f->enter(s); dirty(); return; }
   else if (k == K_SH) { KB_SHIFT = !KB_SHIFT; return; }
   else if (k == K_SPACE) { if (n < sizeof s - 2) { s[n] = ' '; s[n + 1] = 0; } }
-  else if (k == K_PASTE) {   }
   else {
     char ch = (char)k;
     if (!f->upper && !KB_SHIFT && ch >= 'A' && ch <= 'Z') ch += 32;
@@ -554,7 +552,7 @@ void osk_key(int k) {
   if (f->set) f->set(s);
   dirty();
 }
-static float kw_units(int k) { return k == K_SPACE ? 6 : (k == K_PASTE || k == K_CLR) ? 2.5f : k >= K_BS ? 1.5f : 1; }
+static float kw_units(int k) { return k == K_SPACE ? 8.5f : k == K_CLR ? 2.5f : k >= K_BS ? 1.5f : 1; }
 static void draw_osk() {
   float h = osk_height(), y0 = desk_h() - h;
   rect(0, y0 - 52, G.W, h + 52, rgba(0.16f, 0.16f, 0.17f, 0.98f));
@@ -588,7 +586,6 @@ static void draw_osk() {
         char lab[4] = {(char)k, 0};
         const char *ls = lab;
         if (k == K_SPACE) ls = "";
-        else if (k == K_PASTE) ls = L(TX_kb_paste);
         else if (k == K_CLR) ls = L(TX_kb_clear);
         else if (!KB_SHIFT && !(FOCUS && FOCUS->upper) && lab[0] >= 'A' && lab[0] <= 'Z') lab[0] += 32;
         text(kx + kw / 2, ky + kh / 2, ls, special ? 20 : 24, false, TC, C.white);
