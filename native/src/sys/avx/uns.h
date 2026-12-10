@@ -281,6 +281,7 @@ double magvar_at(double lat, double lon);
 double cf_true(const Item *it);
 Wpt leg_start(const Item *it, const Wpt &A);
 double turn_delta(double cin, double cout, const Item *it);
+double cf_reversal_delta(double d, const Item *it, double lat, double lon);
 void turn_rollout(double lat, double lon, double trk, double tgt, int d, double gs, double bank, double tas, double wdir, double wspd, double *olat, double *olon);
 const char *cf_entry(const Item *it, double lat, double lon, double trk, double gs, double *d);
 bool is_hdg_leg(const char *leg);

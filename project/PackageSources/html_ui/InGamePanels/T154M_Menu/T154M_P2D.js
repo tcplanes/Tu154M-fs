@@ -35,9 +35,9 @@
 
   function hold(x, y, w, h, i, v, title) {
     const e = div("hs", x, y, w, h, title);
-    let down = false;
-    const up = () => { if (!down) return; down = false; e.classList.remove("dn"); send(i, 0); };
-    e.addEventListener("mousedown", (ev) => { down = true; e.classList.add("dn"); send(i, v); ev.preventDefault(); });
+    let down = false, rep = 0;
+    const up = () => { if (!down) return; down = false; clearInterval(rep); e.classList.remove("dn"); send(i, 0); };
+    e.addEventListener("mousedown", (ev) => { down = true; e.classList.add("dn"); send(i, v); clearInterval(rep); rep = setInterval(() => { if (down) send(i, v); }, 1000); ev.preventDefault(); });
     e.addEventListener("mouseup", up); e.addEventListener("mouseleave", up);
     return e;
   }

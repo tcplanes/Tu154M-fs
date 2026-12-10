@@ -64,6 +64,7 @@ void sim_fn(const char *name, SimGet get, SimSet set = nullptr);
 void sim_frame_end();
 bool sim_paused_held();
 bool efb_engine_cranking(int i);
+bool start_panel_cranking(int i);
 void start_light_request(int i, bool on, bool starved);
 bool sim_paused();
 void hw_throttle(int eng, double v);

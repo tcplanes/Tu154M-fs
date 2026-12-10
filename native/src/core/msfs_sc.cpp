@@ -32,6 +32,7 @@ const KeyName kAllKeys[] = {
 const int kNk = (int)(sizeof kNames / sizeof kNames[0]);
 enum : DWORD { EV_PAUSE = 10, EV_SIMSTART = 11, EV_SIMSTOP = 12, EV_WATCH0 = 100 };
 long g_unknownEv = 0, g_apiKeys = 0;
+int g_keyCnt[256];
 enum : DWORD { GRP_KEYS = 1, GRP_SPY = 2, EV_SPY0 = 700 };
 const char *const kSpy[] = {"STARTER1_SET", "STARTER2_SET", "STARTER3_SET", "SET_STARTER1_HELD", "SET_STARTER2_HELD",
                             "SET_STARTER3_HELD", "TOGGLE_STARTER1", "TOGGLE_STARTER2", "TOGGLE_STARTER3"};
@@ -97,6 +98,7 @@ void on_key(DWORD id, const int32_t d[5]) {
   int i = (int)(id - EV_WATCH0);
   if (g_kid[i] < 0) return;
   g_keysIn++;
+  if (i < 256) g_keyCnt[i]++;
   hw_key((ID32)g_kid[i], (UINT32)d[0], (UINT32)d[1], (UINT32)d[2], (UINT32)d[3], (UINT32)d[4], nullptr);
 }
 
@@ -359,7 +361,17 @@ void io_poll() {
         tk("CENTER"), tk("CENTER2"), tk("RIGHT MAIN"), tk("LEFT MAIN"), tk("RIGHT AUX"), tk("LEFT AUX"));
   }
   static double lastStat = 0;
-  if (now - lastStat >= 60) { lastStat = now; log("native: keys %ld in, %ld own transmits, %ld watched keys raised (Event API), %ld unhandled-id events (last minute)", g_keysIn, g_keysTx, g_apiKeys, g_unknownEv); g_keysIn = g_keysTx = g_apiKeys = 0; }
+  if (now - lastStat >= 60) {
+    lastStat = now;
+    char top[200] = ""; int used[3] = {-1, -1, -1};
+    for (int r = 0; r < 3; r++) {
+      int b = -1; for (int k = 0; k < kNk && k < 256; k++) if (g_keyCnt[k] > 0 && k != used[0] && k != used[1] && (b < 0 || g_keyCnt[k] > g_keyCnt[b])) b = k;
+      if (b < 0) break; used[r] = b;
+      size_t l = strlen(top); snprintf(top + l, sizeof top - l, "%s%s x%d", r ? ", " : " - top: ", kNames[b], g_keyCnt[b]);
+    }
+    log("native: keys %ld in, %ld own transmits, %ld watched keys raised (Event API), %ld unhandled-id events (last minute)%s", g_keysIn, g_keysTx, g_apiKeys, g_unknownEv, top);
+    g_keysIn = g_keysTx = g_apiKeys = 0; memset(g_keyCnt, 0, sizeof g_keyCnt);
+  }
 }
 }
 }

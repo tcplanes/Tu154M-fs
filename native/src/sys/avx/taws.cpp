@@ -158,7 +158,7 @@ static double rv_last, sm_rv_vvi, too_low_flaps_timer, elev_last, mode7_counter,
 static bool mode7_left_done, mode7_center_done, mode7_right_done;
 static double sound_counter, flight_phase, last_flight_phase;
 static bool mode_1_2_active, mode_3_active, mode_4_active, mode_5_active, mode_7_active;
-static double alt_prev, sm_vbe_vvi, elev_now;
+static double alt_prev, sm_vbe_vvi, elev_now, sm_gps_vvi, dep_timer, last_phr;
 
 static void toggle(Phase ph, void *) { if (ph == BEGIN) set(D_taws_srpbz_off, 1 - get(D_taws_srpbz_off)); }
 static void init() {
@@ -166,7 +166,7 @@ static void init() {
   mode7_counter = 0; mode7_left_done = mode7_center_done = mode7_right_done = false; res_left = res_ctr = res_right = 0;
   sound_counter = 2; flight_phase = 0; last_flight_phase = 0;
   mode_1_2_active = mode_3_active = mode_4_active = false; mode_5_active = true; mode_7_active = false;
-  alt_prev = 0; sm_vbe_vvi = 0; elev_now = 0;
+  alt_prev = 0; sm_vbe_vvi = 0; elev_now = 0; sm_gps_vvi = 0; dep_timer = 1e9; last_phr = 0;
   set(D_taws_srpbz_off, 0);
   on_command(C_taws_srpbz_toggle, toggle);
 }
@@ -189,6 +189,9 @@ static void m7_vector(double &res, double dir, double side, double max_dist, dou
   }
 }
 static void phr(double msg, double n, double eng, double alarm) {
+  if (n != last_phr) log("taws: warning %g (msg %g) RA %.0f m, GPS vs %.1f m/s, baro vs %.1f ft/s, phase %g, after liftoff %.0f s",
+                         n, msg, get(D_misc_rv5_alt_right), sm_gps_vvi, sm_vbe_vvi, flight_phase, dep_timer);
+  last_phr = n;
   if (msg >= 0) set(D_taws_taws_message, msg);
   set(D_sounds_taws_rus_phrase, n * (1 - eng) * alarm);
   set(D_sounds_taws_eng_phrase, n * eng * alarm);
@@ -296,6 +299,8 @@ static void update() {
     double gps_vvi = 0;
     if (passed != 0) gps_vvi = (elev_now - elev_last) / passed;
     elev_last = elev_now;
+    sm_gps_vvi = sm_gps_vvi + (gps_vvi - sm_gps_vvi) * std::fmin(1.0, passed * 0.5);
+    if (gear_touch) dep_timer = 0; else dep_timer += passed;
     double hl = 30;
     if (flight_phase == 2 && gps_vvi >= -2) hl = 215;
     else if (flight_phase == 2 && gps_vvi < -2) hl = 150;
@@ -333,6 +338,9 @@ static void update() {
     double m7 = 0;
     if (rppz_fail == 0) m7 = std::fmax(res_left, std::fmax(res_ctr, res_right));
     if (gear_touch || flight_phase == 1 || flight_phase == 5 || sm_vbe_vvi > 2.5) { m7 = 0; m2A = 0; m2B = 0; }
+    bool sinking = sm_gps_vvi < -1.0;
+    bool departing = dep_timer < 120 && rv_alt < 600;
+    if (!sinking && (gear_touch || departing || sm_gps_vvi > 1.0 || sm_vbe_vvi > 2.5)) { m1 = m2A = m2B = m3A = m3B = m4A = m4B = m5 = m6 = m7 = 0; }
     double eng = get(D_simc_kontur_dist_mode_l), alarm = get(D_switchers_ovhd_egpws_alarm_1);
     bool rppz_ok = get(D_egpws_dis_rppz) < 1;
     auto co = [&](double lo, double hi) { return baro_vvi < 0 && rv_alt > lo && rv_alt < hi; };
@@ -360,7 +368,7 @@ static void update() {
     else if (m1 == 1 && sound_counter <= 0 && MASTER && rppz_ok) { phr(11, 15, eng, alarm); sound_counter = 2; }
     else if ((m3A == 1 || m3B == 1) && sound_counter <= 0 && MASTER && rppz_ok) { phr(12, 12, eng, alarm); sound_counter = 2.5; }
     else if (m5 == 1 && get(D_egpws_dis_gs) < 1 && sound_counter <= 0 && MASTER) { phr(13, 13, eng, alarm); sound_counter = 2; }
-    else if (sound_counter <= 0 && MASTER) { set(D_taws_taws_message, 0); set(D_sounds_taws_rus_phrase, 0); set(D_sounds_taws_eng_phrase, 0); }
+    else if (sound_counter <= 0 && MASTER) { last_phr = 0; set(D_taws_taws_message, 0); set(D_sounds_taws_rus_phrase, 0); set(D_sounds_taws_eng_phrase, 0); }
     sound_counter -= passed;
   } else if (mode == 0 || (mode == 4 && MASTER)) {
     set(D_taws_taws_message, 0); set(D_sounds_taws_rus_phrase, 0); set(D_sounds_taws_eng_phrase, 0);

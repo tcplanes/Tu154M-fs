@@ -349,6 +349,32 @@ static void air_flight_config(bool lists) {
   starter.s(0); if (!gAirGround) { gpu_on.s(0); park.s(0); } bus27_connect.s(1); groza1.s(1); groza2.s(1); wxr_mode.s(1);
   tks_state.s(1);
 }
+static bool gGuardArm = false;
+static double gGuardT = -1;
+static void load_guard(double dt) {
+  if (!gGuardArm || J.active) return;
+  if (gGuardT < 0) gGuardT = 0;
+  gGuardT += dt;
+  if (gGuardT > 60) { gGuardArm = false; return; }
+  static double last[3] = {-9, -9, -9};
+  static int n[3];
+  for (int i = 0; i < 3; i++) {
+    if (eng_running(i) || BURN[i].v() > 0 || efb_engine_cranking(i) || start_panel_cranking(i)) continue;
+    const bool open = MIX[i].v() > 0.05, crank = sim("sim/flightmodel2/engines/starter_is_running", i) > 0.5;
+    if (!open && !crank) continue;
+    if (gGuardT - last[i] < 1.0) continue;
+    last[i] = gGuardT;
+    if (open) { MIX[i].s(0); mix_close_k(i); }
+    if (crank) {
+      char c[200];
+      snprintf(c, sizeof c, "0 (>K:SET_STARTER%d_HELD) 0 (>K:STARTER%d_SET) 0 (>A:GENERAL ENG STARTER:%d, Bool)", i + 1, i + 1, i + 1);
+      plat::calc(c);
+    }
+    if (++n[i] <= 5 || n[i] % 10 == 0)
+      log("efb: load guard %.0f s: engine %d not running -%s%s (%d)", gGuardT, i + 1, open ? " stop lever closed" : "",
+          crank ? " starter released" : "", n[i]);
+  }
+}
 static void load_tick() {
   int def = gDefault;
   if (gAir < 0 && gClock < 0.25) {
@@ -396,6 +422,7 @@ static void load_tick() {
     if (guest()) return;
     if (!can_apply()) { toast(L(TX_ss_load_applied), L(TX_ss_load_skipped), GL_warn); return; }
     start_job(def, true);
+    if (def != ST_READY) gGuardArm = true;
     toast(L(TX_ss_load_applied), L(STATE_NAME[def]), GL_check);
   }
 }
@@ -488,6 +515,10 @@ static void update() {
                 sim("sim/flightmodel2/engines/starter_is_running", i), MIX[i].v(), N2[i].v());
       }
     }
+  }
+  {
+    double gdt = frame_dt();
+    if (gLoadDone && gdt > 0 && gdt < 0.5) load_guard(gdt);
   }
   if (gLoadDone && !J.active) return;
   double dt = frame_dt();

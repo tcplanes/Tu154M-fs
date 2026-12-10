@@ -1,2 +1,2 @@
 #pragma once
-#define T154_RELEASE_RC 33
+#define T154_RELEASE_RC 34

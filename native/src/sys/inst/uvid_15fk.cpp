@@ -3,25 +3,24 @@
 namespace t154 { namespace inst { namespace uvid_15fk {
 static const double err_tbl[] = {-1000, -1000, 5000, 5000, 9000, 9060, 13000, 13050, 17000, 17090, 20000, 20080, 23000, 23100,
   26000, 26120, 29000, 29140, 33000, 33120, 36000, 36160, 39000, 39185, 40000, 40270, 40000, 40270, 80000, 80870};
-static double left_MSL, right_MSL, uvid_alt, uvid_alt_act, vem_alt, vem_alt_act, msl;
+static double left_MSL, right_MSL, uvid_alt, uvid_alt_act, vem_alt, vem_alt_act, msl, pL = 101325, pR = 101325;
 static const SimRef sfL = XP("sim/operation/failures/rel_static"), sfR = XP("sim/operation/failures/rel_static2");
-void init() { left_MSL = right_MSL = uvid_alt = uvid_alt_act = vem_alt = vem_alt_act = msl = 0; }
+void init() { left_MSL = right_MSL = uvid_alt = uvid_alt_act = vem_alt = vem_alt_act = msl = 0; pL = pR = 101325; }
 void update() {
   double passed = dt();
   bool fl = sfL() == 6, fr = sfR() == 6;
   double p_s = G(D_svs_p_s_smoothed);
-  msl = 288 / 0.0065 * (1 - std::pow(p_s / 101325, 0.0065 * 28.96));
-  if (p_s < 22250) msl = 11000 + 28.96 * 216.6500 * std::log(22250 / p_s);
-  if (!fl) left_MSL = msl * 3.28084;
-  if (!fr) right_MSL = msl;
+  msl = ind_alt_ft(p_s, 101325) * 0.3048;
+  if (!fl) { left_MSL = msl * 3.28084; pL = p_s; }
+  if (!fr) { right_MSL = msl; pR = p_s; }
   bool p27 = G(D_elec_bus27_volt_left) > 13, p115 = G(D_elec_bus115_1_volt) > 110;
   bool p27r = G(D_elec_bus27_volt_right) > 13, p115r = G(D_elec_bus115_3_volt) > 110;
   bool sw_on = G(D_switchers_ovhd_uvid_on) == 1, vem_on = G(D_switchers_ovhd_vbe_1_on) == 1;
   double press_set = G(D_gauges_alt_uvid_pressure_knob);
-  if (p27 && p115 && sw_on && G(D_failures_uvid15_fail) == 0) uvid_alt = INTERP(err_tbl, left_MSL) + (press_set - 1013.25) * 27;
+  if (p27 && p115 && sw_on && G(D_failures_uvid15_fail) == 0) uvid_alt = ind_alt_ft(pL, press_set * 100) + alt_err_k() * (INTERP(err_tbl, left_MSL) - left_MSL);
   double tst = G(D_simc_vem72_btn);
   if (p27r && p115r && vem_on) {
-    vem_alt = right_MSL + (G(D_simc_vem72_press_knob) * 0.0393701 - 29.92) * 1000 * 0.3048 + (tst * 150);
+    vem_alt = ind_alt_ft(pR, G(D_simc_vem72_press_knob) * 133.322) * 0.3048 + (tst * 150);
     P(D_simc_vem72_lit, tst);
   } else P(D_simc_vem72_lit, 0);
   uvid_alt_act = uvid_alt_act + (uvid_alt - uvid_alt_act) * passed * 5;

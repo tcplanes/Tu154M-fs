@@ -77,7 +77,7 @@ static View *get(int kind, FsContext ctx) {
   if (!ctx) return nullptr;
   if (v.id <= 0) {
     if (v.failed) return nullptr;
-    unsigned w = kind == WXR ? 512 : 640, h = kind == WXR ? 256 : 640;
+    unsigned w = kind == WXR ? 512 : 640, h = kind == WXR ? 512 : 640;
     int id = (int)fsMapViewCreate(ctx, w, h, 0);
     if (id <= 0) { v.failed = true; t154::log("mapview: create %s failed (%d)", kind == WXR ? "wxr" : "terr", id); return nullptr; }
     v = View(); v.id = id;

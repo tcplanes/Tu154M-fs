@@ -253,4 +253,6 @@ static void update() {
 
 }}
 
+namespace t154 { bool start_panel_cranking(int i) { return i >= 0 && i < 3 && eu::starter_held(i); } }
+
 T154_SYSTEM(start_logic, 192, ::t154::start_logic::init, ::t154::start_logic::update)

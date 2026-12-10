@@ -106,6 +106,8 @@ static const EngIds kE[3] = {
      D_lights_engines_eng3_stp, D_simc_b2_stp_test_6, D_failures_stp_fail_3, 12.5, 78.2, 185}};
 static const D kN2[3] = {D_SC_engine_nk8_kvd1, D_SC_engine_nk8_kvd2, D_SC_engine_nk8_kvd3};
 static bool kpv_closed[3];
+static const double kVnaOut[3] = {73.9, 73.2, 73.5}, kVna0Out[3] = {90.8, 90.1, 89.4}, kVnaHyst = 0.8;
+static bool vna_out[3], vna0_out[3];
 static const char *const kFilter[3] = {"sim/operation/failures/rel_eng_lo0", "sim/operation/failures/rel_eng_lo1",
                                        "sim/operation/failures/rel_eng_lo2"};
 static const char *const kFire[3] = {"sim/operation/failures/rel_engfir0", "sim/operation/failures/rel_engfir1",
@@ -125,7 +127,8 @@ static void lamps_eng(int e) {
   const double rpm_gauge = get(kKvdGauge[e]);
   if (rpm_gauge >= kKpvClose[e]) kpv_closed[e] = true; else if (rpm_gauge < kKpvClose[e] - kKpvHyst) kpv_closed[e] = false;
   put(k.bypass, fmax2((RPM > k.byp_lo && !kpv_closed[e] ? 1 : 0) * lamps_brt, test_btn));
-  put(k.vna33, fmax2((RPM < 74 ? 1 : 0) * lamps_brt, test_btn));
+  if (RPM >= kVnaOut[e]) vna_out[e] = true; else if (RPM < kVnaOut[e] - kVnaHyst) vna_out[e] = false;
+  put(k.vna33, fmax2((vna_out[e] ? 0 : 1) * lamps_brt, test_btn));
 
   bool rev_flicker = false;
   if (e == 0) {
@@ -149,7 +152,8 @@ static void lamps_eng(int e) {
   const double fuel_p = get(k.fuel_press);
   put(k.fuel_p, fmax2((1 - fuel_p) * lamps_brt, test_btn));
   put(k.filter, fmax2(b2i(sim(kFilter[e]) == 6), test_btn));
-  put(k.vna0, fmax2((RPM < 91 ? 1 : 0) * lamps_brt, test_btn));
+  if (RPM >= kVna0Out[e]) vna0_out[e] = true; else if (RPM < kVna0Out[e] - kVnaHyst) vna0_out[e] = false;
+  put(k.vna0, fmax2((vna0_out[e] ? 0 : 1) * lamps_brt, test_btn));
   if (e == 0) put(D_lights_engines_eng1_reverse_doors, fmax2((rev_L > 0.7 ? 1 : 0) * lamps_brt, test_btn));
   if (e == 1) {
     const double man_at = get(D_failures_absu_at_blocked);

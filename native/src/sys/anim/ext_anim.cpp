@@ -87,15 +87,20 @@ static void update() {
   set(D_anim_elev_anim_L, get(D_controlls_elev_L_phys));
   set(D_anim_elev_anim_R, get(D_controlls_elev_R_phys));
 
-  const double wing_flx = (sim("sim/flightmodel2/wing/wing_tip_deflection_deg", 0) + 1.3) * 1;
-  const double tank_coef = 0.00005, ail_coef = 0.00003;
   const double IAS = sim("sim/flightmodel/position/indicated_airspeed");
+  const bool on_gnd = sim("sim/flightmodel/failures/onground_all") == 1;
+  const double spd_f = std::fmin(1.0, std::fmax(0.0, IAS / 150.0));
+  const double lift_g = on_gnd ? std::fmax(0.0, G_force) * spd_f * spd_f : G_force;
+  const double mass_f = std::fmin(1.3, std::fmax(0.6, sim("sim/flightmodel/weight/m_total") / 80000.0));
+  const double wing_flx = 1.5 * lift_g * mass_f;
+  const double tank_coef = 0.00005, ail_coef = 0.00003;
   const double left_flx = wing_flx - G_force * sim("sim/flightmodel/weight/m_fuel", 5) * tank_coef +
                           sim("sim/flightmodel/controls/wing3l_ail1def") * IAS * ail_coef;
   const double right_flx = wing_flx - G_force * sim("sim/flightmodel/weight/m_fuel", 4) * tank_coef +
                            sim("sim/flightmodel/controls/wing3r_ail1def") * IAS * ail_coef;
-  wing_flx_act_L = wing_flx_act_L + (left_flx - wing_flx_act_L) * passed * 10;
-  wing_flx_act_R = wing_flx_act_R + (right_flx - wing_flx_act_R) * passed * 10;
+  const double k_flx = std::fmin(1.0, passed * 5);
+  wing_flx_act_L = wing_flx_act_L + (std::fmax(-3.0, std::fmin(5.0, left_flx)) - wing_flx_act_L) * k_flx;
+  wing_flx_act_R = wing_flx_act_R + (std::fmax(-3.0, std::fmin(5.0, right_flx)) - wing_flx_act_R) * k_flx;
   set(D_anim_wing_flx_left, wing_flx_act_L);
   set(D_anim_wing_flx_right, wing_flx_act_R);
 

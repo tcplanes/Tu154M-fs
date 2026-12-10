@@ -63,7 +63,7 @@ enum { P2D_NL = sizeof(P2D_LAMP) / sizeof(P2D_LAMP[0]) };
 static D p2d_lamp[P2D_NL], p2d_roll_mode, p2d_pitch_mode;
 static double p2d_held_t = -1;
 
-static int l_cmd, l_arg, l_arg2;
+static int l_cmd, l_arg, l_arg2, l_ack;
 static SimH door[7];
 static D z[5], c1, c2, kitch, cabin, tk[6], slow_btn, smooth, pax_req, cargo_req, fuel_req, nofuel, tow, cax[4],
     gpu, chocks, lad1, lad2, svc[4], look, look_busy, shown, ipad, cab_l[3], vol, crew_vo,
@@ -402,7 +402,7 @@ static void init() {
 #if defined(_MSFS_WASM)
   fsCommBusRegister("T154N_KLN_SCR_IN", kln_scr_relay, nullptr);
 #endif
-  l_cmd = lvar_id("T154M_CMD"); l_arg = lvar_id("T154M_ARG"); l_arg2 = lvar_id("T154M_ARG2");
+  l_cmd = lvar_id("T154M_CMD"); l_arg = lvar_id("T154M_ARG"); l_arg2 = lvar_id("T154M_ARG2"); l_ack = lvar_id("T154M_ACK");
   l_scr = lvar_id("T154M_P2D_SCR"); l_hb = lvar_id("T154M_P2D_HB"); l_full = lvar_id("T154M_P2D_FULL");
   for (int i = 0; i < NST; i++) { ST_ID[i] = lvar_id(ST_N[i]); ST_LAST[i] = NAN; }
   char b[96];
@@ -449,6 +449,7 @@ static void update() {
     const double a = lvar_get(l_arg), b = lvar_get(l_arg2);
     if (!ovhd_cmd(c, a, b)) run(c, a, b);
     lvar_set(l_cmd, 0);
+    lvar_set(l_ack, std::fmod(lvar_get(l_ack) + 1, 1e6));
   }
   double t = now();
   if (p2d_held_t > 0 && t > p2d_held_t) {

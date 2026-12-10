@@ -85,8 +85,10 @@ static void upd(const Ids &I, St &s) {
         s.altitude_msl = s.altitude_mtr / 0.3048 - (d.press * 0.02952998 - 29.92) * 1000;
       } else {
         double t_avg = (288.15 - t - 273.15) / 2 * 11000 / std::fmax(11000, s.altitude_mtr) + t + 273.15;
-        s.altitude_mtr = 28.96 * t_avg * std::log(d.press * 100 / p_s);
-        s.altitude_msl = 28.96 * t_avg * std::log(101325 / p_s) * 3.28084;
+        const double ex_m = ind_alt_ft(p_amb(), d.press * 100) * 0.3048;
+        const double ex_msl = ex_m / 0.3048 - (d.press * 0.02952998 - 29.92) * 1000;
+        s.altitude_mtr = alt_mix(ex_m, 28.96 * t_avg * std::log(d.press * 100 / p_s));
+        s.altitude_msl = alt_mix(ex_msl, 28.96 * t_avg * std::log(101325 / p_s) * 3.28084);
       }
     }
     s.altitude_ft = s.altitude_mtr * 3.28084;

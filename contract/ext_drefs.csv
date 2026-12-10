@@ -92,6 +92,6 @@ tu154b2/custom/lights/white_light_left,,left wing-tip white tail light 0/1,-0.1.
 tu154b2/custom/lights/white_light_right,,right wing-tip white tail light 0/1,-0.1..0.5,hide,L:T154_lights_white_light_right,r,lites
 tu154b2/custom/sc/rev_eff_0,,engine 1 reverser buckets 0..1 (rev effective),0..1,rot,L:T154_sc_rev_eff_0,r,engines
 tu154b2/custom/sc/rev_eff_2,,engine 3 reverser buckets 0..1.7,0..1,rot,L:T154_sc_rev_eff_2,r,engines
-tu154b2/custom/anim/light_open_left,,landing lamp extension L (ext_lights.lua; = acf_gear_deploy[3]/[5]; 03/12 nose/wing lamps hung out on the ground with the GEAR fallback),0..1,rot,L:T154_anim_light_open_left,r,lamps
+tu154b2/custom/anim/light_open_left,,landing lamp extension L (ext_lights.lua; = acf_gear_deploy[3]/[5]),0..1,rot,L:T154_anim_light_open_left,r,lamps
 tu154b2/custom/anim/light_open_right,,landing lamp extension R (ext_lights.lua; = acf_gear_deploy[4]/[6]),0..1,rot,L:T154_anim_light_open_right,r,lamps
 tu154b2/custom/cabin/hidden,,passenger cabin hidden (EFB Settings > Cabin; port_cabin.js),0..1,hide,L:T154_cabin_hidden,r,cab_salon

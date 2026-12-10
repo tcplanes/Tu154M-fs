@@ -303,7 +303,7 @@ double eng_cont(EngCont &h, double raw, int i) {
     const double dt = h.tl < 0 ? 0 : std::fmin(0.5, std::fmax(0.0, t - h.tl));
     h.tl = t;
     const bool burning = COMB.get(i + 1) > 0.5;
-    const bool starting = burning || STARTER_ACT.get(i + 1) > 0.5 || ENGW[i].crank;
+    const bool starting = burning || ENGW[i].crank || start_panel_cranking(i);
     const char *nm = &h == &gN1C[i] ? "N1" : "N2";
     if (h.hold > 0) {
       h.hold = std::fmax(0.0, h.hold + (starting ? 0.6 : -4.0) * dt);

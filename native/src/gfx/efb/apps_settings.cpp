@@ -190,6 +190,7 @@ static void slider_set(int which, float v) {
     case 1: set_volume(clampf(v, 0, 1)); break;
     case 3: set_eng_vol(floor(clampf(v, 0, 1) * 20 + 0.5) / 20); break;
     case 4: set_env_vol(floor(clampf(v, 0, 1) * 20 + 0.5) / 20); break;
+    case 5: set_alt_scatter(floor(clampf(v, 0, 1) * 20 + 0.5) / 20); break;
     default: set(EDR("tu154b2/custom/sounds_voulme"), floor(clampf(v, 0, 1) * 20 + 0.5) * 50); break;
   }
 }
@@ -471,21 +472,28 @@ static float sec_cabin(float x, float y, float w) {
                  [](const Hit &, float, float) { cmd_once("t154/cabin_light_stndby"); });
   return y + 20;
 }
-static const char *const REAL_DR[6] = {"sim/custom/t154cfg/ear_effect", "sim/custom/t154cfg/slow_vario", "sim/custom/t154cfg/brake_heat",
-                                       "sim/custom/t154cfg/ppd_icing", "sim/custom/t154cfg/door_icing", "sim/custom/t154cfg/apu_heat_start"};
-static const char *const REAL_CMD[6] = {"t154cfg/ear_effect", "t154cfg/slow_vario", "t154cfg/brake_heat", "t154cfg/ppd_icing", "t154cfg/door_icing", "t154cfg/apu_start_heat"};
-static const int REAL_LAB[6] = {TX_cg_ear, TX_cg_vario, TX_cg_shake, TX_cg_altim, TX_cg_door_ice, TX_cg_airflow};
-static const int REAL_DESC[6] = {TX_se_ear_desc, TX_se_vario_desc, TX_se_shake_desc, TX_se_altim_desc, TX_se_door_desc, TX_se_airflow_desc};
+enum { N_REAL = 3, REAL_ALTIM = 1 };
+static const char *const REAL_DR[N_REAL] = {"sim/custom/t154cfg/slow_vario", "sim/custom/t154cfg/ppd_icing", "sim/custom/t154cfg/apu_heat_start"};
+static const char *const REAL_CMD[N_REAL] = {"t154cfg/slow_vario", "t154cfg/ppd_icing", "t154cfg/apu_start_heat"};
+static const int REAL_LAB[N_REAL] = {TX_cg_vario, TX_cg_altim, TX_cg_airflow};
+static const int REAL_DESC[N_REAL] = {TX_se_vario_desc, TX_se_altim_desc, TX_se_airflow_desc};
 static float sec_realism(float x, float y, float w) {
   y = sec_title(x, y, w, TX_se_realism, TX_se_realism_sub);
   set_list(O_FAIL, {TX_off, TX_low, TX_medium, TX_high});
   y = row_list(x, y, w, L(TX_cg_failures), L(TX_se_fail_desc), L(TX_se_fail_info), nullptr, O_FAIL, 4, cyc_get(EDR("tu154b2/custom/failures/failures_enabled")),
                [](int v) { cycle_to(EDR("tu154b2/custom/failures/failures_enabled"), "t154_efb/x/failures_cycle", v, 4); });
-  static D ids[6];
+  static D ids[N_REAL];
   static bool ok = false;
-  if (!ok) { for (int k = 0; k < 6; k++) ids[k] = efb::dr(REAL_DR[k]); ok = true; }
-  for (int k = 0; k < 6; k++)
+  if (!ok) { for (int k = 0; k < N_REAL; k++) ids[k] = efb::dr(REAL_DR[k]); ok = true; }
+  for (int k = 0; k < N_REAL; k++) {
     y = row_toggle(x, y, w, L((Tx)REAL_LAB[k]), L((Tx)REAL_DESC[k]), nullptr, get(ids[k]) != 0, [](const Hit &h, float, float) { cmd_once(REAL_CMD[h.a]); }, k);
+    if (k == REAL_ALTIM && get(ids[k]) != 0)
+      y = row_slider(x, y, w, T3("Разброс высотомеров", "Altimeter scatter", "Rozrzut wysokościomierzy"),
+                     T3("Насколько показания высотомеров расходятся между собой: 0 % — одинаковые, 100 % — полные погрешности приборов.",
+                        "How far the altimeters may disagree: 0 % = all the same, 100 % = full instrument errors.",
+                        "Jak bardzo wysokościomierze mogą się różnić: 0 % = jednakowo, 100 % = pełne błędy przyrządów."),
+                     (float)alt_scatter(), 5);
+  }
   return livery_save(x, y, w);
 }
 static float sec_ground(float x, float y, float w) {

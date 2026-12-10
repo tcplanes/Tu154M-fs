@@ -45,9 +45,10 @@ static void lamps() {
   const double test_btn = get(D_buttons_lamp_test_srd) * lmax((power27_R - 10) / 18.5, 0);
   const double test_btn_frnt = get(D_buttons_lamp_test_front);
   const double lamps_brt = lmax((lmax(power27_L, power27_R) - 10) / 18.5, 0);
-  const bool overheat = get(D_bleed_cold_tube1_t) > 55 || get(D_bleed_cold_tube2_t) > 55 ||
-                        get(D_bleed_cabin1_tube_t) > 55 || get(D_bleed_cabin2_tube_t) > 55 ||
-                        get(D_bleed_cockpit_tube_t) > 55;
+  const double kDuctHot = 80;
+  const bool overheat = get(D_bleed_cold_tube1_t) > kDuctHot || get(D_bleed_cold_tube2_t) > kDuctHot ||
+                        get(D_bleed_cabin1_tube_t) > kDuctHot || get(D_bleed_cabin2_tube_t) > kDuctHot ||
+                        get(D_bleed_cockpit_tube_t) > kDuctHot;
   put(D_lights_small_skv_overheat, lmax(bool2int(overheat) * lamps_brt, test_btn));
   put(D_lights_small_skv_overpress_left, lmax(0, test_btn));
   put(D_lights_small_skv_overpress_right, lmax(0, test_btn));

@@ -22,7 +22,7 @@ float W_R[48];
 
 struct Pref {
   int lang = 1; char wallpaper[64] = "wp6_solid.png"; int accent = 1, dark = 0, voice = 0, brt_auto = 0;
-  double callout = 1.0, brightness = 0.85, volume = 0.6, eng_vol = 1.0, env_vol = 1.0; int orient = 0; char simbrief[64] = ""; int loadscreen = 1;
+  double callout = 1.0, brightness = 0.85, volume = 0.6, eng_vol = 1.0, env_vol = 1.0, alt_scatter = 0.5; int orient = 0; char simbrief[64] = ""; int loadscreen = 1;
   char fltno[8] = ""; int tablet = 1; int autologin = 0;
   int cabin = 1;
 };
@@ -57,6 +57,7 @@ static void load_prefs() {
     else if (!strcmp(k, "volume")) P.volume = atof(v);
     else if (!strcmp(k, "eng_vol")) P.eng_vol = fmax(0, fmin(1, atof(v)));
     else if (!strcmp(k, "env_vol")) P.env_vol = fmax(0, fmin(1, atof(v)));
+    else if (!strcmp(k, "alt_scatter")) P.alt_scatter = fmax(0, fmin(1, atof(v)));
     else if (!strcmp(k, "orient")) P.orient = atoi(v);
     else if (!strcmp(k, "simbrief")) snprintf(P.simbrief, sizeof P.simbrief, "%s", v);
     else if (!strcmp(k, "loadscreen")) P.loadscreen = atoi(v);
@@ -72,9 +73,9 @@ static void save_prefs() {
   FILE *f = open_work("efb_win.txt", "w");
   if (!f) return;
   fprintf(f, "lang=%d\nwallpaper=%s\naccent=%d\ndark=%d\nvoice=%d\nbrt_auto=%d\ncallout=%g\nbrightness=%g\nvolume=%g\norient=%d\n"
-             "simbrief=%s\nloadscreen=%d\nfltno=%s\ntablet=%d\nautologin=%d\ncabin_v30=%d\neng_vol=%g\nenv_vol=%g\n",
+             "simbrief=%s\nloadscreen=%d\nfltno=%s\ntablet=%d\nautologin=%d\ncabin_v30=%d\neng_vol=%g\nenv_vol=%g\nalt_scatter=%g\n",
           P.lang, P.wallpaper, P.accent, P.dark, P.voice, P.brt_auto, P.callout, P.brightness, P.volume, P.orient, P.simbrief,
-          P.loadscreen, P.fltno, P.tablet, P.autologin, P.cabin, P.eng_vol, P.env_vol);
+          P.loadscreen, P.fltno, P.tablet, P.autologin, P.cabin, P.eng_vol, P.env_vol, P.alt_scatter);
   fprintf(f, "co_off=%s\n", snd::callouts::save());
   fclose(f);
 }
@@ -101,6 +102,8 @@ double eng_vol() { return P.eng_vol; }
 void set_eng_vol(double v) { prefv(P.eng_vol, fmax(0, fmin(1, v))); }
 double env_vol() { return P.env_vol; }
 void set_env_vol(double v) { prefv(P.env_vol, fmax(0, fmin(1, v))); }
+double alt_scatter() { return P.alt_scatter; }
+void set_alt_scatter(double v) { prefv(P.alt_scatter, fmax(0, fmin(1, v))); }
 
 struct MixPt { double x, y; };
 static double mix_curve(const MixPt *p, int n, double x) {
@@ -430,4 +433,5 @@ static void update() {
 T154_SYSTEM(efb_win, 280, init, update)
 
 }
+double alt_scatter_pref() { return efb::alt_scatter(); }
 }

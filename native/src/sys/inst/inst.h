@@ -4,6 +4,7 @@
 #include <cstdint>
 
 namespace t154 {
+double alt_scatter_pref();
 namespace inst {
 
 inline double G(D id) { return get(id); }
@@ -75,6 +76,14 @@ inline double ind_alt_ft(double p_static_pa, double p_set_pa) {
   if (!(p_static_pa > 0) || !(p_set_pa > 0)) return 0;
   return 145442.16 * (1 - std::pow(p_static_pa / p_set_pa, 0.190263));
 }
+
+inline double std_alt_m(double p_pa) {
+  if (!(p_pa > 0)) return 0;
+  if (p_pa >= 22632.06) return 44330.77 * (1 - std::pow(p_pa / 101325, 0.190263));
+  return 11000 + 6341.62 * std::log(22632.06 / p_pa);
+}
+inline double alt_err_k() { return G(D_simc_t154cfg_ppd_icing) == 1 ? alt_scatter_pref() : 0; }
+inline double alt_mix(double exact, double with_err) { return exact + alt_err_k() * (with_err - exact); }
 
 inline double lmod(double a, double b) { return a - std::floor(a / b) * b; }
 

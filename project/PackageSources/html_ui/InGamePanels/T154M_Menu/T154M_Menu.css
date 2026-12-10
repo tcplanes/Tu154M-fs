@@ -321,3 +321,11 @@ body.desk ingamepanel-t154m { width: 100%; height: 100%; }
 
 .p2d-kln .kkb { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; pointer-events: none; }
 .p2d-kln .hs.kon { outline: 2px solid #7fd36b; outline-offset: -2px; border-radius: 3px; }
+
+.t-close { position: absolute; right: 4px; top: 4px; z-index: 6; width: 22px; height: 22px; padding: 0; display: flex; align-items: center;
+  justify-content: center; background: rgba(13, 17, 23, 0.85); border: 1px solid var(--line); border-radius: 6px; color: var(--tx2); cursor: pointer; }
+.t-close:hover { color: #fff; border-color: #d9534f; background: rgba(160, 40, 36, 0.9); }
+.t-close svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.t-kpis { margin-right: 28px; }
+@font-face { font-family: "T154Inter"; src: url("./Inter-SemiBold.ttf"); }
+.chk, .chk button, .chk div, .chk span { font-family: "T154Inter", "Roboto", sans-serif; }

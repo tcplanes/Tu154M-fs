@@ -129,6 +129,7 @@ static void logic() {
         source_L = 0; source_R = 0;
         bus_volt_L = 0; bus_volt_R = 0; apu_volt = 0;
         bat_src_all();
+        setf(D_elec_bat_amp_1, 0); setf(D_elec_bat_amp_2, 0); setf(D_elec_bat_amp_3, 0); setf(D_elec_bat_amp_4, 0);
       }
     } else if (g1 == 0 && g2 == 0 && g3 == 0 && gdefl < 0.05) {
       source_L = 3; source_R = 3;
@@ -136,7 +137,7 @@ static void logic() {
         bus_volt_L = (bv3 * bw3 + bv4 * bw4) / (bw3 + bw4);
         bus_volt_R = bus_volt_L;
         setf(D_elec_bat_amp_3, (bus_amp_L + bus_amp_R) * bw3 / (bw3 + bw4));
-        setf(D_elec_bat_amp_4, (bus_amp_L + bus_amp_R) * bw4 / (bw2 + bw4));
+        setf(D_elec_bat_amp_4, (bus_amp_L + bus_amp_R) * bw4 / (bw3 + bw4));
       } else {
         bus_volt_L = 0; bus_volt_R = 0;
         setf(D_elec_bat_amp_3, 0); setf(D_elec_bat_amp_4, 0);
@@ -156,7 +157,7 @@ static void logic() {
         bus_volt_L = (bv3 * bw3 + bv4 * bw4) / (bw3 + bw4);
         bus_volt_R = bus_volt_L;
         setf(D_elec_bat_amp_3, (bus_amp_L + bus_amp_R) * bw3 / (bw3 + bw4));
-        setf(D_elec_bat_amp_4, (bus_amp_L + bus_amp_R) * bw4 / (bw2 + bw4));
+        setf(D_elec_bat_amp_4, (bus_amp_L + bus_amp_R) * bw4 / (bw3 + bw4));
       } else {
         bus_volt_L = 0; bus_volt_R = 0;
         setf(D_elec_vu1_amp, 0); setf(D_elec_vu2_amp, 0); setf(D_elec_vu_res_amp, 0);
@@ -213,6 +214,7 @@ static void logic() {
         source_L = 0; source_R = 0;
         bus_volt_L = 0; bus_volt_R = 0; apu_volt = 0;
         bat_src_all();
+        setf(D_elec_bat_amp_1, 0); setf(D_elec_bat_amp_2, 0); setf(D_elec_bat_amp_3, 0); setf(D_elec_bat_amp_4, 0);
       }
     }
   } else {

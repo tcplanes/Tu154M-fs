@@ -50,6 +50,16 @@ double turn_delta(double cin, double cout, const Item *it) {
   if (td == 'L' && d > 20) d -= 360; else if (td == 'R' && d < -20) d += 360;
   return d;
 }
+double cf_reversal_delta(double d, const Item *it, double lat, double lon) {
+  if (!it || it->tdir || std::fabs(d) < 120) return d;
+  double ct = cf_true(it);
+  if (isnil(ct)) return d;
+  double px, py; to_xy(it->w.lat, it->w.lon, lat, lon, &px, &py);
+  double xr = px * std::cos(ct * D2R) - py * std::sin(ct * D2R);
+  if (std::fabs(xr) < 0.3) return d;
+  if (xr > 0 && d < 0) d += 360; else if (xr < 0 && d > 0) d -= 360;
+  return d;
+}
 void turn_rollout(double lat, double lon, double trk, double tgt, int d, double gs, double bank, double wtas, double wdir, double wspd, double *olat, double *olon) {
   double tas = std::fmax(nz(gs), 100), wx = 0, wy = 0;
   if (wspd >= 3 && wtas > 100) {
@@ -74,7 +84,7 @@ const char *cf_entry(const Item *it, double lat, double lon, double trk, double 
   double ct = cf_true(it);
   *dout = 0;
   if (isnil(ct)) return nullptr;
-  double d = turn_delta(trk, ct, it);
+  double d = cf_reversal_delta(turn_delta(trk, ct, it), it, lat, lon);
   *dout = d;
   if (std::fabs(d) <= 30) return "INTERCEPT";
   const Wpt &Fx = it->w;

@@ -8,7 +8,7 @@ void update() {
   bool MASTER = G(D_tu154b2_crew_ismaster) != 1;
   double passed = dt();
   double w = clampv((ias() - 30) / 30, 0, 1);
-  slip_act = slip_act + (slip() * w - slip_act) * passed * 0.8;
+  slip_act = slip_act + (-slip() * w - slip_act) * passed * 0.8;
   slip_act = clampv(slip_act, -7, 7);
   if (MASTER) P(D_gauges_misc_slip_rate_ind, slip_act);
   bool power = G(D_elec_bus27_volt_left) > 13 && G(D_switchers_ovhd_eup_on) == 1 && fail() < 6;

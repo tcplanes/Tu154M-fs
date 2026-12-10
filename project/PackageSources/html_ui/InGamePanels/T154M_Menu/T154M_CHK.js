@@ -29,7 +29,7 @@
   const pkgDir = () => {
     const ui = document.querySelector("ingame-ui");
     const native = ui && /T154N/.test(ui.getAttribute("panel-id") || "");
-    return "/Pages/VCockpit/Instruments/" + (native ? "TU154N" : "TU154M") + "/SASL/xp/Aircraft/tu154m/plugins/sasl/data/modules/Custom%20Module/panels_2d/";
+    return native ? "/TU154N/c/panels_2d/" : "/Pages/VCockpit/Instruments/TU154M/SASL/xp/Aircraft/tu154m/plugins/sasl/data/modules/Custom%20Module/panels_2d/";
   };
   const TEX = ["checklist_tex_RUS.png", "checklist_tex.png", "checklist_tex_PL.png"];
   const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };

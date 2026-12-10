@@ -708,7 +708,7 @@ void lnav_update(double dt) {
         const Item &N = IT(j);
         if (N.arc.has) cout = norm360(gc_brg(N.arc.c.lat, N.arc.c.lon, B.lat, B.lon) + (N.arc.dir == 'L' ? -90 : 90));
         else { double ct = cf_true(&N); cout = has(ct) ? ct : gc_brg(B.lat, B.lon, N.w.lat, N.w.lon); }
-        dsg = turn_delta(cin, cout, &N);
+        dsg = cf_reversal_delta(turn_delta(cin, cout, &N), &N, B.lat, B.lon);
         double dch = std::fabs(dsg);
         if (dch > 1) { double ru; flyby_geom_wind(dch, cin, cout, gs, BANK, len - LN.in_lead, gc_dist(B.lat, B.lon, N.w.lat, N.w.lon), &lead, &tr, &big, &ru); }
       }

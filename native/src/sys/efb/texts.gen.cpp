@@ -471,7 +471,7 @@ const char *const kTx[TX_COUNT][3] = {
   {"Массы", "Weights", "Masy"},
   {"САМОЛЁТ", "AIRCRAFT", "SAMOLOT"},
   {"Реалистичная работа регулятора расхода воздуха кондиционирования.", "Realistic air conditioning flow regulator.", "Realistyczna praca regulatora przepływu powietrza klimatyzacji."},
-  {"Погрешности и запаздывание высотомеров.", "Altimeter errors and lag.", "Błędy i opóźnienie wysokościomierzy."},
+  {"Погрешности и запаздывание высотомеров. Выкл.: все высотомеры показывают одинаково.", "Altimeter errors and lag. Off: all altimeters show the same altitude.", "Błędy i opóźnienie wysokościomierzy. Wył.: wszystkie wysokościomierze wskazują tak samo."},
   {"Дополнительная антенна на фюзеляже.", "Additional antenna on the fuselage.", "Dodatkowa antena na kadłubie."},
   {"Предлагать самоходный трап у передней двери.", "Offer the self-propelled stairs at the front door.", "Proponuj schody samojezdne przy przednich drzwiach."},
   {"Авионика", "Avionics", "Awionika"},

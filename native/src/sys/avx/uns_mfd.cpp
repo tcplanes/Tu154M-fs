@@ -257,20 +257,38 @@ static void route_legs() {
       for (int i = 0; i <= n; i++) { double la, lo; gc_dest(T.c.lat, T.c.lon, norm360(T.b1 + T.d * T.sweep * i / n), T.r, &la, &lo); cadd(la, lo); }
       entry_la = cp[0]; entry_lo = cp[1];
       exit = LN.in_lead;
+    } else if (M.curves && fr_k && k == fr_k && LN.dto_dir && LN.dto_big && !dto_in) {
+      const Item *ni = nk ? &IT(nk) : nullptr;
+      double tgt = ni && has(ncf) ? ncf : (ni ? gc_brg(POS.lat, POS.lon, ni->w.lat, ni->w.lon) : POS.trk);
+      int dir = LN.dto_dir == 'R' ? 1 : -1;
+      double sw = dir > 0 ? norm360(tgt - POS.trk) : norm360(POS.trk - tgt);
+      double r0 = turn_radius(std::fmax(POS.gs, 150), MAP_BANK), cla, clo;
+      gc_dest(POS.lat, POS.lon, norm360(POS.trk + dir * 90), r0, &cla, &clo);
+      double b0 = norm360(POS.trk - dir * 90);
+      int n = (int)std::fmax(4, std::floor(sw / 6));
+      for (int i = 0; i <= n; i++) { double la, lo; gc_dest(cla, clo, norm360(b0 + dir * sw * i / n), r0, &la, &lo); cadd(la, lo); }
+      entry_la = POS.lat; entry_lo = POS.lon;
     } else if (M.curves && (prev_k || dto_in) && nk && !it.hold.has && !it.has_cond && !it.arc.has && !IT(nk).arc.has && !is_rwy && !to_dest) {
       double Ala = dto_in ? LN.fr_pt.lat : IT(prev_k).w.lat, Alo = dto_in ? LN.fr_pt.lon : IT(prev_k).w.lon;
       const Wpt &Cw = IT(nk).w;
       double cft = cf_true(&it);
       double cin = (!dto_in && has(cft)) ? cft : norm360(gc_brg(B.lat, B.lon, Ala, Alo) + 180);
       double cout = has(ncf) ? ncf : gc_brg(B.lat, B.lon, Cw.lat, Cw.lon);
-      double d = turn_delta(cin, cout, &IT(nk));
+      double d = cf_reversal_delta(turn_delta(cin, cout, &IT(nk)), &IT(nk), B.lat, B.lon);
       int dir = d > 0 ? 1 : -1;
       double len_in = gc_dist(Ala, Alo, B.lat, B.lon), len_out = gc_dist(B.lat, B.lon, Cw.lat, Cw.lon);
       double gs = pred_gs(k, it, ti);
       if (std::fabs(d) > 1 && !it.ovfly) {
         double lead, r, Ru; bool big;
         flyby_geom_wind(std::fabs(d), cin, cout, gs, MAP_BANK, len_in - (dto_in ? 0 : prev_exit), len_out, &lead, &r, &big, &Ru);
-        if (!big) {
+        if (big) {
+          double r0 = turn_radius(std::fmax(gs, 150), MAP_BANK), cla, clo;
+          gc_dest(B.lat, B.lon, norm360(cin + dir * 90), r0, &cla, &clo);
+          double b0 = norm360(cin - dir * 90);
+          int n = (int)std::fmax(6, std::floor(std::fabs(d) / 6));
+          for (int i = 0; i <= n; i++) { double la, lo; gc_dest(cla, clo, norm360(b0 + dir * std::fabs(d) * i / n), r0, &la, &lo); cadd(la, lo); }
+          entry_la = B.lat; entry_lo = B.lon;
+        } else {
           double t1la, t1lo, cla, clo; gc_dest(B.lat, B.lon, norm360(cin + 180), lead, &t1la, &t1lo);
           gc_dest(t1la, t1lo, norm360(cin + dir * 90), r, &cla, &clo);
           double b0 = norm360(cin - dir * 90);

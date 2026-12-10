@@ -190,8 +190,8 @@ static void draw() {
     if (img > 0) {
       g::clip(TX0, TY0, TX1 - TX0, TY1 - TY0);
       static const float H[8][2] = {{3, 0}, {-3, 0}, {0, 3}, {0, -3}, {2, 2}, {-2, 2}, {2, -2}, {-2, -2}};
-      for (const auto &o : H) mapview::draw(img, OX + o[0], OY + Re / 2 + o[1], 2 * Re, Re, 0, g::rgba(1, 1, 1, 0.16f));
-      mapview::draw(img, OX, OY + Re / 2, 2 * Re, Re, 0, g::rgba(0.92f, 0.96f, 0.92f, 0.85f));
+      for (const auto &o : H) mapview::draw(img, OX + o[0], OY + o[1], 2 * Re, 2 * Re, 0, g::rgba(1, 1, 1, 0.16f));
+      mapview::draw(img, OX, OY, 2 * Re, 2 * Re, 0, g::rgba(0.92f, 0.96f, 0.92f, 0.85f));
       g::unclip();
     }
   }

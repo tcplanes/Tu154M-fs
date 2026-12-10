@@ -12,6 +12,7 @@
   <script type="text/javascript" src="/JS/simvar.js"></script>
   <script type="text/javascript" src="/JS/Services/ToolBarPanels.js"></script>
   <script type="text/javascript" src="/JS/Services/CommBus.js"></script>
+  <link rel="import" href="/templates/NewPushButton/NewPushButton.html"/>
   <link rel="import" href="/templates/ingameUi/ingameUi.html"/>
   <link rel="import" href="/templates/ingameUiHeader/ingameUiHeader.html"/>
   <link rel="stylesheet" href="./T154M_Menu.css"/>
@@ -50,6 +51,7 @@
     <button data-tab="set"><i><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></i><span>Settings</span></button>
     <button data-tab="info"><i><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.5v.5"/></svg></i><span>Info</span></button>
   </nav>
+  <button class="t-close" id="t_close" title="Close the menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="hdr-tog" id="hdr_tog" title="Hide / show the menu header"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
   <main class="t-body">
     <div id="offline" class="t-offline hidden">The Tu-154M module is not running. Load the Tu-154M to use this menu.</div>

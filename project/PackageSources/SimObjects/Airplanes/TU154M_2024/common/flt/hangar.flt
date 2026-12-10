@@ -13,6 +13,5 @@ WingLights = False
 Battery[Battery1] = Switch:True #Capacity:2000
 Battery[Battery2] = Switch:True #Capacity:2000
 
-MSFS 2024 SDK start-state requirements (spawn pilot / walkaround): on the ground
 [SimVars.0]
 SimOnGround = True

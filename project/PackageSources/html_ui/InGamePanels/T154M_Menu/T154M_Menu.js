@@ -9,15 +9,15 @@
   const B = {
     get(n) { try { return Number(SimVar.GetSimVarValue("L:" + n, "number")) || 0; } catch (e) { return 0; } },
     set(n, v) { try { return SimVar.SetSimVarValue("L:" + n, "number", v); } catch (e) { return null; } },
-    queue: [], busy: false, sent: 0,
+    queue: [], busy: false, sent: 0, ack: 0,
     cmd(code, arg, arg2, msg) { this.queue.push([code, arg || 0, arg2 || 0, msg]); this.pump(); },
     pump() {
       if (this.busy) {
-        if (this.get("T154M_CMD") === 0 || Date.now() - this.sent > 1500) this.busy = false; else return;
+        if (this.get("T154M_ACK") !== this.ack || Date.now() - this.sent > 3000) this.busy = false; else return;
       }
       const c = this.queue.shift();
       if (!c) return;
-      this.busy = true; this.sent = Date.now();
+      this.busy = true; this.sent = Date.now(); this.ack = this.get("T154M_ACK");
       this.set("T154M_ARG", c[1]); this.set("T154M_ARG2", c[2]); this.set("T154M_CMD", c[0]);
       if (c[3]) toast(c[3]);
       setTimeout(() => refresh(), 120);
@@ -111,11 +111,8 @@
     ["Cabin main lights", "", "ST_CABIN_LIGHT_0", C.CABIN_LIGHT, 0], ["Cabin side lights", "", "ST_CABIN_LIGHT_1", C.CABIN_LIGHT, 1],
     ["Cabin standby lights", "", "ST_CABIN_LIGHT_2", C.CABIN_LIGHT, 2]];
   const SNDOPTS = [["Crew callouts and checklists", "voice of the crew", "ST_CREW_VO", C.CREW_VO, 0]];
-  const REALOPTS = [["Stuffed ear effect", "sounds get muffled when the altitude changes quickly", "ST_REAL_0", C.REALISM, 0],
-    ["Variometer with delay", "the vertical speed indicators lag like the real ones", "ST_REAL_1", C.REALISM, 1],
-    ["Camera shake", "shaking on taxi, take-off roll and in turbulence", "ST_REAL_2", C.REALISM, 2],
-    ["Realistic altimeters", "altimeter errors and lag", "ST_REAL_3", C.REALISM, 3],
-    ["Doors icing", "doors can freeze after standing in the frost", "ST_REAL_4", C.REALISM, 4],
+  const REALOPTS = [["Variometer with delay", "the vertical speed indicators lag like the real ones", "ST_REAL_1", C.REALISM, 1],
+    ["Realistic altimeters", "altimeter errors and lag; off: all altimeters show the same altitude (scatter: tablet Settings)", "ST_REAL_3", C.REALISM, 3],
     ["Realistic airflow regulator", "air conditioning flow regulator", "ST_REAL_5", C.REALISM, 5]];
   const GNDOPTS = [["Self-propelled stairs", "offered at the front door", "ST_AUTOLADDER", C.AUTOLADDER, 0],
     ["Antenna", "additional antenna on the fuselage", "ST_ANTENNA", C.ANTENNA, 0]];
@@ -200,6 +197,17 @@
     if (window.T154M_P2D) window.T154M_P2D.build(B, C);
     ACCENTS.forEach((c, k) => { const b = el("button"); b.style.background = c; b.onclick = () => { P.accent = k; savePrefs(); applyAccent(); }; $("accents").appendChild(b); });
 
+    try { if (typeof RegisterToolBarListener === "function" && !window.__t154tb) window.__t154tb = RegisterToolBarListener(); } catch (e) { }
+    $("t_close").onclick = () => {
+      const ui = document.querySelector("ingame-ui"), id = ui ? ui.getAttribute("panel-id") : "";
+      try { if (ui && typeof ui.closePanel === "function") { ui.closePanel(); return; } } catch (e) { }
+      try {
+        if (typeof RegisterToolBarListener === "function") {
+          if (!window.__t154tb) window.__t154tb = RegisterToolBarListener();
+          window.__t154tb.setButtonChildActive(id, false);
+        }
+      } catch (e) { }
+    };
     $("hdr_tog").onclick = () => { P.hdr = P.hdr ? 0 : 1; savePrefs(); applyHdr(); render(); };
     segPick("tabs", "data-tab", (t) => { P.tab = t; savePrefs(); showTab(); render(); });
     segPick("presets", "data-preset", (k) => B.cmd(C.PRESET, +k, 0, ["Empty", "25 %", "50 %", "75 %", "100 %"][k] + " load planned"));

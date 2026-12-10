@@ -90,6 +90,8 @@ double eng_vol();
 void set_eng_vol(double v);
 double env_vol();
 void set_env_vol(double v);
+double alt_scatter();
+void set_alt_scatter(double v);
 bool loadscreen();
 void set_loadscreen(bool on);
 bool cabin_shown();

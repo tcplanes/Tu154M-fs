@@ -41,7 +41,7 @@ static void picture(const avx::RadarScreen &R) {
   float a = (float)std::fmin(1, R.mode_timer / 2) * (float)(0.3 + 0.7 * R.contrast);
   for (int i = 0; i < 203; i++) {
     float glow = 1 - 0.86f * (float)std::fmin(1.0, R.mask_arr[i] / 0.2);
-    mapview::draw_wedge(img, PX, PY + Rr / 2, 2 * Rr, Rr, PX, PY, Rr + 2, (float)(-11.5 + i), 1.25f, g::rgba(0.66f, 1, 0.8f, a * glow));
+    mapview::draw_wedge(img, PX, PY, 2 * Rr, 2 * Rr, PX, PY, Rr + 2, (float)(-11.5 + i), 1.25f, g::rgba(0.66f, 1, 0.8f, a * glow));
   }
 }
 

@@ -56,7 +56,8 @@ void update() {
   bool MASTER = G(D_tu154b2_crew_ismaster) != 1;
   double passed = dt();
   double ps = p_stat();
-  static_pressure = passed / (T_stat + passed) * ps + static_pressure * T_stat / (T_stat + passed);
+  const double Ts = G(D_simc_t154cfg_ppd_icing) == 1 ? T_stat : 0;
+  static_pressure = passed / (Ts + passed) * ps + static_pressure * Ts / (Ts + passed);
   double tm = G(kMachEff);
   double p_dyn = ps * std::pow(1 + (1.4 - 1) / 2 * std::pow(tm, 2), 1.4 / (1.4 - 1));
   dynamic_pressure = passed / (T_m + passed) * p_dyn + dynamic_pressure * T_m / (T_m + passed);
@@ -64,11 +65,11 @@ void update() {
   bool sfl = sf_L() == 6, sfr = sf_R() == 6;
   if (!sfl) p_s_L = static_pressure;
   if (!sfr) p_s_R = static_pressure;
-  left_MSL = 288 / 0.0065 * (1 - std::pow(p_s_L / 101325, 0.0065 * 28.96));
-  right_MSL = 288 / 0.0065 * (1 - std::pow(p_s_R / 101325, 0.0065 * 28.96));
+  left_MSL = std_alt_m(p_s_L);
+  right_MSL = std_alt_m(p_s_R);
   double temp_L = 288 - left_MSL * 6.5 / 1000, temp_R = 288 - right_MSL * 6.5 / 1000;
-  if (p_s_L < 22250) { left_MSL = 11000 + 28.96 * 216.6500 * std::log(22250 / p_s_L); temp_L = 216.65; }
-  if (p_s_R < 22250) { right_MSL = 11000 + 28.96 * 216.6500 * std::log(22250 / p_s_R); temp_R = 216.65; }
+  if (p_s_L < 22250) temp_L = 216.65;
+  if (p_s_R < 22250) temp_R = 216.65;
   double aL = INTERP(err_tbl_kus, ias_L() * 1.852), aR = INTERP(err_tbl_us, ias_R() * 1.852);
   double qL = std::pow(aL / 3.6, 2) * 1.225 / 2, qR = std::pow(aR / 3.6, 2) * 1.225 / 2;
   double tas_L = std::sqrt(9.81 * 29.27 * temp_L * 2 * 1.4 / (1.4 - 1) * (std::pow(std::fmax(0, qL) / p_s_L + 1, (1.4 - 1) / 1.4) - 1)) * 3.6;
@@ -93,11 +94,15 @@ void update() {
     var30_R_act = passed / (T + passed) * var_R + var30_R_act * T / (T + passed);
     var30_cab_act = var30_cab_act + (INTERP(var30_tbl, vvi_cab() * 0.00508) - var30_cab_act) * passed * 0.08;
   }
-  double cpt = INTERP(err_tbl, left_MSL) + (G(D_gauges_alt_vd15_pressure_left) * 0.0393701 - 29.92) * 1000 * 0.3048;
+  const double stdL = ind_alt_ft(p_s_L, 101325) * 0.3048, stdR = ind_alt_ft(p_s_R, 101325) * 0.3048;
+  auto vd15 = [&](double p_s, double std_m, D set_mmhg) {
+    return ind_alt_ft(p_s, G(set_mmhg) * 133.322) * 0.3048 + alt_err_k() * (INTERP(err_tbl, std_m) - std_m);
+  };
+  double cpt = vd15(p_s_L, stdL, D_gauges_alt_vd15_pressure_left);
   needle_pos(cptA, cpt, passed, cptV, k_spr1, k_dmp1, k_v1, 1);
-  double cop = INTERP(err_tbl, right_MSL) + (G(D_gauges_alt_vd15_pressure_right) * 0.0393701 - 29.92) * 1000 * 0.3048;
+  double cop = vd15(p_s_R, stdR, D_gauges_alt_vd15_pressure_right);
   needle_pos(copA, cop, passed, copV, k_spr1, k_dmp1, k_v1, 1);
-  double eng = INTERP(err_tbl, right_MSL) + (G(D_gauges_alt_vd15_pressure_eng) * 0.0393701 - 29.92) * 1000 * 0.3048;
+  double eng = vd15(p_s_R, stdR, D_gauges_alt_vd15_pressure_eng);
   needle_pos(engA, eng, passed, engV, k_spr1, k_dmp1, k_v1, 1);
   double cab = clampv(cab_alt_ft() * 0.3048 * 0.001, -0.45, 5.05);
   double pd = clampv(cab_dp() * 0.0778, -0.03, 0.95);

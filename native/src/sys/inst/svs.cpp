@@ -37,7 +37,7 @@ void update() {
   bool pitot_fail = rel_pitot() == 6;
   bool static_fail = static_fail_L() == 6 || stat_ice() > 0.6;
   if (!static_fail && G(D_anim_sensors_caps) < 1)
-    p_static = G(D_svs_p_s_smoothed) - INTERP(p_err_tbl, static_pressure_LP) * (-0.02727 * std::fmin(t_sens, 30) + 1.682);
+    p_static = G(D_svs_p_s_smoothed) - alt_err_k() * INTERP(p_err_tbl, static_pressure_LP) * (-0.02727 * std::fmin(t_sens, 30) + 1.682);
   if (G(D_anim_sensors_caps) < 1 && !pitot_fail) {
     p_q = G(D_svs_p_q_smoothed);
     p_d = std::fmax(0, p_q - p_static) * (1 - ppd_ice());
@@ -50,8 +50,8 @@ void update() {
       double T_stat = (273 + T_le * (1 - b2i(test))) / (1 + std::pow(mach, 2) * (1.4 - 1) / 2);
       double t_avg = (288.15 - T_stat) / 2 * 11000 / std::fmax(11000, altitude) + T_stat;
       if (G(D_simc_t154cfg_ppd_icing) == 1) {
-        altitude = 28.96 * t_avg * std::log(101325 / p_static);
-        altitude_rel = 28.96 * t_avg * std::log(p_set * 133.322 / p_static);
+        altitude = alt_mix(press_alt() * 0.3048, 28.96 * t_avg * std::log(101325 / p_static));
+        altitude_rel = alt_mix(ind_alt_ft(p_amb(), p_set * 133.322) * 0.3048, 28.96 * t_avg * std::log(p_set * 133.322 / p_static));
       } else {
         if (G(D_simc_b2_kontur_90th) == 0) qnh_set.put(p_set * 0.0393701);
         altitude = press_alt() * 0.3048;

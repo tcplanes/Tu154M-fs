@@ -36,6 +36,16 @@ size_t g_fsize = 0;
 const char *PRE[] = {"./", "", "/", ".\\", "\\"};
 const int NPRE = 5;
 const char *BASE = "html_ui/Pages/VCockpit/Instruments/" T154_INSTR_DIR "/SASL/";
+const char *SBASE = "html_ui/" T154_INSTR_DIR "/";
+std::string short_rel(const std::string &r) {
+  static const char *const CM = "xp/Aircraft/tu154m/plugins/sasl/data/modules/Custom Module/", *const XP = "xp/Aircraft/tu154m/";
+  if (r.compare(0, strlen(CM), CM) == 0) return "c/" + r.substr(strlen(CM));
+  if (r.compare(0, strlen(XP), XP) == 0) return "x/" + r.substr(strlen(XP));
+  return r;
+}
+std::string try_path(int k, const std::string &rel) {
+  return k < NPRE ? std::string(PRE[k]) + SBASE + short_rel(rel) : std::string(PRE[k - NPRE]) + BASE + rel;
+}
 inline unsigned tok_of(void *ud) { return (unsigned)(uintptr_t)ud; }
 #ifdef T154_MSFS2020
 void f_close() { g_fh = 0; }
@@ -72,8 +82,8 @@ bool f_step() {
   if (g_fq.empty()) return false;
   switch (g_fph) {
   case F_IDLE: {
-    if (g_ftry >= NPRE) { f_done(false); return true; }
-    std::string p = std::string(PRE[g_ftry]) + BASE + g_fq.front().rel;
+    if (g_ftry >= 2 * NPRE) { f_done(false); return true; }
+    std::string p = try_path(g_ftry, g_fq.front().rel);
     g_ftok++;
 #ifdef T154_MSFS2020
     FILE *f = fopen(p.c_str(), "rb");
