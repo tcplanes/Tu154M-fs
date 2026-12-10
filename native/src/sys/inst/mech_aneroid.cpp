@@ -57,7 +57,8 @@ void update() {
   double passed = dt();
   double ps = p_stat();
   const double Ts = G(D_simc_t154cfg_ppd_icing) == 1 ? T_stat : 0;
-  static_pressure = passed / (Ts + passed) * ps + static_pressure * Ts / (Ts + passed);
+  if (Ts <= 0 || !std::isfinite(static_pressure)) static_pressure = ps;
+  else if (passed > 0) static_pressure = passed / (Ts + passed) * ps + static_pressure * Ts / (Ts + passed);
   double tm = G(kMachEff);
   double p_dyn = ps * std::pow(1 + (1.4 - 1) / 2 * std::pow(tm, 2), 1.4 / (1.4 - 1));
   dynamic_pressure = passed / (T_m + passed) * p_dyn + dynamic_pressure * T_m / (T_m + passed);
