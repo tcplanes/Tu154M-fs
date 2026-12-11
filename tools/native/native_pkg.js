@@ -130,6 +130,8 @@ const files = [];
   }
 })(out);
 files.sort((a, b) => a.path.localeCompare(b.path));
+{ const MAXREL = 110, longp = files.filter(f => f.path.length > MAXREL);
+  if (longp.length) { console.error(`paths over ${MAXREL} characters (MSFS 2020 MAX_PATH): ` + longp.slice(0, 10).map(f => f.path.length + ' ' + f.path).join('\n  ')); process.exit(7); } }
 const total = files.reduce((s, f) => s + f.size, 0);
 const man = JSON.parse(fs.readFileSync(path.join(src, 'manifest.json'), 'utf8'));
 man.title = CLASSIC ? `${TITLE} - MSFS 2020` : TITLE;

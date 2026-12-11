@@ -30,6 +30,13 @@ static void update() {}
 
 }
 }
+
+void hw_light(int sw, int mode) {
+  static const D kSw[3] = {D_lights_strobe_set, D_lights_nav_lights_set, D_lights_tail_light_set};
+  if (sw < 0 || sw > 2) return;
+  const D id = kSw[sw];
+  set(id, mode < 0 ? (get(id) != 1 ? 1 : 0) : (mode ? 1 : 0));
+}
 }
 
 T154_SYSTEM(lights_commands, 130, ::t154::lights::commands::init, ::t154::lights::commands::update)

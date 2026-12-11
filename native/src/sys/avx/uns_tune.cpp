@@ -43,7 +43,7 @@ static void act_set(int r, int khz) {
   int old = act_get(r);
   if (old != khz && tune_valid(old)) SETTINGS.tune_rcl[r - 1] = old;
   misc::radio_msfs::com_tuned(r - 1, khz);
-  sim_set(COM_DREF[r - 1], khz);
+  sim_set_force(COM_DREF[r - 1], khz);
   if (r == 2 && get(D_b2_kontur_on) == 1) {
     bool v2 = get(D_simc_radios_vhf2_3_switch) == 0;
     set(v2 ? D_simc_radios_vhfnew_2_mhz : D_simc_radios_vhfnew_3_mhz, khz / 1000);

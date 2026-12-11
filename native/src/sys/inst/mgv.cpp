@@ -1,13 +1,15 @@
 #include "inst.h"
 namespace t154 { namespace inst { namespace mgv {
 static double ire, rc, rs, roff, ipe, pc, ps, poff, pr, pp, tc, cold_seen, spinup;
-static bool notLoaded;
+static bool notLoaded, g_ready, g_inited;
 static const SimRef theta = XP("sim/flightmodel/position/theta"), phi = XP("sim/flightmodel/position/phi"),
   N1 = XPI("sim/flightmodel/engine/ENGN_N2_", 1), N2 = XPI("sim/flightmodel/engine/ENGN_N2_", 0), N3 = XPI("sim/flightmodel/engine/ENGN_N2_", 2);
 static double drift(double a, double b) { double r = rnd01(); return (a + (b - a) * r) * (rnd_int(0, 1) * 2 - 1); }
+static double wrap180(double a) { while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
 static void toward(double &v, double th, double rate) { if (v > th) v -= rate; else if (v < -th) v += rate; else v = 0; }
-void init() { ire = rc = rs = roff = ipe = pc = ps = poff = pr = pp = tc = spinup = 0; notLoaded = true; cold_seen = G(D_startup_cold_seq); }
+void init() { ire = rc = rs = roff = ipe = pc = ps = poff = pr = pp = tc = spinup = 0; notLoaded = true; g_ready = g_inited = false; cold_seen = G(D_startup_cold_seq); }
 void erect() { ire = ipe = pr = pp = rc = pc = 0; }
+bool ready() { return g_ready; }
 void update() {
   double passed = dt();
   bool fail = G(D_failures_mgv_fail) > 0;
@@ -47,6 +49,9 @@ void update() {
   rs = phi() - pr + ire - rc;
   ps = clampv(theta() - pp + ipe - pc, -90, 90);
   double flag = b2i(!power || arrest || fail);
+  if (!power && !fail) g_inited = false;
+  if (power && !arrest && spinup >= 100 && std::fabs(wrap180(rs - phi())) < 3 && std::fabs(ps - theta()) < 3) g_inited = true;
+  g_ready = g_inited && !arrest;
   if (G(D_tu154b2_crew_ismaster) != 1) {
     P(D_gyro_mgv_contr_roll, rs); P(D_gyro_mgv_contr_pitch, ps); P(D_gyro_mgv_contr_flag, flag); PB(D_bkk_mgv_ctr_power_cc, power);
   }

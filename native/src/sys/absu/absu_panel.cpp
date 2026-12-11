@@ -91,16 +91,21 @@ static void lamps() {
   P(D_lights_roll_control_fail, T(G(D_absu_roll_contr_lamp)));
   P(D_lights_absu_work, std::fmax(G(D_failures_absu_work_state) * brt * day_night, 0));
   double test_eng = G(D_buttons_lamp_test_pa56) * std::fmax(bR - 10 / 18.5, 0);
-  auto E = [&](D f) { return std::fmax(b2i(G(f) == 1) * brt * day_night * power, test_eng); };
-  P(D_lights_ra56_roll_fail_1, E(D_failures_absu_ra1_roll_fail));
-  P(D_lights_ra56_roll_fail_2, E(D_failures_absu_ra2_roll_fail));
-  P(D_lights_ra56_roll_fail_3, E(D_failures_absu_ra3_roll_fail));
-  P(D_lights_ra56_pitch_fail_1, E(D_failures_absu_ra1_pitch_fail));
-  P(D_lights_ra56_pitch_fail_2, E(D_failures_absu_ra2_pitch_fail));
-  P(D_lights_ra56_pitch_fail_3, E(D_failures_absu_ra3_pitch_fail));
-  P(D_lights_ra56_course_fail_1, E(D_failures_absu_ra1_yaw_fail));
-  P(D_lights_ra56_course_fail_2, E(D_failures_absu_ra2_yaw_fail));
-  P(D_lights_ra56_course_fail_3, E(D_failures_absu_ra3_yaw_fail));
+  const bool bus27 = bL > 19;
+  const double v36 = b2i(G(D_elec_bus36_volt_left) > 30);
+  auto E = [&](D f, D sw) {
+    const double off = b2i(bus27 && G(sw) * v36 == 0);
+    return std::fmax(std::fmax(b2i(G(f) == 1) * power, off) * brt * day_night, test_eng);
+  };
+  P(D_lights_ra56_roll_fail_1, E(D_failures_absu_ra1_roll_fail, D_switchers_eng_hydro_ra56_ail_1));
+  P(D_lights_ra56_roll_fail_2, E(D_failures_absu_ra2_roll_fail, D_switchers_eng_hydro_ra56_ail_2));
+  P(D_lights_ra56_roll_fail_3, E(D_failures_absu_ra3_roll_fail, D_switchers_eng_hydro_ra56_ail_3));
+  P(D_lights_ra56_pitch_fail_1, E(D_failures_absu_ra1_pitch_fail, D_switchers_eng_hydro_ra56_elev_1));
+  P(D_lights_ra56_pitch_fail_2, E(D_failures_absu_ra2_pitch_fail, D_switchers_eng_hydro_ra56_elev_2));
+  P(D_lights_ra56_pitch_fail_3, E(D_failures_absu_ra3_pitch_fail, D_switchers_eng_hydro_ra56_elev_3));
+  P(D_lights_ra56_course_fail_1, E(D_failures_absu_ra1_yaw_fail, D_switchers_eng_hydro_ra56_rud_1));
+  P(D_lights_ra56_course_fail_2, E(D_failures_absu_ra2_yaw_fail, D_switchers_eng_hydro_ra56_rud_2));
+  P(D_lights_ra56_course_fail_3, E(D_failures_absu_ra3_yaw_fail, D_switchers_eng_hydro_ra56_rud_3));
   P(D_lights_nvu_no_reserve, test_eng);
 }
 void update() {

@@ -1,6 +1,8 @@
 #include "../inst/inst.h"
 #include <algorithm>
-namespace t154 { namespace absu { namespace svk {
+namespace t154 {
+namespace inst { namespace mgv { bool ready(); } namespace pkp { bool ready(int i); } }
+namespace absu { namespace svk {
 using namespace ::t154::inst;
 
 static const SimRef rel_trim_elv = XP("sim/operation/failures/rel_trim_elv"),
@@ -101,21 +103,25 @@ static void stage_std(int k, const M3 &m, double mx, bool with_test, double tsvk
 }
 
 static double vote(double a1, double a2, double a3, double tol, const D *f) {
+  const bool all = inst::mgv::ready() && inst::pkp::ready(0) && inst::pkp::ready(1);
+  double fl[3] = {0, 0, 0}, v = (a1 + a2 + a3) / 3;
   if (std::fabs(a1 - a2) > tol && std::fabs(a1 - a3) > tol) {
-    P(f[0], 1);
-    if (std::fabs(a3 - a2) > tol) P(f[1], 1);
-    return (a2 + a3) / 2;
+    fl[0] = 1;
+    if (std::fabs(a3 - a2) > tol) fl[1] = 1;
+    v = (a2 + a3) / 2;
   } else if (std::fabs(a2 - a3) > tol && std::fabs(a2 - a1) > tol) {
-    P(f[1], 1);
-    if (std::fabs(a3 - a1) > tol) P(f[2], 1);
-    return (a2 + a1) / 2;
+    fl[1] = 1;
+    if (std::fabs(a3 - a1) > tol) fl[2] = 1;
+    v = (a2 + a1) / 2;
   } else if (std::fabs(a3 - a2) > tol && std::fabs(a3 - a1) > tol) {
-    P(f[2], 1);
-    if (std::fabs(a1 - a2) > tol) P(f[1], 1);
-    return (a1 + a2) / 2;
+    fl[2] = 1;
+    if (std::fabs(a1 - a2) > tol) fl[1] = 1;
+    v = (a1 + a2) / 2;
   }
-  P(f[0], 0); P(f[1], 0); P(f[2], 0);
-  return (a1 + a2 + a3) / 3;
+  if (!all) fl[0] = fl[1] = fl[2] = 0;
+  if (fl[0] + fl[1] + fl[2] > 0) { for (int i = 0; i < 3; i++) if (fl[i] > 0) P(f[i], 1); }
+  else { P(f[0], 0); P(f[1], 0); P(f[2], 0); }
+  return v;
 }
 
 static void demp(double &t, bool bad, double passed) {

@@ -74,3 +74,5 @@ SpotInner=25
 SpotOuter=55
 Volumetric=1
 ScatDir=0.0
+ChannelInterior=0
+ChannelExterior=1

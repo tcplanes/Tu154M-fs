@@ -1,4 +1,6 @@
 #include "../engines/eng_util.h"
+#include "../../core/core_int.h"
+#include <cstdio>
 
 namespace t154 { namespace fuel_tanks {
 using namespace eu;
@@ -6,7 +8,7 @@ using namespace eu;
 static const char *const kMFuel = "sim/flightmodel/weight/m_fuel";
 static const char *const kPumpOn = "sim/cockpit2/fuel/fuel_tank_pump_on";
 static bool porc_open, transfer;
-static double trans_pos, tank2L_rnd, tank2R_rnd, tank3L_rnd, tank3R_rnd, fuel_temp_act_1, fuel_temp_act_2, start_timer;
+static double trans_pos, tank2L_rnd, tank2R_rnd, tank3L_rnd, tank3R_rnd, fuel_temp_act_1, fuel_temp_act_2, start_timer, sel_timer;
 
 static void init() {
   for (int i = 0; i < 6; i++) sim_set(kPumpOn, 1, i);
@@ -18,10 +20,28 @@ static void init() {
   tank3R_rnd = lrandom(95, 105) * 0.01;
   fuel_temp_act_1 = fuel_temp_act_2 = sim("sim/weather/aircraft/temperature_leadingedge_deg_c");
   start_timer = 0;
+  sel_timer = 1;
+}
+
+static void hold_selectors(double passed) {
+  sel_timer += passed;
+  if (sel_timer < 1) return;
+  sel_timer = 0;
+  static const char *const kRd[3] = {"(A:FUEL TANK SELECTOR:1, enum)", "(A:FUEL TANK SELECTOR:2, enum)", "(A:FUEL TANK SELECTOR:3, enum)"};
+  static const char *const kSet[3] = {"6 (>K:FUEL_SELECTOR_SET)", "6 (>K:FUEL_SELECTOR_2_SET)", "6 (>K:FUEL_SELECTOR_3_SET)"};
+  for (int e = 0; e < 3; e++) {
+    const double v = plat::calc_num(kRd[e]);
+    if (v == 6) continue;
+    plat::calc(kSet[e]);
+    char m[112];
+    snprintf(m, sizeof m, "fuel: engine %d tank selector %.0f -> 6 (only tank 1 / CENTER feeds the engines)", e + 1, v);
+    plat::logmsg(m);
+  }
 }
 
 static void update() {
   const double passed = get(D_time_frame_time);
+  hold_selectors(passed);
   if (sim("sim/cockpit2/fuel/transfer_pump_left") != 0) sim_set("sim/cockpit2/fuel/transfer_pump_left", 0);
   if (sim("sim/cockpit2/fuel/transfer_pump_right") != 0) sim_set("sim/cockpit2/fuel/transfer_pump_right", 0);
   if (start_timer < 60) start_timer = start_timer + passed;

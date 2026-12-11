@@ -164,6 +164,7 @@ void lv_pull() {
     if (hook_in(LV_SIM, s.name, s.idx, s.lvar, x)) { l.last = x; continue; }
     if (s.min == s.min && x < s.min) x = s.min;
     if (s.max == s.max && x > s.max) x = s.max;
+    if (strstr(s.name, "mixture_ratio")) { static int n = 0; if (++n <= 100) log("lvars: cockpit request %s = %g (was %g)", s.lvar, x, l.last); }
     l.last = x;
     sim_set(s.name, x, s.idx);
   }

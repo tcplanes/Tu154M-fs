@@ -413,7 +413,14 @@ static float sec_avionics(float x, float y, float w) {
                kln ? L(TX_av_kln_sub) : L(TX_av_uns_sub), nullptr, O_AV, 2, kln ? 0 : 4,
                [](int v) { set(EDR("tu154b2/custom/anim/show_gns"), v == 0 ? 0 : 4); if (v != 0) set(EDR("tu154b2/custom/uns/model3d"), 0); });
   y = picture(x, y, w, AVI, L(TX_se_av_cap));
-  y = row_value(x, y, w, L(TX_cg_wxr), L(TX_se_wxr_desc), L(TX_se_wxr_info), kln ? "GROZA" : "KAV-485");
+  y = row_value(x, y, w, L(TX_cg_wxr), L(TX_se_wxr_desc), L(TX_se_wxr_info), kln ? "GROZA" : "WXR-1000");
+  if (!kln) {
+    y = row_toggle(x, y, w, T3("Пульт НВУ на верхнем щитке", "Overhead NVU panel", "Panel NVU na panelu górnym"),
+                   T3("Только для FMS + KAV-485: пульт управления НВУ над приборной доской. Выключите для кабины без НВУ (пустая панель).",
+                      "FMS + KAV-485 layout only: the NVU control panel on the overhead. Turn it off for a cockpit without the NVU (blank panel).",
+                      "Tylko układ FMS + KAV-485: panel sterowania NVU na panelu górnym. Wyłącz dla kokpitu bez NVU (pusta płyta)."),
+                   nullptr, efb::nvu_ovhd_shown(), [](const Hit &, float, float) { efb::set_nvu_ovhd_shown(!efb::nvu_ovhd_shown()); });
+  }
   if (kln) {
     y = row_value(x, y, w, T3("Прогрев РЛС ГРОЗА", "GROZA warm-up", "Nagrzewanie radaru GROZA"),
                   T3("Около 2-2,5 мин: питание РЛС включено, переключатель режимов в положении «Г» (готовность). В режимах погоды прогрев не идёт.",
@@ -445,15 +452,10 @@ static float sec_controls(float x, float y, float w) {
 static float sec_cockpit(float x, float y, float w) {
   y = sec_title(x, y, w, TX_se_cockpit, TX_se_cockpit_sub);
   y = row_value(x, y, w, L(TX_st_cockpit),
-                T3("Цвет кабины задаётся ливреей: для бежевой польской кабины выберите ливрею \"[PL cockpit]\" в меню ливрей MSFS.",
-                   "The cockpit colour follows the livery: for the beige Polish cockpit choose the \"[PL cockpit]\" livery in the MSFS livery menu.",
-                   "Kolor kokpitu zależy od malowania: beżowy polski kokpit to malowanie \"[PL cockpit]\" w menu malowań MSFS."),
+                T3("Кабина задаётся ливреей: бежевая польская кабина - ливрея \"[PL cockpit]\", надписи на английском - ливрея \"[EN cockpit]\" (меню ливрей MSFS).",
+                   "The cockpit follows the livery: the beige Polish cockpit is the \"[PL cockpit]\" livery, English panel labels the \"[EN cockpit]\" livery (MSFS livery menu).",
+                   "Kokpit zależy od malowania: beżowy polski kokpit to malowanie \"[PL cockpit]\", angielskie napisy to malowanie \"[EN cockpit]\" (menu malowań MSFS)."),
                 nullptr, ri(get(EDR("tu154b2/custom/cockpit/look"))) == 1 ? L(TX_st_cockpit_beige) : L(TX_st_cockpit_green));
-  bool ipad = get(EDR("sim/custom/t154_efb/enabled")) == 1;
-  y = row_toggle(x, y, w, L(TX_cg_ipad), L(TX_se_ipad_desc), nullptr, ipad,
-                 [](const Hit &, float, float) { D d = EDR("sim/custom/t154_efb/enabled"); set(d, get(d) == 1 ? 0 : 1); });
-  y = row_toggle(x, y, w, L(TX_st_loadscreen), fmt("%s. %s", L(TX_st_loadscreen_on), L(TX_se_loadscreen_desc)), L(TX_st_loadscreen_note), loadscreen(),
-                 [](const Hit &, float, float) { set_loadscreen(!loadscreen()); });
   return livery_save(x, y, w);
 }
 static float sec_cabin(float x, float y, float w) {

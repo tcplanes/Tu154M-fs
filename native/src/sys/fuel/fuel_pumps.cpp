@@ -48,18 +48,18 @@ static void update() {
   auto t3R = [&](double s) { w[P3R1] = pw(s, f3r, 0, power115R); w[P3R2] = pw(s, f3r, 1, power_avtL); w[P3R3] = pw(s, f3r, 2, power115R); };
   auto t4 = [&](double s) { w[P41] = pw(s, f4, 0, power_avtL); w[P42] = pw(s, f4, 1, power115R); };
   auto auto2 = [&]() {
-    if (q2L > 500) t2L(1); else if (fuel_2L) t2L(sw2L);
-    if (q2R > 500) t2R(1); else if (fuel_2R) t2R(sw2R);
+    if (fuel_2L) t2L(sw2L);
+    if (fuel_2R) t2R(sw2R);
   };
   auto auto3 = [&]() {
-    if (q3L > 2200) t3L(1); else if (fuel_3L) t3L(sw3L);
-    if (q3R > 2200) t3R(1); else if (fuel_3R) t3R(sw3R);
+    if (fuel_3L) t3L(sw3L);
+    if (fuel_3R) t3R(sw3R);
   };
   if (tanks_turn > 0 && get(D_switchers_fuel_fuel_flow_mode) == 1) {
     if (tanks_turn == 1) auto2();
     else if (tanks_turn == 2) { auto2(); auto3(); }
     else if (tanks_turn == 3) auto3();
-    else if (tanks_turn == 4) { if (q4 > 600) t4(1); else if (fuel_4) t4(sw4); }
+    else if (tanks_turn == 4) { if (fuel_4) t4(sw4); }
   } else {
     if (fuel_2L) t2L(sw2L);
     if (fuel_2R) t2R(sw2R);

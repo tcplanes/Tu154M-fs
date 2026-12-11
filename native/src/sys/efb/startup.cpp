@@ -143,7 +143,10 @@ static void extras(int kind) {
   apply_xt(kind);
 }
 static void apu_switches_off() { apu_air_bleed.s(0); apu_main.s(0); apu_mode.s(0); apu_rap.s(0); apu_gen.s(0); }
-static void mix_close_k(int i) { char c[48]; snprintf(c, sizeof c, "0 (>K:MIXTURE%d_SET)", i + 1); plat::calc(c); }
+static void mix_close_k(int i) {
+  static int n = 0; if (++n <= 60) log("efb: own stop lever close engine %d (#%d)", i + 1, n);
+  char c[48]; snprintf(c, sizeof c, "0 (>K:MIXTURE%d_SET)", i + 1); plat::calc(c);
+}
 static void engines_stop() { for (int i = 0; i < 3; i++) { MIX[i].s(0); mix_close_k(i); } }
 
 struct Step {

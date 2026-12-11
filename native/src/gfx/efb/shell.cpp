@@ -32,7 +32,7 @@ static int napp_shown() { int n = 0; for (int i = 1; i <= NAPP; i++) if (!APPS[i
 #define WM(i) W_MAX[(i) - 1]
 #define WR(i, k) W_R[4 * ((i) - 1) + (k)]
 
-struct Sh { bool power_menu, bright_fly, sound_fly, task_view; int desk_sel; };
+struct Sh { bool power_menu, bright_fly, sound_fly, task_view; int desk_sel; bool lang_fly; };
 static Sh SH = {};
 
 float desk_h() { return G.H - TASKBAR_H; }
@@ -284,12 +284,13 @@ static void draw_taskbar() {
   text(rx + cw / 2, y + 41, ds, 16, false, TC, C.white);
   rx -= 62;
   static const char *LN[3] = {"РУС", "ENG", "POL"};
+  if (SH.lang_fly) rect(rx, y, 62, TASKBAR_H, C.bar_sel);
   text(rx + 31, y + TASKBAR_H / 2, LN[lang()], 17, false, TC, C.white);
-  hit(rx, y, 62, TASKBAR_H, [](const Hit &, float, float) { set_lang((lang() + 1) % 3); });
+  hit(rx, y, 62, TASKBAR_H, [](const Hit &, float, float) { SH.lang_fly = !SH.lang_fly; SH.sound_fly = false; SH.bright_fly = false; set_start_menu(0); }).tip = L(TX_st_language);
   rx -= 44;
   if (SH.sound_fly) rect(rx, y, 44, TASKBAR_H, C.bar_sel);
   glyph(GL_volume, rx + 8, y + 16, 28, C.white);
-  hit(rx, y, 44, TASKBAR_H, [](const Hit &, float, float) { SH.sound_fly = !SH.sound_fly; SH.bright_fly = false; set_start_menu(0); }).tip = L(TX_snd_title);
+  hit(rx, y, 44, TASKBAR_H, [](const Hit &, float, float) { SH.sound_fly = !SH.sound_fly; SH.bright_fly = false; SH.lang_fly = false; set_start_menu(0); }).tip = L(TX_snd_title);
   rx -= 40;
   int pct = (int)floor(battery() + 0.5);
   glyph(GL_battery, rx + 4, y + 16, 28, C.white);
@@ -298,7 +299,7 @@ static void draw_taskbar() {
   rx -= 44;
   if (SH.bright_fly) rect(rx, y, 44, TASKBAR_H, C.bar_sel);
   glyph(GL_brightness, rx + 8, y + 16, 28, C.white);
-  hit(rx, y, 44, TASKBAR_H, [](const Hit &, float, float) { SH.bright_fly = !SH.bright_fly; SH.sound_fly = false; set_start_menu(0); }).tip = L(TX_bright_title);
+  hit(rx, y, 44, TASKBAR_H, [](const Hit &, float, float) { SH.bright_fly = !SH.bright_fly; SH.sound_fly = false; SH.lang_fly = false; set_start_menu(0); }).tip = L(TX_bright_title);
   rx -= 44;
   glyph(GL_rotate, rx + 8, y + 16, 28, C.white);
   hit(rx, y, 44, TASKBAR_H, [](const Hit &, float, float) { efb::rotate(); });
@@ -498,6 +499,43 @@ static void draw_sound() {
   rect(x + 16, ly + 52, w - 32, 1, rgba(1, 1, 1, 0.10f));
   text(x + 20, ly + 78, L(TX_snd_settings), 17, false, TL, C.accent);
   hit(x + 10, ly + 54, w - 20, 48, [](const Hit &, float, float) { SH.sound_fly = false; win_open(A_SETTINGS); SET_PAGE = 4; });
+}
+
+static void draw_lang() {
+  hit(0, 0, G.W, desk_h(), [](const Hit &, float, float) { SH.lang_fly = false; }).nosound = true;
+  static const char *names[3] = {"\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9", "English", "Polski"};
+  const float rowh = 46;
+  float w = fminf(400, G.W - 20), h = 50 + 34 + 3 * rowh + 14 + 34 + 4 * rowh + 8 + 52;
+  float x = G.W - w - 10, y = fmaxf(8, desk_h() - h - 8);
+  shadow(x, y, w, h, 0, 2);
+  rect(x, y, w, h, rgba(0.15f, 0.15f, 0.16f, 0.98f));
+  block(x, y, w, h);
+  text(x + 20, y + 30, L(TX_st_language), 20, false, TL, C.white);
+  auto row = [&](float yy, const char *label, bool on, HitFn fn, int a) {
+    if (on) { rrect(x + 10, yy, w - 20, rowh - 4, 6, rgba(1, 1, 1, 0.08f)); rect(x + 10, yy + 10, 3, rowh - 24, C.accent); }
+    text(x + 26, yy + (rowh - 4) / 2, fit(label, 18, false, w - 90), 18, false, TL, C.white);
+    if (on) glyph(GL_check, x + w - 46, yy + 8, 24, C.accent);
+    hit(x + 10, yy, w - 20, rowh - 4, fn, a);
+  };
+  float yy = y + 58;
+  glyph(GL_globe, x + 18, yy, 22, rgba(0.85f, 0.85f, 0.87f));
+  text(x + 50, yy + 4, fit(L(TX_st_ui_lang), 16, false, w - 70), 16, false, TL, rgba(0.85f, 0.85f, 0.87f));
+  yy += 34;
+  for (int k = 0; k < 3; k++, yy += rowh) row(yy, names[k], lang() == k, [](const Hit &h, float, float) { set_lang(h.a); dirty(); }, k);
+  yy += 14;
+  rect(x + 16, yy - 8, w - 32, 1, rgba(1, 1, 1, 0.10f));
+  glyph(GL_user, x + 18, yy, 22, rgba(0.85f, 0.85f, 0.87f));
+  text(x + 50, yy + 4, fit(L(TX_st_voice_lang), 16, false, w - 70), 16, false, TL, rgba(0.85f, 0.85f, 0.87f));
+  yy += 34;
+  const int vl = voice_lang();
+  for (int k = 0; k < 4; k++, yy += rowh)
+    row(yy, k == 0 ? L(TX_st_voice_auto) : names[k - 1], vl == k, [](const Hit &h, float, float) { set_voice_lang(h.a); dirty(); }, k);
+  yy += 8;
+  rect(x + 16, yy, w - 32, 1, rgba(1, 1, 1, 0.10f));
+  static const char *const LS[3] = {"\xD0\x9D\xD0\xB0\xD1\x81\xD1\x82\xD1\x80\xD0\xBE\xD0\xB9\xD0\xBA\xD0\xB8 \xD1\x8F\xD0\xB7\xD1\x8B\xD0\xBA\xD0\xB0", "Language settings", "Ustawienia j\xC4\x99zyka"};
+  const int l = lang();
+  text(x + 20, yy + 26, LS[l < 0 || l > 2 ? 1 : l], 17, false, TL, C.accent);
+  hit(x + 10, yy + 2, w - 20, 48, [](const Hit &, float, float) { SH.lang_fly = false; win_open(A_SETTINGS); SET_PAGE = 3; });
 }
 
 static void draw_task_view() {
@@ -706,11 +744,22 @@ static void draw_login() {
   if (osk_visible()) draw_osk();
 }
 
+double off_hover_age();
 void shell_draw() {
   reset_hits();
   UI_now = now();
   DispState pw = disp_state();
-  if (pw == DS_OFF) { rect(0, 0, G.W, G.H, C.black); return; }
+  if (pw == DS_OFF) {
+    rect(0, 0, G.W, G.H, C.black);
+    if (off_hover_age() < 2.5) {
+      static const char *const kHint[3] = {"Выключен - нажмите на экран или кнопку питания",
+                                            "Switched off - click the screen or the power button",
+                                            "Wyłączony - kliknij ekran lub przycisk zasilania"};
+      const int l = efb::lang();
+      text(G.W / 2, G.H / 2, kHint[l < 0 || l > 2 ? 1 : l], fminf(G.W, G.H) * 0.032f, false, TC, rgba(0.55f, 0.55f, 0.55f));
+    }
+    return;
+  }
   if (pw == DS_BOOT) { draw_boot(); return; }
   if (pw == DS_SHUTDOWN) { draw_shutdown(); return; }
   if (pw == DS_LOCK) { draw_login(); return; }
@@ -732,8 +781,10 @@ void shell_draw() {
   if (SH.bright_fly) draw_brightness();
 #if defined(T154_DESK)
   { static bool once = false; if (!once && getenv("T154_DESK_SNDFLY")) { once = true; SH.sound_fly = true; } }
+  { static bool once2 = false; if (!once2 && getenv("T154_DESK_LANGFLY")) { once2 = true; SH.lang_fly = true; } }
 #endif
   if (SH.sound_fly) draw_sound();
+  if (SH.lang_fly) draw_lang();
   draw_taskbar();
   draw_toasts();
   draw_tooltip();

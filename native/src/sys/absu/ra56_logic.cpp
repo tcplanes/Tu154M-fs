@@ -23,7 +23,7 @@ void init() {
   for (int k = 0; k < 3; k++) {
     St &s = st[k];
     s.act = 0;
-    for (int i = 0; i < 3; i++) s.ra[i] = rnd01() * 0.12 - 0.06;
+    for (int i = 0; i < 3; i++) s.ra[i] = rnd01() * 0.06 - 0.03;
     for (int i = 0; i < 3; i++) { s.p_kolc[i] = 0; s.p_kolct[i] = 0; s.locked[i] = 1; s.fail[i] = 1; s.fail_timer[i] = 0; }
     s.act_prev = 0; s.start_timer = 10;
   }

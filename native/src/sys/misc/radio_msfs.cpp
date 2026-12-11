@@ -81,7 +81,7 @@ static double cur(const char *name, Pending &p, int com_unit = -1) {
   if (run_time() - p.t < 0.6 && std::fabs(v - p.v) > 1e-6) v = p.v;
   return v;
 }
-static void put(const char *name, Pending &p, double v) { sim_set(name, v); p.v = v; p.t = run_time(); }
+static void put(const char *name, Pending &p, double v) { sim_set_force(name, v); p.v = v; p.t = run_time(); }
 
 static void on_cmd(Phase ph, void *ud) {
   if (ph != BEGIN) return;
@@ -92,7 +92,7 @@ static void on_cmd(Phase ph, void *ud) {
     if (k < 118000 || k > 136999) k = 118000;
     double n = com_step(k, c.kind, c.dir);
     last_name[c.unit] = n;
-    sim_set(COM_F[c.unit], n); p.v = n; p.t = run_time();
+    sim_set_force(COM_F[c.unit], n); p.v = n; p.t = run_time();
   } else {
     Pending &p = pend[2 + c.unit];
     double f = cur(NAV_F[c.unit], p);

@@ -7,6 +7,7 @@ void hw_yoke_center(int mask);
 void hw_trim_step(int axis, int dir);
 void hw_trim_set(int axis, double v);
 void hw_ap_off();
+void hw_light(int sw, int mode);
 }
 
 namespace {
@@ -74,6 +75,16 @@ void hw_key(ID32 ev, UINT32 d0, UINT32, UINT32, UINT32, UINT32, PVOID) {
   case KEY_RUDDER_TRIM_SET_EX1: t154::hw_trim_set(2, sv / 16383.0); break;
   case KEY_AUTOPILOT_OFF: case KEY_AP_MASTER: case KEY_AUTOPILOT_DISENGAGE_TOGGLE: t154::hw_ap_off(); break;
   case KEY_AUTOPILOT_DISENGAGE_SET: if (sv != 0) t154::hw_ap_off(); break;
+  case KEY_STROBES_TOGGLE: case KEY_TOGGLE_BEACON_LIGHTS: t154::hw_light(0, -1); break;
+  case KEY_STROBES_ON: case KEY_BEACON_LIGHTS_ON: t154::hw_light(0, 1); break;
+  case KEY_STROBES_OFF: case KEY_BEACON_LIGHTS_OFF: t154::hw_light(0, 0); break;
+  case KEY_STROBES_SET: case KEY_BEACON_LIGHTS_SET: t154::hw_light(0, sv != 0 ? 1 : 0); break;
+  case KEY_TOGGLE_NAV_LIGHTS: t154::hw_light(1, -1); break;
+  case KEY_NAV_LIGHTS_ON: t154::hw_light(1, 1); break;
+  case KEY_NAV_LIGHTS_OFF: t154::hw_light(1, 0); break;
+  case KEY_NAV_LIGHTS_SET: t154::hw_light(1, sv != 0 ? 1 : 0); break;
+  case KEY_TOGGLE_LOGO_LIGHTS: t154::hw_light(2, -1); break;
+  case KEY_LOGO_LIGHTS_SET: t154::hw_light(2, sv != 0 ? 1 : 0); break;
   default:
     if (ev >= KEY_THROTTLE_10 && ev <= KEY_THROTTLE_90) hw_throttle_key(-1, (ev - KEY_THROTTLE_10 + 1) / 10.0);
   }
@@ -103,5 +114,10 @@ const char *const kNames[] = {
   "RUDDER_TRIM_SET_EX1",
   "ENGINE_AUTO_START", "ENGINE_AUTO_SHUTDOWN",
   "AUTOPILOT_OFF", "AP_MASTER", "AUTOPILOT_DISENGAGE_TOGGLE", "AUTOPILOT_DISENGAGE_SET",
+  "STROBES_TOGGLE", "STROBES_ON", "STROBES_OFF", "TOGGLE_BEACON_LIGHTS", "BEACON_LIGHTS_ON", "BEACON_LIGHTS_OFF",
+  "TOGGLE_NAV_LIGHTS", "NAV_LIGHTS_ON", "NAV_LIGHTS_OFF", "TOGGLE_LOGO_LIGHTS",
+#ifndef T154_MSFS2020
+  "STROBES_SET", "BEACON_LIGHTS_SET", "NAV_LIGHTS_SET", "LOGO_LIGHTS_SET",
+#endif
 };
 }

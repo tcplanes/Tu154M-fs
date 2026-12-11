@@ -7,6 +7,8 @@ namespace efbg {
 void shell_draw();
 
 static int cur_orient = -1;
+static double g_hover_t = -100;
+double off_hover_age() { return efb::now() - g_hover_t; }
 static void draw_screen(float w, float h, int orient) {
   cur_orient = orient;
   begin(w, h);
@@ -19,11 +21,11 @@ static void mouse(int orient, float H, int kind, float x, float y, float v) {
   if (efb::orient() != orient) return;
   float cy = H - y;
   switch (kind) {
-    case scr::DOWN: if (efb::power() != 1) return; mouse_down(x, cy); break;
+    case scr::DOWN: if (efb::power() != 1) { efb::power_on(); return; } mouse_down(x, cy); break;
     case scr::DRAG: mouse_hold(x, cy); break;
     case scr::UP: mouse_up(x, cy); break;
     case scr::WHEEL: mouse_wheel(x, cy, v); break;
-    case scr::CURSOR: mouse_move(x, cy); break;
+    case scr::CURSOR: g_hover_t = efb::now(); mouse_move(x, cy); break;
   }
 }
 static float bright() { return efb::power() == 1 ? (float)efb::screen_factor() : 1.f; }

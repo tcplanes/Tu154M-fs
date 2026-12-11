@@ -70,10 +70,12 @@ MinProjSize=0.3
 [LightAttributes.0]
 Type=spot
 Size=0.1
-Range=40
+Range=19
 Intensity=1500
 Softness=0.2
-SpotInner=25
-SpotOuter=50
-Volumetric=1
+SpotInner=3
+SpotOuter=8
+Volumetric=0
 ScatDir=0.0
+ChannelInterior=0
+ChannelExterior=1

@@ -437,7 +437,8 @@ void f_stab_set(int, double v) { if (!gTrimSent.same(0, -v)) ETRIM.set(-v); }
 enum { POT_BCN_T = 50, POT_BCN_B, POT_LAND_WL, POT_LAND_WR, POT_LAND_NL, POT_LAND_NR, POT_TAXI_L, POT_TAXI_R, POT_LOGO,
        POT_WING_L, POT_WING_R, POT_WTAXI_L, POT_WTAXI_R,
        POT_CAB_C1, POT_CAB_C2, POT_CAB_S1, POT_CAB_S2, POT_CAB_D1, POT_CAB_D2, POT_CAB_V,
-       POT_WHT_L, POT_WHT_R, POT_EXT_N = 22 };
+       POT_WHT_L, POT_WHT_R,
+       POT_SIG, POT_EXT_N = 23 };
 double gPotX[POT_EXT_N];
 int gPotXCalls = 0;
 void ext_pot(int idx, double ratio) {
@@ -464,12 +465,12 @@ static void ll_push() {
   static const char *const kLamp[6] = {"T154_lamp_WR", "T154_lamp_WL", "T154_lamp_NR", "T154_lamp_NL", "T154_lamp_TR", "T154_lamp_TL"};
   double r[6];
   for (int k = 0; k < 6; k++) r[k] = clampd(gLL[4 + k] / (k < 4 ? 1.5 : 1.0), 0, 1);
-  const double tn = r[4], tw = r[5];
+  const double tn = std::fmax(r[4], r[5]), tw = 0;
   const double l = (r[0] > 0.02 || r[1] > 0.02 || r[2] > 0.02 || r[3] > 0.02) ? 1.0 : 0.0;
   const double t = (tn > 0.02 || tw > 0.02) ? 1.0 : 0.0;
   const int pots[8] = {POT_LAND_WR, POT_LAND_WL, POT_LAND_NR, POT_LAND_NL, POT_TAXI_R, POT_TAXI_L, POT_WTAXI_R, POT_WTAXI_L};
   const double pv[8] = {r[0], r[1], r[2], r[3], tn, tn, tw, tw};
-  const double gv[6] = {std::fmax(r[0], tw * 0.7), std::fmax(r[1], tw * 0.7), r[2], r[3], tn, tn};
+  const double gv[6] = {r[0], r[1], r[2], r[3], tn, tn};
   static int n;
   if (++n % 120 == 0) {
     if ((LT_LAND.get() > 0.5 ? 1.0 : 0.0) != l) gLLSent.forget(0);
@@ -693,6 +694,7 @@ void ext_cabin_lights(double c1, double c2, double s1, double s2, double d1, dou
   ext_pot(POT_CAB_D1, d1); ext_pot(POT_CAB_D2, d2); ext_pot(POT_CAB_V, v);
 }
 void ext_white_flash(double l, double r) { ext_pot(POT_WHT_L, l); ext_pot(POT_WHT_R, r); }
+void ext_signal_light(double v) { ext_pot(POT_SIG, v); }
 void ext_beacon_flash(double top, double belly) {
   static double lt = NAN, lb = NAN;
   ext_pot(POT_BCN_T, top); ext_pot(POT_BCN_B, belly);

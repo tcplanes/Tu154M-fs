@@ -40,7 +40,7 @@
     let d = null; try { d = JSON.parse(data); } catch (e) { return; }
     lastAt = Date.now();
     if (!ic) return;
-    ic.style.opacity = d.on ? (d.o || "1") : "0";
+    ic.style.opacity = d.on ? String(Math.min(1, 0.3 + 1.2 * Math.sqrt(Math.max(0, +(d.o || 1))))) : "0";
     if (ic.innerHTML !== d.h) { ic.innerHTML = d.h || ""; lastMaps = ""; }
     const mj = d.m ? JSON.stringify(d.m) : "";
     if (d.m && mj !== lastMaps) {

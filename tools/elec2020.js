@@ -49,6 +49,7 @@ module.exports = function elec2020(text) {
     const t = c.f.Type;
     idx[t] = (idx[t] || 0) + 1;
     const pw = /STARTER/.test(t) ? '2000, 3500, 20.0' : POW[c.f.ConsumerCfg] || POW.ConSmall;
+    if (t === 'CIRCUIT_ADF') { o.push(`circuit.${i + 1} = Type:CIRCUIT_ADF_DME#Connections:${cs(c.name)}#Power:${pw}#Name:${c.name}`); return; }
     o.push(`circuit.${i + 1} = Type:${t}:${idx[t]}#Connections:${cs(c.name)}#Power:${pw}#Name:${c.name}`);
   });
   if (!circuits.some(c => /CIRCUIT_STARTER/.test(c.f.Type))) throw new Error('systems.cfg: no starter circuits');

@@ -3,8 +3,8 @@
 namespace t154 { namespace engine_gauges {
 using namespace eu;
 
-static const Pt n2_native_tbl[] = {{0, 0}, {20, 18}, {62.23, 60.5}, {81.78, 82.25}, {87.51, 86.75}, {89.89, 88.75},
-                                   {94.55, 91.9}, {96.73, 94.0}, {99.30, 95.25}, {101, 98.5}, {200, 98.5}};
+static const Pt n2_native_tbl[] = {{0, 0}, {20, 18}, {62.23, 60.5}, {86.76, 82.25}, {90.38, 86.75}, {92.41, 88.75},
+                                   {96.06, 92.5}, {96.91, 94.0}, {98.31, 95.25}, {101, 98.5}, {200, 98.5}};
 static double n2_native_to_real(double x) { return interpolate(n2_native_tbl, x); }
 static const bool N2_CORR = true;
 static int mach_eff_id;

@@ -35,9 +35,18 @@ long g_unknownEv = 0, g_apiKeys = 0;
 int g_keyCnt[256];
 enum : DWORD { GRP_KEYS = 1, GRP_SPY = 2, EV_SPY0 = 700 };
 const char *const kSpy[] = {"STARTER1_SET", "STARTER2_SET", "STARTER3_SET", "SET_STARTER1_HELD", "SET_STARTER2_HELD",
-                            "SET_STARTER3_HELD", "TOGGLE_STARTER1", "TOGGLE_STARTER2", "TOGGLE_STARTER3"};
+                            "SET_STARTER3_HELD", "TOGGLE_STARTER1", "TOGGLE_STARTER2", "TOGGLE_STARTER3",
+                            "MIXTURE_SET", "MIXTURE1_SET", "MIXTURE2_SET", "MIXTURE3_SET", "MIXTURE_RICH", "MIXTURE1_RICH",
+                            "MIXTURE2_RICH", "MIXTURE3_RICH", "MIXTURE_LEAN", "MIXTURE1_LEAN", "MIXTURE2_LEAN", "MIXTURE3_LEAN",
+                            "AXIS_MIXTURE_SET", "AXIS_MIXTURE1_SET", "AXIS_MIXTURE2_SET", "AXIS_MIXTURE3_SET",
+                            "MIXTURE_INCR", "MIXTURE2_INCR", "MIXTURE_DECR", "MIXTURE2_DECR",
+                            "ENGINE_AUTO_START", "ENGINE_AUTO_SHUTDOWN", "TOGGLE_ALL_STARTERS", "ENGINE",
+                            "TURBINE_IGNITION_SWITCH_SET2", "TURBINE_IGNITION_SWITCH_TOGGLE"};
 const int kSpyN = (int)(sizeof kSpy / sizeof kSpy[0]);
 int g_spyN = 0;
+int g_spyKid[64];
+int g_txCnt[256];
+double g_nowS = 0;
 enum : DWORD { DEF_TRAFFIC = 1, REQ_TRAFFIC = 1 };
 HANDLE g_h = 0;
 bool g_tried = false, g_paused = false;
@@ -49,7 +58,14 @@ int g_trc = 0;
 long g_keysIn = 0, g_keysTx = 0;
 
 #ifndef T154_MSFS2020
-void api_key(FsEventId id, FsVarParamArray *, void *) {
+void api_key(FsEventId id, FsVarParamArray *pa, void *) {
+  for (int i = 0; i < kSpyN; i++) if (g_spyKid[i] == (int)id) {
+    static int n = 0;
+    double pv = NAN;
+    if (pa && pa->size > 0 && pa->array) { const FsVarParamVariant &p = pa->array[0]; pv = p.type == FsVarParamTypeInteger ? (double)p.intValue : p.type == FsVarParamTypeDouble ? p.doubleValue : NAN; }
+    if (++n <= 300 || n % 100 == 0) log("native: engine event (Event API) %s %g at %.2f s (#%d)", kSpy[i], pv, g_nowS, n);
+    break;
+  }
   for (int i = 0; i < kNk; i++) if (g_kid[i] == (int)id) { g_apiKeys++; return; }
 }
 #endif
@@ -73,6 +89,8 @@ bool open_sc() {
   }
   SimConnect_SetNotificationGroupPriority(g_h, GRP_KEYS, SIMCONNECT_GROUP_PRIORITY_HIGHEST_MASKABLE);
   for (int i = 0; i < kSpyN; i++) {
+    g_spyKid[i] = -1;
+    for (const KeyName &k : kAllKeys) if (!strcmp(k.name, kSpy[i])) { g_spyKid[i] = k.id; break; }
     SimConnect_MapClientEventToSimEvent(g_h, EV_SPY0 + i, kSpy[i]);
     SimConnect_AddClientEventToNotificationGroup(g_h, GRP_SPY, EV_SPY0 + i, FALSE);
   }
@@ -118,7 +136,7 @@ void dispatch() {
         } else if (e->uEventID == EV_SIMSTART) log("native: sim start");
         else if (e->uEventID == EV_SIMSTOP) log("native: sim stop");
         else if (e->uEventID >= EV_SPY0 && e->uEventID < EV_SPY0 + (DWORD)kSpyN) {
-          if (++g_spyN <= 40 || g_spyN % 100 == 0) log("native: starter event %s %ld (group %lu, #%d)", kSpy[e->uEventID - EV_SPY0], (long)(int32_t)e->dwData, (unsigned long)e->uGroupID, g_spyN);
+          if (++g_spyN <= 300 || g_spyN % 100 == 0) log("native: engine event %s %ld (group %lu, #%d)", kSpy[e->uEventID - EV_SPY0], (long)(int32_t)e->dwData, (unsigned long)e->uGroupID, g_spyN);
         }
         else { if (e->uEventID < EV_WATCH0 || e->uEventID >= EV_WATCH0 + (DWORD)kNk) { if (++g_unknownEv <= 10) log("native: event with an unhandled id %lu (data %ld)", (unsigned long)e->uEventID, (long)(int32_t)e->dwData); }
                int32_t d[5] = {(int32_t)e->dwData, 0, 0, 0, 0}; on_key(e->uEventID, d); }
@@ -127,7 +145,7 @@ void dispatch() {
       case SIMCONNECT_RECV_ID_EVENT_EX1: {
         auto *e = (SIMCONNECT_RECV_EVENT_EX1 *)p;
         if (e->uEventID >= EV_SPY0 && e->uEventID < EV_SPY0 + (DWORD)kSpyN) {
-          if (++g_spyN <= 40 || g_spyN % 100 == 0) log("native: starter event %s %ld (group %lu, #%d)", kSpy[e->uEventID - EV_SPY0], (long)(int32_t)e->dwData0, (unsigned long)e->uGroupID, g_spyN);
+          if (++g_spyN <= 300 || g_spyN % 100 == 0) log("native: engine event %s %ld (group %lu, #%d)", kSpy[e->uEventID - EV_SPY0], (long)(int32_t)e->dwData0, (unsigned long)e->uGroupID, g_spyN);
           break;
         }
         int32_t d[5] = {(int32_t)e->dwData0, (int32_t)e->dwData1, (int32_t)e->dwData2, (int32_t)e->dwData3, (int32_t)e->dwData4};
@@ -216,6 +234,7 @@ bool calc_intercept(const char *code) {
     auto it = g_kidx.find(ws[i].name);
     if (it != g_kidx.end()) {
       g_keysTx++;
+      if (it->second < 256) g_txCnt[it->second]++;
 #ifdef T154_MSFS2020
       const DWORD prio = SIMCONNECT_GROUP_PRIORITY_HIGHEST;
 #else
@@ -328,6 +347,21 @@ void io_poll() {
   if (cr) crumb("io nav");
   wsc::nav_poll();
   if (cr) crumb("io end");
+  g_nowS = now;
+  if (now < 600) {
+    auto ev = [](const char *v, int i, const char *u) { char c[96]; snprintf(c, sizeof c, "(A:%s:%d, %s)", v, i, u); FLOAT64 f = 0; SINT32 n = 0; PCSTRINGZ s = nullptr; execute_calculator_code(c, &f, &n, &s); return f; };
+    static double ls[3] = {-1, -1, -1}, lm[3] = {-1, -1, -1}, lc[3] = {-1, -1, -1};
+    static int nl = 0;
+    for (int i = 0; i < 3; i++) {
+      const double st = ev("GENERAL ENG STARTER", i + 1, "bool"), mx = std::round(ev("GENERAL ENG MIXTURE LEVER POSITION", i + 1, "percent")),
+                   cb = ev("GENERAL ENG COMBUSTION", i + 1, "bool");
+      if (st != ls[i] || std::fabs(mx - lm[i]) >= 1 || cb != lc[i]) {
+        if (++nl <= 400) log("native: engine %d at %.2f s: starter %.0f stop lever %.0f %% combustion %.0f n2 %.1f", i + 1, now, st, mx, cb,
+                             ev("TURB ENG N2", i + 1, "percent"));
+        ls[i] = st; lm[i] = mx; lc[i] = cb;
+      }
+    }
+  }
   static double lastEng = 0;
   if (now - lastEng >= 10 && now < 600) {
     lastEng = now;
@@ -369,6 +403,14 @@ void io_poll() {
       if (b < 0) break; used[r] = b;
       size_t l = strlen(top); snprintf(top + l, sizeof top - l, "%s%s x%d", r ? ", " : " - top: ", kNames[b], g_keyCnt[b]);
     }
+    { char tt[200] = ""; int u[3] = {-1, -1, -1};
+      for (int r = 0; r < 3; r++) {
+        int b = -1; for (int k = 0; k < kNk && k < 256; k++) if (g_txCnt[k] > 0 && k != u[0] && k != u[1] && (b < 0 || g_txCnt[k] > g_txCnt[b])) b = k;
+        if (b < 0) break; u[r] = b;
+        size_t l = strlen(tt); snprintf(tt + l, sizeof tt - l, "%s%s x%d", r ? ", " : "", kNames[b], g_txCnt[b]);
+      }
+      if (tt[0]) log("native: own transmits (last minute) - top: %s", tt);
+      memset(g_txCnt, 0, sizeof g_txCnt); }
     log("native: keys %ld in, %ld own transmits, %ld watched keys raised (Event API), %ld unhandled-id events (last minute)%s", g_keysIn, g_keysTx, g_apiKeys, g_unknownEv, top);
     g_keysIn = g_keysTx = g_apiKeys = 0; memset(g_keyCnt, 0, sizeof g_keyCnt);
   }

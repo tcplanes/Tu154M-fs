@@ -246,7 +246,7 @@ static void draw_params() {
   T(PX + 8, y, "Idle stop (rud_logic)", 12, C.dim); T(x0 + 4, y, st, 12, S.idle_test >= 0 ? C.amber : C.txt, MONO);
   y -= DY;
   T(PX + 8, y, "FCU (NR-30KU)", 12, C.dim);
-  T(x0 + 4, y, fmt("%s%s", S.fadec > 0.5 ? "FADEC OVERRIDDEN" : "X-Plane native N2 governor", S.thr_ovr > 0.5 ? ", thro_use set by rud_logic" : ""), 12, C.txt);
+  T(x0 + 4, y, fmt("%s%s", S.fadec > 0.5 ? "FADEC OVERRIDDEN" : "native N2 governor", S.thr_ovr > 0.5 ? ", thro_use set by rud_logic" : ""), 12, C.txt);
   y -= DY;
   T(PX + 8, y, "Levers", 12, C.dim);
   T(x0 + 4, y, fmt("%s%s", (S.stu == 3 || S.stu == 4) ? "AT drives levers" : "manual levers", S.lock >= 0.2 ? ", LOCKED" : ""), 12, C.txt);
@@ -254,7 +254,7 @@ static void draw_params() {
 
 static const float TX = 530, TY = 470, TW = 430, TH = 388;
 static void draw_thrust() {
-  box(TX, TY, TW, TH, "THRUST (net, X-Plane POINT_thrust)");
+  box(TX, TY, TW, TH, "THRUST (net)");
   float y = TY + TH - 40;
   TR(TX + 150, y, "kN", 12, C.dim); TR(TX + 230, y, "kgf", 12, C.dim); TR(TX + 310, y, "% nom now", 12, C.dim);
   y -= 19;

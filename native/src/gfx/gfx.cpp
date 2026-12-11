@@ -77,7 +77,7 @@ static int nvimg(int img, int &w, int &h) {
   std::vector<unsigned char>().swap(m.data);
   m.st = A_NONE;
   if (gInflight > 0) gInflight--;
-  if (!id) { m.failed[gSlot] = true; log("gfx: image undecodable %s", m.path.c_str()); return 0; }
+  if (!id) { m.st = A_FAILED; m.failed[gSlot] = true; log("gfx: image undecodable %s", m.path.c_str()); return 0; }
   nvgImageSize(gVg, id, &m.w, &m.h);
   m.nv[gSlot] = id;
   t154::log("gfx: tex slot %d id %d %dx%d %s", gSlot, id, m.w, m.h, m.path.c_str()); t154::crumb("tex slot%d id%d %dx%d", gSlot, id, m.w, m.h);

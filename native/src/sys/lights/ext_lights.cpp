@@ -2,6 +2,7 @@
 
 namespace t154 { void ext_beacon_flash(double top, double belly); }
 namespace t154 { void ext_white_flash(double l, double r); }
+namespace t154 { void ext_signal_light(double v); }
 namespace t154 { namespace lights { namespace ext {
 
 using namespace ::t154::elec;
@@ -42,31 +43,30 @@ static void update() {
   if (lan_light_counter_R > 1) lan_light_counter_R = 1;
   else if (lan_light_counter_R < 0) lan_light_counter_R = 0;
   setf(D_anim_light_open_left, lan_light_counter_L);
-  simsetf(DEP, lan_light_counter_L, 3);
   simsetf(DEP, lan_light_counter_L, 5);
+  simsetf(DEP, lan_light_counter_L, 6);
   setf(D_anim_light_open_right, lan_light_counter_R);
+  simsetf(DEP, lan_light_counter_R, 3);
   simsetf(DEP, lan_light_counter_R, 4);
-  simsetf(DEP, lan_light_counter_R, 6);
 
   double lan_light_WL = 0, lan_light_WR = 0, lan_light_FL = 0, lan_light_FR = 0, taxi_lit_L = 0, taxi_lit_R = 0;
   const double swL = get(D_lights_landing_mode_set_L), swR = get(D_lights_landing_mode_set_R);
-  const double hingeL = std::fmax(0.0, std::fmin(1.0, (lan_light_counter_L - 0.6) / 0.4));
-  const double hingeR = std::fmax(0.0, std::fmin(1.0, (lan_light_counter_R - 0.6) / 0.4));
   if (swL == 1) {
-    lan_light_WL = coef_27_L * extL * hingeL * (1 - fail_WL) * lights_on;
-    lan_light_WR = coef_27_L * extL * hingeL * (1 - fail_WR) * lights_on;
+    lan_light_WL = coef_27_L * (1 - fail_WL) * lights_on;
+    lan_light_WR = coef_27_L * (1 - fail_WR) * lights_on;
   } else if (swL == -1) {
     taxi_lit_L = coef_27_L;
   }
   if (swR == 1) {
-    lan_light_FL = coef_27_R * extR * hingeR * (1 - fail_FL) * lights_on;
-    lan_light_FR = coef_27_R * extR * hingeR * (1 - fail_FR) * lights_on;
+    lan_light_FL = coef_27_R * (1 - fail_FL) * lights_on;
+    lan_light_FR = coef_27_R * (1 - fail_FR) * lights_on;
   } else if (swR == -1) {
     taxi_lit_R = coef_27_R;
   }
 
   const double flight_lit = get(D_lights_light_signal_set) * (coef_27_L + coef_27_R) * 0.5;
   simsetf("sim/cockpit2/switches/spot_light_on", flight_lit);
+  ::t154::ext_signal_light(flight_lit);
   double nav_lit = get(D_lights_nav_lights_set) * coef_27_R * b2i(sim("sim/operation/failures/rel_lites_nav") != 6);
   if (nav_lit > 0) nav_lit = 1;
   simsetf("sim/cockpit2/switches/navigation_lights_on", nav_lit);

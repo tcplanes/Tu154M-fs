@@ -3,8 +3,8 @@
 namespace t154 { namespace rud_logic {
 using namespace eu;
 
-static const Pt n2_native_tbl[] = {{0, 0}, {20, 18}, {62.23, 60.5}, {81.78, 82.25}, {87.51, 86.75}, {89.89, 88.75},
-                                   {94.55, 91.9}, {96.73, 94.0}, {99.30, 95.25}, {101, 98.5}, {200, 98.5}};
+static const Pt n2_native_tbl[] = {{0, 0}, {20, 18}, {62.23, 60.5}, {86.76, 82.25}, {90.38, 86.75}, {92.41, 88.75},
+                                   {96.06, 92.5}, {96.91, 94.0}, {98.31, 95.25}, {101, 98.5}, {200, 98.5}};
 static double n2_native_to_real(double x) { return interpolate(n2_native_tbl, x); }
 static const bool FM_REFERENCE = true, IDLE_CAL = true, TO_LAPSE = true;
 
@@ -15,7 +15,8 @@ static double ref_alt_m() {
 
 static const Pt REF_fwd[] = {{-10000, 0.00}, {0.0, 0.16}, {0.5, 0.55}, {0.6, 0.637}, {0.65, 0.72}, {0.7, 0.805},
                              {0.8, 0.886}, {1.0, 0.995}, {1.1, 1.0}, {1.2, 1.2}, {100000, 1.3}};
-static const Pt REF_rev[] = {{-10000, 0.04}, {0.0, 0.141}, {0.5, 0.141}, {0.6, 0.8}, {1.0, 0.8}, {100000, 0.8}};
+static const Pt REF_rev[] = {{-10000, 0.04}, {0.0, 0.141}, {0.5, 0.141}, {0.6, 0.84}, {1.0, 0.84}, {100000, 0.84}};
+static const Pt REF_acc[] = {{-10, 0.05}, {0.16, 0.05}, {0.40, 0.07}, {0.55, 0.10}, {0.62, 0.13}, {0.80, 0.15}, {10, 0.15}};
 static const Pt REF_rate[] = {{-10000, 10}, {-60, 10}, {0, 1}, {40, 0.4}, {60, 0.3}, {100000, 0.1}};
 static double REF_blend, REF_tgt[3], REF_act[3], REF_thro[3], REF_tmax, REF_n2trim;
 static const Pt IDLE_PTS[] = {{-10000, 0.0}, {0, 0.0}, {2500, 0.0}, {4000, 0.08}, {7500, 0.33}, {11000, 0.45}, {100000, 0.45}};
@@ -74,8 +75,13 @@ static void ref_thrust(double passed, double alt_m, double oat, bool rev_L, bool
     if (!locked) REF_tgt[i] = mn + (mx - mn) * v[i];
     const double t = REF_tgt[i];
     double r = rate;
-    if (t < REF_act[i]) r = r * 1.6;
-    REF_act[i] = REF_act[i] + (t - REF_act[i]) * fmin2(1, passed * r);
+    if (t < REF_act[i]) {
+      r = r * 1.6;
+      REF_act[i] = REF_act[i] + (t - REF_act[i]) * fmin2(1, passed * r);
+    } else {
+      const double step = fmin2((t - REF_act[i]) * fmin2(1, passed * 3), interpolate(REF_acc, REF_act[i]) * (rate / 0.775) * passed);
+      REF_act[i] = REF_act[i] + step;
+    }
     REF_thro[i] = ref_line(alt, 0, REF_act[i], 11000, ref_line(REF_act[i], 0, 0, 1, 1.1));
   }
   REF_tmax = 102970 * 1.118 * ref_line(alt, 0, 1, 11000, 1.05);

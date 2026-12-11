@@ -135,6 +135,10 @@ static void wr(Res &r, double v) {
   if (r.fset) { r.fset(r.idx < 0 ? 0 : r.idx, v); return; }
   if (!s || r.hasfn) return;
   if (v == r.lastw && (r.wv < 0 || gStamp - r.lastws < 120)) return;
+  if (strstr(s->name, "mixture_ratio") || strstr(s->name, "starter")) {
+    static int n = 0; static double lv[3] = {-9, -9, -9}; const int k = r.idx >= 0 && r.idx < 3 ? r.idx : 0;
+    if (v != lv[k] || n < 40) { if (++n <= 200) log("sim: write %s[%d] = %g%s", s->name, r.idx, v, v == r.lastw ? "" : ""); lv[k] = v; }
+  }
   r.lastw = v; r.lastws = gStamp;
   if (r.wv >= 0) { plat::avar_set(r.wv, r.wu, r.index, v * s->wk + s->wo); return; }
   if (!r.kev.empty()) {
@@ -164,6 +168,7 @@ int sim_reset_prefix(const char *prefix) {
   return n;
 }
 void sim_set(const char *name, double v, int idx) { wr(resolve(name, idx), v); }
+void sim_set_force(const char *name, double v, int idx) { Res &r = resolve(name, idx); r.lastw = NAN; wr(r, v); }
 SimH sim_h(const char *name, int idx) { hM().push_back({name ? name : "", idx, nullptr}); return (SimH)hM().size() - 1; }
 double sim(SimH h) { return (h >= 0 && h < (SimH)hM().size()) ? rd(hres(h)) : 0; }
 void sim_set(SimH h, double v) { if (h >= 0 && h < (SimH)hM().size()) wr(hres(h), v); }

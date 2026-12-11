@@ -1,8 +1,13 @@
 #include "../../core/t154.h"
 #include "../controls/af_util.h"
 
+namespace t154 { namespace flight_controls { double xp_surface(const char *name); } }
+
 namespace t154 { namespace hydro_logic {
 using namespace af;
+
+static double xs(const char *n) { return flight_controls::xp_surface(n); }
+static const double kNwsMaxRate = 60;
 
 static const Pt electric_pumps_t[] = {{-10000, 0.35}, {0, 0.35}, {2.5, 0.35}, {3.8, 0.35}, {4.15, 0.2}, {4.21, 0}, {1000, 0}};
 
@@ -43,22 +48,22 @@ static void init() {
   brakes_EM_last = get(D_controlls_brake_emerg);
   flap_L_last = sim("sim/flightmodel/controls/wing1l_fla1def");
   flap_R_last = sim("sim/flightmodel/controls/wing1r_fla1def");
-  ail_L_last = sim("sim/flightmodel/controls/wing3l_ail1def");
-  ail_R_last = sim("sim/flightmodel/controls/wing3r_ail1def");
-  spd_brk_inn_L_last = sim("sim/flightmodel/controls/wing1l_spo1def");
-  spd_brk_inn_R_last = sim("sim/flightmodel/controls/wing1r_spo1def");
-  spd_brk_mid_L_last = sim("sim/flightmodel/controls/wing2l_spo2def");
-  spd_brk_mid_R_last = sim("sim/flightmodel/controls/wing2r_spo2def");
-  elev_L_last = sim("sim/flightmodel/controls/hstab1_elv1def");
-  elev_R_last = sim("sim/flightmodel/controls/hstab2_elv1def");
-  rudder_last = sim("sim/flightmodel/controls/vstab2_rud1def");
+  ail_L_last = xs("sim/flightmodel/controls/wing3l_ail1def");
+  ail_R_last = xs("sim/flightmodel/controls/wing3r_ail1def");
+  spd_brk_inn_L_last = xs("sim/flightmodel/controls/wing1l_spo1def");
+  spd_brk_inn_R_last = xs("sim/flightmodel/controls/wing1r_spo1def");
+  spd_brk_mid_L_last = xs("sim/flightmodel/controls/wing2l_spo2def");
+  spd_brk_mid_R_last = xs("sim/flightmodel/controls/wing2r_spo2def");
+  elev_L_last = xs("sim/flightmodel/controls/hstab1_elv1def");
+  elev_R_last = xs("sim/flightmodel/controls/hstab2_elv1def");
+  rudder_last = xs("sim/flightmodel/controls/vstab2_rud1def");
   buster_1_ON = buster_2_ON = buster_3_ON = 0;
   gear_pos_1_last = sim(GEAR, 0);
   gear_pos_2_last = sim(GEAR, 1);
   gear_pos_3_last = sim(GEAR, 2);
   elec_pump_2_start = elec_pump_2_prev = elec_pump_3_start = elec_pump_3_prev = 0;
-  elevon_L_last = sim("sim/flightmodel/controls/wing2l_spo1def");
-  elevon_R_last = sim("sim/flightmodel/controls/wing2r_spo1def");
+  elevon_L_last = xs("sim/flightmodel/controls/wing2l_spo1def");
+  elevon_R_last = xs("sim/flightmodel/controls/wing2r_spo1def");
   elec_pump_2_start_timer = elec_pump_3_start_timer = 0;
 }
 
@@ -179,7 +184,7 @@ static void update() {
   const double main_brakes_feed = (maxd(brakes_L - brakes_L_last, 0) + maxd(brakes_R - brakes_R_last, 0)) * 0.04;
   const double push = 0;
   const double nws = sim("sim/flightmodel/parts/tire_steer_act", 0);
-  const double nws_feed = std::fabs(nws - nws_last) * 0.004 * (1 - push);
+  const double nws_feed = mind(std::fabs(nws - nws_last), kNwsMaxRate * passed) * 0.004 * (1 - push);
   nws_last = nws;
   brakes_L_last = brakes_L;
   brakes_R_last = brakes_R;
@@ -204,17 +209,17 @@ static void update() {
   if (power27L) { buster_1_ON = get(D_switchers_console_buster_on_1); buster_2_ON = get(D_switchers_console_buster_on_2); }
   if (power27R) buster_3_ON = get(D_switchers_console_buster_on_3);
 
-  const double ail_L_now = sim("sim/flightmodel/controls/wing3l_ail1def") / 20;
-  const double ail_R_now = sim("sim/flightmodel/controls/wing3r_ail1def") / 20;
-  const double spd_brk_inn_L_now = get(D_anim_spd_brk_inn_left) / 50;
-  const double spd_brk_inn_R_now = get(D_anim_spd_brk_inn_right) / 50;
-  const double spd_brk_mid_L_now = sim("sim/cockpit2/controls/speedbrake_ratio");
-  const double spd_brk_mid_R_now = spd_brk_mid_L_now;
-  const double elevon_L_now = get(D_controlls_spoil_L_phys) / 45;
-  const double elevon_R_now = get(D_controlls_spoil_R_phys) / 45;
-  const double elev_L_now = sim("sim/flightmodel/controls/hstab1_elv1def") / get(D_controlls_elev_coeff) / 22.5;
-  const double elev_R_now = sim("sim/flightmodel/controls/hstab2_elv1def") / get(D_controlls_elev_coeff) / 22.5;
-  const double rudder_now = sim("sim/flightmodel/controls/vstab2_rud1def") / 25;
+  const double ail_L_now = xs("sim/flightmodel/controls/wing3l_ail1def") / 20;
+  const double ail_R_now = xs("sim/flightmodel/controls/wing3r_ail1def") / 20;
+  const double spd_brk_inn_L_now = xs("sim/flightmodel/controls/wing1l_spo1def") / 50;
+  const double spd_brk_inn_R_now = xs("sim/flightmodel/controls/wing1r_spo1def") / 50;
+  const double spd_brk_mid_L_now = xs("sim/flightmodel/controls/wing2l_spo2def") / 45;
+  const double spd_brk_mid_R_now = xs("sim/flightmodel/controls/wing2r_spo2def") / 45;
+  const double elevon_L_now = xs("sim/flightmodel/controls/wing2l_spo1def") / 45;
+  const double elevon_R_now = xs("sim/flightmodel/controls/wing2r_spo1def") / 45;
+  const double elev_L_now = xs("sim/flightmodel/controls/hstab1_elv1def") / get(D_controlls_elev_coeff) / 22.5;
+  const double elev_R_now = xs("sim/flightmodel/controls/hstab2_elv1def") / get(D_controlls_elev_coeff) / 22.5;
+  const double rudder_now = xs("sim/flightmodel/controls/vstab2_rud1def") / 25;
 
   const double ailerons_feed = (std::fabs(ail_L_now - ail_L_last) + std::fabs(ail_R_now - ail_R_last)) * base_feed * 0.49;
   const double elev_feed = (std::fabs(elev_L_now - elev_L_last) + std::fabs(elev_R_now - elev_R_last)) * base_feed;

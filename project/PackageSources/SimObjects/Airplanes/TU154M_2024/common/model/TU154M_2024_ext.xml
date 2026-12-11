@@ -25,7 +25,7 @@
 		<Component ID="XP_ANIMATIONS">
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_sim_aircraft_parts_acf_gear_deploy_3</ANIM_NAME>
-				<ANIM_CODE>(L:T154_HOST_READY) if{ (L:T154_anim_light_open_left) } els{ 0 } 0 - 1 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154_HOST_READY) if{ (L:T154_anim_light_open_right) } els{ 0 } 0 - 1 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
@@ -40,7 +40,7 @@
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_sim_aircraft_parts_acf_gear_deploy_6</ANIM_NAME>
-				<ANIM_CODE>(L:T154_HOST_READY) if{ (L:T154_anim_light_open_right) } els{ 0 } 0 - 1 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154_HOST_READY) if{ (L:T154_anim_light_open_left) } els{ 0 } 0 - 1 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
@@ -2180,6 +2180,355 @@
 				</MouseRect>
 			</Component>
 		</Component>
+		<!-- T154_WALKR begin -->
+		<Component ID="VIS_aux_stuff_m002_clk" Node="aux_stuff_m002_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_chock_l) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m000_clk" Node="aux_stuff_m000_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_chock_r) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s01_clk" Node="aux_stuff_m005_s01_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s01) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s02_clk" Node="aux_stuff_m005_s02_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s02) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s03_clk" Node="aux_stuff_m005_s03_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s03) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s04_clk" Node="aux_stuff_m005_s04_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s04) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s05_clk" Node="aux_stuff_m005_s05_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s05) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s06_clk" Node="aux_stuff_m005_s06_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s06) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s07_clk" Node="aux_stuff_m005_s07_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s07) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s08_clk" Node="aux_stuff_m005_s08_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s08) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s09_clk" Node="aux_stuff_m005_s09_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s09) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s10_clk" Node="aux_stuff_m005_s10_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s10) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s11_clk" Node="aux_stuff_m005_s11_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s11) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s12_clk" Node="aux_stuff_m005_s12_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s12) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m005_s13_clk" Node="aux_stuff_m005_s13_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s13) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m003_clk" Node="aux_stuff_m003_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s12) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_m004_clk" Node="aux_stuff_m004_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_s13) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_1_m000_eng1_in_clk" Node="aux_stuff_1_m000_eng1_in_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_eng1) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_1_m000_eng1_ex_clk" Node="aux_stuff_1_m000_eng1_ex_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_eng1) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_1_m000_eng2_in_clk" Node="aux_stuff_1_m000_eng2_in_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_eng2) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_1_m000_eng2_ex_clk" Node="aux_stuff_1_m000_eng2_ex_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_eng2) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_1_m000_eng3_in_clk" Node="aux_stuff_1_m000_eng3_in_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_eng3) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="VIS_aux_stuff_1_m000_eng3_ex_clk" Node="aux_stuff_1_m000_eng3_ex_clk">
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_cov_eng3) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="T154_WALKR">
+			<Component ID="T154_WALKR_CHOCKS_L" Node="aux_stuff_m002_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Wheel chocks, left gear</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_chock_l, number) 1 (&gt;L:1:T154G_chock_l, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_CHOCKS_R" Node="aux_stuff_m000_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Wheel chocks, right gear</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_chock_r, number) 1 (&gt;L:1:T154G_chock_r, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S01" Node="aux_stuff_m005_s01_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s01, number) 1 (&gt;L:1:T154G_s01, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S02" Node="aux_stuff_m005_s02_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s02, number) 1 (&gt;L:1:T154G_s02, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S03" Node="aux_stuff_m005_s03_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s03, number) 1 (&gt;L:1:T154G_s03, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S04" Node="aux_stuff_m005_s04_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s04, number) 1 (&gt;L:1:T154G_s04, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S05" Node="aux_stuff_m005_s05_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s05, number) 1 (&gt;L:1:T154G_s05, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S06" Node="aux_stuff_m005_s06_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s06, number) 1 (&gt;L:1:T154G_s06, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S07" Node="aux_stuff_m005_s07_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s07, number) 1 (&gt;L:1:T154G_s07, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S08" Node="aux_stuff_m005_s08_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s08, number) 1 (&gt;L:1:T154G_s08, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S09" Node="aux_stuff_m005_s09_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s09, number) 1 (&gt;L:1:T154G_s09, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S10" Node="aux_stuff_m005_s10_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s10, number) 1 (&gt;L:1:T154G_s10, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S11" Node="aux_stuff_m005_s11_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s11, number) 1 (&gt;L:1:T154G_s11, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S12" Node="aux_stuff_m005_s12_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s12, number) 1 (&gt;L:1:T154G_s12, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_S13" Node="aux_stuff_m005_s13_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s13, number) 1 (&gt;L:1:T154G_s13, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_R12" Node="aux_stuff_m003_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s12, number) 1 (&gt;L:1:T154G_s12, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_SENSORS_R13" Node="aux_stuff_m004_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Pitot / static cover</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_s13, number) 1 (&gt;L:1:T154G_s13, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_ENGINES_1_IN" Node="aux_stuff_1_m000_eng1_in_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Engine 1 covers</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_eng1, number) 1 (&gt;L:1:T154G_eng1, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_ENGINES_1_EX" Node="aux_stuff_1_m000_eng1_ex_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Engine 1 covers</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_eng1, number) 1 (&gt;L:1:T154G_eng1, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_ENGINES_2_IN" Node="aux_stuff_1_m000_eng2_in_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Engine 2 covers</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_eng2, number) 1 (&gt;L:1:T154G_eng2, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_ENGINES_2_EX" Node="aux_stuff_1_m000_eng2_ex_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Engine 2 covers</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_eng2, number) 1 (&gt;L:1:T154G_eng2, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_ENGINES_3_IN" Node="aux_stuff_1_m000_eng3_in_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Engine 3 covers</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_eng3, number) 1 (&gt;L:1:T154G_eng3, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+			<Component ID="T154_WALKR_ENGINES_3_EX" Node="aux_stuff_1_m000_eng3_ex_clk">
+				<MouseRect>
+					<Cursor>Hand</Cursor>
+					<TooltipID>Engine 3 covers</TooltipID>
+					<MouseFlags>LeftSingle+LeftRelease</MouseFlags>
+					<CallbackCode>
+						<Code>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154G_eng3, number) 1 (&gt;L:1:T154G_eng3, number) }</Code>
+					</CallbackCode>
+				</MouseRect>
+			</Component>
+		</Component>
+		<!-- T154_WALKR end -->
 		<!-- T154_WALK end -->
 		<Component ID="T154_FX_CONTRAIL_QUAD">
 			<UseTemplate Name="ASOBO_CONTRAIL_QUAD_FX">

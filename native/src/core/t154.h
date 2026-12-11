@@ -32,6 +32,7 @@ void run_command_name(const char *name, Phase ph);
 
 double sim(const char *xp_dref, int idx = -1);
 void sim_set(const char *xp_dref, double v, int idx = -1);
+void sim_set_force(const char *xp_dref, double v, int idx = -1);
 typedef int SimH;
 SimH sim_h(const char *xp_dref, int idx = -1);
 double sim(SimH h);

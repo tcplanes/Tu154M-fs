@@ -25,6 +25,7 @@ struct Pref {
   double callout = 1.0, brightness = 0.85, volume = 0.6, eng_vol = 1.0, env_vol = 1.0, alt_scatter = 0.5; int orient = 0; char simbrief[64] = ""; int loadscreen = 1;
   char fltno[8] = ""; int tablet = 1; int autologin = 0;
   int cabin = 1;
+  int nvu_ovhd = 0;
 };
 static Pref P;
 static double pref_dirty_t = -1;
@@ -65,6 +66,7 @@ static void load_prefs() {
     else if (!strcmp(k, "tablet")) P.tablet = 1;
     else if (!strcmp(k, "autologin")) P.autologin = atoi(v);
     else if (!strcmp(k, "cabin_v30")) P.cabin = atoi(v) != 0;
+    else if (!strcmp(k, "nvu_ovhd2")) P.nvu_ovhd = atoi(v) != 0;
     else if (!strcmp(k, "co_off")) snd::callouts::load(v);
   }
   fclose(f);
@@ -76,6 +78,7 @@ static void save_prefs() {
              "simbrief=%s\nloadscreen=%d\nfltno=%s\ntablet=%d\nautologin=%d\ncabin_v30=%d\neng_vol=%g\nenv_vol=%g\nalt_scatter=%g\n",
           P.lang, P.wallpaper, P.accent, P.dark, P.voice, P.brt_auto, P.callout, P.brightness, P.volume, P.orient, P.simbrief,
           P.loadscreen, P.fltno, P.tablet, P.autologin, P.cabin, P.eng_vol, P.env_vol, P.alt_scatter);
+  fprintf(f, "nvu_ovhd2=%d\n", P.nvu_ovhd);
   fprintf(f, "co_off=%s\n", snd::callouts::save());
   fclose(f);
 }
@@ -153,6 +156,9 @@ bool loadscreen() { return P.loadscreen != 0; }
 void set_loadscreen(bool on) { prefv(P.loadscreen, on ? 1 : 0); dirty(); }
 bool cabin_shown() { return P.cabin != 0; }
 void set_cabin_shown(bool on) { prefv(P.cabin, on ? 1 : 0); set(D_cabin_hidden, on ? 0 : 1); dirty(); }
+static int lv_nvu_ovhd = -1;
+bool nvu_ovhd_shown() { return P.nvu_ovhd != 0; }
+void set_nvu_ovhd_shown(bool on) { prefv(P.nvu_ovhd, on ? 1 : 0); dirty(); }
 int accent() { return (int)get(dr_accent); }
 void set_accent(int k) { set(dr_accent, k); prefv(P.accent, k); }
 bool dark() { return get(dr_dark) == 1; }
@@ -305,6 +311,7 @@ int power() { return (int)get(dr_power); }
 bool locked() { return get(dr_locked) == 1; }
 void unlock() { set(dr_locked, 0); sound("startup"); dirty(); }
 void sleep() { set(dr_power, 2); }
+void power_on() { if (get(dr_power) != 1) set(dr_power, 1); }
 void shutdown() { set(dr_power, 0); }
 void signout() { set(dr_locked, 1); set_start_menu(0); dirty(); }
 static double restart_at = -1;
@@ -416,6 +423,8 @@ static void update() {
   brightness_update(dt);
   toasts_age();
   { const double h = P.cabin ? 0 : 1; if (get(D_cabin_hidden) != h) set(D_cabin_hidden, h); }
+  if (lv_nvu_ovhd < 0) lv_nvu_ovhd = lvar_id("T154_opt_nvu_ovhd_off");
+  lvar_set(lv_nvu_ovhd, P.nvu_ovhd ? 0 : 1);
   int o = (int)get(dr_orient);
   if (o != last_orient_pref) { if (last_orient_pref >= 0 && !schook::slave) prefv(P.orient, o); last_orient_pref = o; dirty(); }
   double r = get(dr_rot);

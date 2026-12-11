@@ -1,10 +1,24 @@
 #include "../../core/t154.h"
 #include "af_util.h"
+#include <cstring>
 
 namespace t154 { namespace flight_controls {
 using namespace af;
 
-static inline void surf(const char *, double) {}
+static const char *const kSurfNames[] = {
+  "sim/flightmodel/controls/wing3l_ail1def", "sim/flightmodel/controls/wing3r_ail1def", "sim/flightmodel/controls/wing2l_spo1def",
+  "sim/flightmodel/controls/wing2r_spo1def", "sim/flightmodel/controls/wing2l_spo2def", "sim/flightmodel/controls/wing2r_spo2def",
+  "sim/flightmodel/controls/wing1l_spo1def", "sim/flightmodel/controls/wing1r_spo1def", "sim/flightmodel/controls/hstab1_elv1def",
+  "sim/flightmodel/controls/hstab2_elv1def", "sim/flightmodel/controls/vstab2_rud1def"};
+static const int kSurfN = (int)(sizeof kSurfNames / sizeof kSurfNames[0]);
+static double g_surf[sizeof kSurfNames / sizeof kSurfNames[0]];
+static inline void surf(const char *n, double v) {
+  for (int i = 0; i < kSurfN; i++) if (!std::strcmp(n, kSurfNames[i])) { g_surf[i] = std::isfinite(v) ? v : 0; return; }
+}
+double xp_surface(const char *n) {
+  for (int i = 0; i < kSurfN; i++) if (!std::strcmp(n, kSurfNames[i])) return g_surf[i];
+  return 0;
+}
 
 static double buster_1_ON, buster_2_ON, buster_3_ON;
 static double roll_pos_act, pitch_pos_act, yaw_pos_act;
@@ -37,6 +51,7 @@ static void init() {
   cockpit_yoke_pitch = 0;
   stab_inc_ok = true;
   stab_inc_t = 0;
+  for (double &v : g_surf) v = 0;
 }
 
 static void stab_inc_pin(double dt) {

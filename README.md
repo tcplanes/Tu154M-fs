@@ -28,8 +28,8 @@
 
 <p align="center"><img src="docs/images/features.png" alt="Feature overview" width="100%"></p>
 
-The aircraft is one package, **`tu154m-fs-native`**, for MSFS 2024 or MSFS 2020: 3D model, cockpit, 2 liveries (each
-also with a Polish-cockpit variant), sounds, panel gauges and the simulation of every system (electrics, hydraulics,
+The aircraft is one package, **`tu154m-fs-native`**, for MSFS 2024 or MSFS 2020: 3D model, cockpit, the Blank livery
+(also with Polish-cockpit and English-cockpit variants), sounds, panel gauges and the simulation of every system (electrics, hydraulics,
 fuel, engines, ABSU, FMS, NVU, radios, EFB). Every system runs **inside the simulator** in a WebAssembly gauge, so
 there is nothing else to install or start.
 
@@ -39,13 +39,13 @@ and SRPBZ terrain warning). The KLN 90B unit itself is a separate free download,
 
 ## Liveries and paint kit
 
-One livery comes with the aircraft: **Blank**, a plain white base for your own designs, also as **Blank [PL cockpit]** with the beige Polish cockpit.
+One livery comes with the aircraft: **Blank**, a plain white base for your own designs, also as **Blank [PL cockpit]** with the beige Polish cockpit and **Blank [EN cockpit]** with English cockpit labels.
 
 The paint kit is a separate download on the release page (`Tu154M-fs_paintkit_<release>.zip`). It has blank 4096 x 4096 textures, UV wireframe overlays for fuselage, wings, engines and gear, a ready-made example livery folder and a short guide.
 
 ### Installing a livery
 
-**MSFS 2024:** a livery package drops its folder into `SimObjects\Airplanes\TU154M_2024\liveries\TU154M\<Livery>` of its own
+**MSFS 2024:** a livery package drops its folder into `SimObjects\Airplanes\TU154M_NATIVE\liveries\TU154M\<Livery>` of its own
 Community package (with `livery.cfg`, `texture.exterior` and `thumbnail`). Install it like any other Community package.
 
 **MSFS 2020:** MSFS 2020 has no modular liveries. A 2020 livery is its own small Community package that points at the
@@ -54,12 +54,12 @@ aircraft:
 ```
 my-tu154-livery\
   layout.json, manifest.json                     (the SDK package tool or a layout generator makes it)
-  SimObjects\Airplanes\TU154M_2024_MYLIVERY\
-    aircraft.cfg                                 [VARIATION] base_container = "..\TU154M_2024"
+  SimObjects\Airplanes\TU154M_NATIVE_MYLIVERY\
+    aircraft.cfg                                 [VARIATION] base_container = "..\TU154M_NATIVE"
                                                  [FLTSIM.0] title = "Tupolev Tu-154M My Airline", texture = "MYLIVERY"
     texture.MYLIVERY\
       fuselage.png.dds, wings.png.dds, ...       (DDS from the MSFS 2020 SDK package tool, not plain PNG)
-      texture.cfg                                [fltsim] fallback.1 = ..\..\TU154M_2024\texture
+      texture.cfg                                [fltsim] fallback.1 = ..\..\TU154M_NATIVE\texture
 ```
 
 1. Make the textures with the paint kit and compile them with the MSFS 2020 SDK (`fspackagetool`), or take a livery that
@@ -70,6 +70,42 @@ my-tu154-livery\
 
 A livery folder made for MSFS 2024 (`liveries\TU154M\...`) does not load in MSFS 2020 as it is: move its textures into a
 `texture.<NAME>` folder as above.
+
+### English cockpit for any livery
+
+The English cockpit labels live in the aircraft package (`texture.EN`); a livery only has to point at them. Liveries
+that do not offer an `[EN cockpit]` variant get one with a second livery entry that uses the same exterior:
+
+**MSFS 2024:** next to the livery folder `liveries\TU154M\<Livery>`, add a folder `liveries\TU154M\<Livery>_EN`:
+
+```
+<Livery>_EN\
+  livery.cfg               copy of the livery's livery.cfg, with  name = "<Livery name> [EN cockpit]"
+  thumbnail\               copy of the livery's thumbnail folder
+  texture.exterior\
+    texture.cfg            [fltsim]
+                           fallback.1=..\..\<Livery>\texture.exterior
+                           fallback.2=..\..\..\..\common\texture
+  texture.interior\
+    texture.cfg            [fltsim]
+                           fallback.1=..\..\..\..\common\texture.EN
+                           fallback.2=..\..\..\..\common\texture
+```
+
+Run a layout generator on the livery package's `layout.json` and restart MSFS. The new entry shows in the livery menu.
+
+**MSFS 2020:** in the livery package's `aircraft.cfg`, copy the livery's `[FLTSIM.n]` section to the next free number,
+give it a new `title` ending in `[EN cockpit]` and `texture = "MYLIVERY_EN"`, then add a folder `texture.MYLIVERY_EN`
+with only this `texture.cfg`:
+
+```
+[fltsim]
+fallback.1=..\texture.MYLIVERY
+fallback.2=..\..\TU154M_NATIVE\texture.EN
+fallback.3=..\..\TU154M_NATIVE\texture
+```
+
+Run a layout generator on its `layout.json` and restart MSFS.
 
 ## Requirements
 
@@ -274,10 +310,12 @@ Page 2 of HOLDING shows the phase and the number of laps.
 
 The cockpit follows the **livery**. In the MSFS livery menu, choose:
 - **Blank** for the standard **green** cockpit with Russian labels,
-- **Blank [PL cockpit]** for the **beige** Polish Tu-154M with Polish labels.
+- **Blank [PL cockpit]** for the **beige** Polish Tu-154M with Polish labels,
+- **Blank [EN cockpit]** for the green cockpit with **English** labels.
 
 The toolbar menu (**Cockpit › Cockpit look**) shows which cockpit is loaded. For your own livery, end its name with
-`[PL cockpit]` to get the beige cockpit.
+`[PL cockpit]` to get the beige cockpit. For English labels on your own livery, see
+[English cockpit for any livery](#english-cockpit-for-any-livery).
 </details>
 
 <details>

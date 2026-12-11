@@ -84,7 +84,7 @@ static void upd(int n) {
     if (freq_100 > 117) freq_100 = 108; else if (freq_100 < 108) freq_100 = 117;
     if (freq_10 > 95) freq_10 = 0; else if (freq_10 < 0) freq_10 = 95;
     const double f_new = freq_100 * 100 + freq_10;
-    if (std::fabs(f_new - freq_in) > 0.5) { sim_set(I.frequency, f_new); s.pend_v = f_new; s.pend_t = run_time(); }
+    if (std::fabs(f_new - freq_in) > 0.5) { sim_set_force(I.frequency.n, f_new, I.frequency.i); s.pend_v = f_new; s.pend_t = run_time(); }
   }
   s.knob_last_L = lk; s.knob_last_R = rk;
   double dist = sim(I.distance);

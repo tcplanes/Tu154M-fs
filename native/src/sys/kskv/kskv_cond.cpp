@@ -46,6 +46,11 @@ static double duct_set_c(double knob) {
   return (k - 20) * 5;
 }
 
+static double art_gain(double err) {
+  const double k = std::fabs(err) / 5;
+  return k < 1 ? 1 : (k > 6 ? 6 : k);
+}
+
 static void pulse(double &p, double lo, double pause, double passed) {
   if (p >= lo && p < pause) p = p + passed; else p = -2.5;
 }
@@ -101,17 +106,19 @@ static void update() {
   if (power_L) {
     if (tth_L_mode == 1 && art_mode == 1 && art_th_L_pulse < 0) {
       if (art_th_L_pulse == -2.5) art_th_L_pulse = -1.25;
+      const double k = art_gain(cold_tube_act_L - tth_L_temp_set);
       if (cold_tube_act_L > tth_L_temp_set + 1 && cold_tube_vvr_reg_L < 0.01)
-        cold_tube_th_reg_L = cold_tube_th_reg_L - passed * 0.02;
+        cold_tube_th_reg_L = cold_tube_th_reg_L - passed * 0.02 * k;
       else if (cold_tube_act_L < tth_L_temp_set - 1)
-        cold_tube_th_reg_L = cold_tube_th_reg_L + passed * 0.02 * bool2int(get(D_bleed_cold_tube1_t) < 57);
+        cold_tube_th_reg_L = cold_tube_th_reg_L + passed * 0.02 * k * bool2int(get(D_bleed_cold_tube1_t) < 57);
     } else if (tth_L_mode == 2) cold_tube_th_reg_L = cold_tube_th_reg_L - passed * 0.02;
     else if (tth_L_mode == 3) cold_tube_th_reg_L = cold_tube_th_reg_L + passed * 0.02;
     if (vvr_L_mode == 1 && art_mode == 1 && art_vvr_L_pulse < 0) {
       if (art_vvr_L_pulse == -2.5) art_vvr_L_pulse = -1.1;
+      const double k = art_gain(cold_tube_act_L - tth_L_temp_set);
       if (cold_tube_act_L < tth_L_temp_set - 1 && cold_tube_th_reg_L > 0.99)
-        cold_tube_vvr_reg_L = cold_tube_vvr_reg_L + passed * 0.02 * bool2int(get(D_bleed_cold_tube1_t) < 56);
-      else if (cold_tube_act_L > tth_L_temp_set + 1) cold_tube_vvr_reg_L = cold_tube_vvr_reg_L - passed * 0.02;
+        cold_tube_vvr_reg_L = cold_tube_vvr_reg_L + passed * 0.02 * k * bool2int(get(D_bleed_cold_tube1_t) < 56);
+      else if (cold_tube_act_L > tth_L_temp_set + 1) cold_tube_vvr_reg_L = cold_tube_vvr_reg_L - passed * 0.02 * k;
     } else if (vvr_L_mode == 2) cold_tube_vvr_reg_L = cold_tube_vvr_reg_L - passed * 0.02;
     else if (vvr_L_mode == 3) cold_tube_vvr_reg_L = cold_tube_vvr_reg_L + passed * 0.02;
     if (vvr_L_sw == 2) {
@@ -150,17 +157,19 @@ static void update() {
   if (power_R) {
     if (tth_R_mode == 1 && art_mode == 1 && art_th_R_pulse < 0) {
       if (art_th_R_pulse == -2.5) art_th_R_pulse = -1.3;
+      const double k = art_gain(cold_tube_act_R - tth_R_temp_set);
       if (cold_tube_act_R > tth_R_temp_set + 1 && cold_tube_vvr_reg_R < 0.01)
-        cold_tube_th_reg_R = cold_tube_th_reg_R - passed * 0.02;
+        cold_tube_th_reg_R = cold_tube_th_reg_R - passed * 0.02 * k;
       else if (cold_tube_act_R < tth_R_temp_set - 1)
-        cold_tube_th_reg_R = cold_tube_th_reg_R + passed * 0.02 * bool2int(get(D_bleed_cold_tube2_t) < 57);
+        cold_tube_th_reg_R = cold_tube_th_reg_R + passed * 0.02 * k * bool2int(get(D_bleed_cold_tube2_t) < 57);
     } else if (tth_R_mode == 2) cold_tube_th_reg_R = cold_tube_th_reg_R - passed * 0.02;
     else if (tth_R_mode == 3) cold_tube_th_reg_R = cold_tube_th_reg_R + passed * 0.02;
     if (vvr_R_mode == 1 && art_mode == 1 && art_vvr_R_pulse < 0) {
       if (art_vvr_R_pulse == -2.5) art_vvr_R_pulse = -1.35;
+      const double k = art_gain(cold_tube_act_R - tth_R_temp_set);
       if (cold_tube_act_R < tth_R_temp_set - 1 && cold_tube_th_reg_R > 0.99)
-        cold_tube_vvr_reg_R = cold_tube_vvr_reg_R + passed * 0.02 * bool2int(get(D_bleed_cold_tube1_t) < 56);
-      else if (cold_tube_act_R > tth_R_temp_set + 1) cold_tube_vvr_reg_R = cold_tube_vvr_reg_R - passed * 0.02;
+        cold_tube_vvr_reg_R = cold_tube_vvr_reg_R + passed * 0.02 * k * bool2int(get(D_bleed_cold_tube2_t) < 56);
+      else if (cold_tube_act_R > tth_R_temp_set + 1) cold_tube_vvr_reg_R = cold_tube_vvr_reg_R - passed * 0.02 * k;
     } else if (vvr_R_mode == 2) cold_tube_vvr_reg_R = cold_tube_vvr_reg_R - passed * 0.02;
     else if (vvr_R_mode == 3) cold_tube_vvr_reg_R = cold_tube_vvr_reg_R + passed * 0.02;
     if (vvr_hold_timer > 5) {

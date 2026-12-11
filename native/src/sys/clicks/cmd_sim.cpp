@@ -73,6 +73,7 @@ static void sim_update(double dt) {
   if (ap_off_left <= 0) { ap_off_left = -1; run_sim_command("sim/autopilot/fdir_toggle", END); }
 }
 void ap_off_press() {
+  { static long n = 0; if (++n <= 20 || n % 50 == 0) log("absu: MSFS autopilot key (AP_MASTER / AUTOPILOT_OFF / DISENGAGE) -> yoke AP disconnect (#%ld)", n); }
   if (ap_off_left < 0) run_sim_command("sim/autopilot/fdir_toggle", BEGIN);
   ap_off_left = 0.3;
 }

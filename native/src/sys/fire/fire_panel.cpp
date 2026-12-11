@@ -39,6 +39,11 @@ static void update() {
   put(D_lights_fire_fire_eng_1, mx(bool2int(ef1 == 2 || get(D_lights_button_fire_eng_1) > 0) * k, test_btn));
   put(D_lights_fire_fire_eng_2, mx(bool2int(ef2 == 2 || get(D_lights_button_fire_eng_2) > 0) * k, test_btn));
   put(D_lights_fire_fire_eng_3, mx(bool2int(ef3 == 2 || get(D_lights_button_fire_eng_3) > 0) * k, test_btn));
+  static const D kFuelVlv[3] = {D_fuel_fire_vlv_open_1, D_fuel_fire_vlv_open_2, D_fuel_fire_vlv_open_3};
+  static const D kFuelOff[3] = {D_lights_fire_fuel_off_eng_1, D_lights_fire_fuel_off_eng_2, D_lights_fire_fuel_off_eng_3};
+  for (int e = 0; e < 3; e++) put(kFuelOff[e], mx(bool2int(get(kFuelVlv[e]) < 0.5) * k, test_btn));
+  put(D_lights_fire_turn_on_spz, mx((1 - power_sw) * lamps_brt * day_night, test_btn));
+
   put(D_lights_small_throttle_1_fire,
       mx(bool2int(ef1 > 0 || get(D_lights_engines_eng1_dangerous_vibro) > 0) * lamps_brt, test_btn));
   put(D_lights_small_throttle_2_fire,

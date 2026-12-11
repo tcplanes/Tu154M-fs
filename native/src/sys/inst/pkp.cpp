@@ -21,11 +21,13 @@ static const Ids kIds[2] = {
 struct St {
   double ire, rc, rs, roff, ipe, pc, ps, pabsu, poff, pr, pp, tc, cold_seen, rs2, ps2, vpl, hpl, vact, hact, spinup;
   bool notLoaded;
+  bool ready, inited;
 };
 static St st[2];
 static const SimRef theta = XP("sim/flightmodel/position/theta"), phi = XP("sim/flightmodel/position/phi"),
   N1 = XPI("sim/flightmodel/engine/ENGN_N2_", 1), N2 = XPI("sim/flightmodel/engine/ENGN_N2_", 0), N3 = XPI("sim/flightmodel/engine/ENGN_N2_", 2);
 static double drift(double a, double b) { double r = rnd01(); return (a + (b - a) * r) * (rnd_int(0, 1) * 2 - 1); }
+static double wrap180(double a) { while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
 static void toward(double &v, double th, double rate) { if (v > th) v -= rate; else if (v < -th) v += rate; else v = 0; }
 
 void init() {
@@ -83,6 +85,10 @@ static void upd(const Ids &I, St &s) {
   s.rs2 += rd * passed * 5;
   s.ps2 += (s.ps - s.ps2) * passed * 5;
   double flag = b2i(!power || arrest || G(I.pkp_fail) == 1);
+  const bool failed = sim(I.fail) >= 6 || G(I.pkp_fail) == 1;
+  if (!power && !failed) s.inited = false;
+  if (power && !arrest && s.spinup >= 110 && std::fabs(wrap180(s.rs - phi())) < 3 && std::fabs(s.pabsu - theta()) < 3) s.inited = true;
+  s.ready = s.inited && !arrest;
   double mode = G(I.absu_pnp_mode);
   double absu_roll = G(D_absu_absu_roll_flag), absu_pitch = G(D_absu_absu_pitch_flag);
   bool land_prep = G(D_switchers_console_absu_landing_on) > 0, nav_prep = G(D_switchers_console_absu_nav_on) > 0;
@@ -123,6 +129,7 @@ static void upd(const Ids &I, St &s) {
   }
 }
 void erect() { for (auto &s : st) { s.ire = s.ipe = s.pr = s.pp = s.rc = s.pc = 0; } }
+bool ready(int i) { return i >= 0 && i < 2 && st[i].ready; }
 void update_l() { upd(kIds[0], st[0]); }
 void update_r() { upd(kIds[1], st[1]); }
 }}}
