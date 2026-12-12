@@ -1,4 +1,6 @@
+#include <cstring>
 #include "xt.h"
+#include "../avx/navdb.h"
 
 namespace t154 {
 namespace xt {
@@ -27,7 +29,39 @@ KEY(m, 13) KEY(n, 14) KEY(o, 15) KEY(p, 16) KEY(q, 17) KEY(r, 18) KEY(s, 19) KEY
 KEY(x, 24) KEY(y, 25) KEY(z, 26)
 #undef KEY
 
-void calc_fork(int, double) {}
+// Convergence (fork) for the tablet: airports from the simulator's airport list, variation from mag_dec.dat (east +):
+//   fork = var_dep - var_arr - (lon_dep - lon_arr) * sin(mean lat); the destination elevation also goes to the QFE page.
+bool icao_of(int w, char *out) {
+  for (int i = 0; i < 4; i++) {
+    const int c = (int)std::floor(xg(F[4 * w + i]));
+    if (c < 1 || c > 26) return false;
+    out[i] = (char)('A' + c - 1);
+  }
+  out[4] = 0;
+  return true;
+}
+const avx::navdb::Rec *airport(const char *icao) {
+  const int ref = avx::navdb::find(nullptr, icao, nullptr, nullptr, nullptr, avx::navdb::T_AIRPORT);
+  const avx::navdb::Rec *r = ref >= 0 ? avx::navdb::rec(ref) : nullptr;
+  return r && (r->type & avx::navdb::T_AIRPORT) && std::strcmp(r->id, icao) == 0 ? r : nullptr;
+}
+void calc_fork(int phase, double) {
+  if (phase != 0) return;
+  char dep[5], arr[5];
+  if (!icao_of(0, dep) || !icao_of(1, arr)) return;
+  const avx::navdb::Rec *a = airport(dep), *b = airport(arr);
+  double va = 0, vb = 0;
+  if (!a || !b || !avx::navdb::magvar(a->lat, a->lon, &va) || !avx::navdb::magvar(b->lat, b->lon, &vb)) {
+    log("efb fork: %s %s not available (airports %d/%d, nav data %d)", dep, arr, a != nullptr, b != nullptr, avx::navdb::xplm_ready());
+    return;
+  }
+  double dlon = a->lon - b->lon;
+  if (dlon > 180) dlon -= 360; else if (dlon < -180) dlon += 360;   // shorter way round the antimeridian
+  const double fork = va - vb - dlon * std::sin((a->lat + b->lat) * 0.5 * M_PI / 180);
+  xs(D_simc_t154_efb_fork_result, fork);
+  xs(D_simc_t154_efb_qfe_elev, std::floor(b->elev_m / 0.3048 * 0.2) * 5);
+  log("efb fork: %s var %.2f, %s var %.2f, dlon %.2f -> %.2f deg", dep, va, arr, vb, -dlon, fork);
+}
 void wxr_req(int phase, double) {
   if (phase == 2) { xs(D_simc_t154_efb_kbp_popup, 0); xs(D_simc_t154_efb_kbp_select, 0); }
 }
