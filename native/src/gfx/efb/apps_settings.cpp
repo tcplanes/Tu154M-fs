@@ -452,9 +452,15 @@ static float sec_controls(float x, float y, float w) {
 static float sec_cockpit(float x, float y, float w) {
   y = sec_title(x, y, w, TX_se_cockpit, TX_se_cockpit_sub);
   y = row_value(x, y, w, L(TX_st_cockpit),
+                #ifdef T154_MSFS2020
                 T3("Кабина задаётся ливреей: бежевая польская кабина - ливрея \"[PL cockpit]\", надписи на английском - ливрея \"[EN cockpit]\" (меню ливрей MSFS).",
                    "The cockpit follows the livery: the beige Polish cockpit is the \"[PL cockpit]\" livery, English panel labels the \"[EN cockpit]\" livery (MSFS livery menu).",
                    "Kokpit zależy od malowania: beżowy polski kokpit to malowanie \"[PL cockpit]\", angielskie napisy to malowanie \"[EN cockpit]\" (menu malowań MSFS)."),
+#else
+                T3("Кабину выбирают вариантом самолёта (English cockpit / Polish cockpit) или ливреей \"[EN cockpit]\" / \"[PL cockpit]\".",
+                   "Choose the cockpit with the aircraft variant (English cockpit / Polish cockpit) or with an \"[EN cockpit]\" / \"[PL cockpit]\" livery.",
+                   "Kokpit wybiera się wariantem samolotu (English cockpit / Polish cockpit) albo malowaniem \"[EN cockpit]\" / \"[PL cockpit]\"."),
+#endif
                 nullptr, ri(get(EDR("tu154b2/custom/cockpit/look"))) == 1 ? L(TX_st_cockpit_beige) : L(TX_st_cockpit_green));
   return livery_save(x, y, w);
 }

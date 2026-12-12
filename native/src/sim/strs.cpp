@@ -41,6 +41,9 @@ void livery_tick() {
   const LiveryRow *r = lookup(name);
   gPath = r ? std::string(AC) + "/liveries/" + r->xp + "/" : "";
   gLook = r ? r->look : (name.find("[PL cockpit]") != std::string::npos ? 1 : 0);
+#ifndef T154_MSFS2020
+  if (!gLook && std::string(plat::calc_str("(A:TITLE, string)")).find("[PL cockpit]") != std::string::npos) gLook = 1;
+#endif
   std::string atc = plat::calc_str("(A:ATC ID, string)");
   gTail = (r && *r->atc) ? r->atc : (atc.empty() ? "555" : atc);
   *slot_of("tu154b2/custom/cockpit/look", -1) = gLook;

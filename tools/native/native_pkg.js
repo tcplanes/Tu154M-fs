@@ -107,6 +107,7 @@ if (!CLASSIC) for (const t of ['thumbnail.png', 'thumbnail_button.png', 'thumbna
   const b = path.join(so, 'liveries/TU154M/Blank/thumbnail', t);
   if (fs.existsSync(b)) fs.copyFileSync(b, path.join(so, 'presets/TU154M/TU154M_NATIVE/thumbnail', t));
 }
+if (!CLASSIC) require('child_process').execFileSync(process.execPath, [path.join(__dirname, '../add_lang_presets.js'), so], { stdio: 'inherit' });
 fs.mkdirSync(path.join(out, 'InGamePanels'), { recursive: true });
 fs.copyFileSync(spb, path.join(out, 'InGamePanels/t154n-menu.spb'));
 { const prof = path.join(__dirname, 'ground_profile.cfg');

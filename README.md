@@ -422,6 +422,10 @@ Requirements: MSFS 2024 SDK (and the MSFS 2020 SDK for the 2020 package), Node.j
    `T154N_SRC_PKG=project/Packages/tu154m-fs T154N_SPB=native/menu_project/Packages/tu154n-menu/InGamePanels/t154n-menu.spb bash tools/native/build_native.sh`
    (add `--2020` for MSFS 2020).
 
+## Versioning
+
+Releases are numbered release candidates (RC-X) until no known avionics, visual or flight model bugs are left; then the project switches to semantic versioning. See [VERSIONING.md](VERSIONING.md).
+
 ## Use of AI
 
 This project was made with the help of AI tools:

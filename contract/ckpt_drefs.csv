@@ -1076,9 +1076,9 @@ swanim/tu154b2/custom/switchers/eng/gauges_on_2_cap,dref,,T154X_swanim_tu154b2_c
 swanim/tu154b2/custom/switchers/eng/gauges_on_3,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gauges_on_3,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:56037
 swanim/tu154b2/custom/switchers/eng/gauges_on_3_cap,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gauges_on_3_cap,r,0,1,,anim,2,tu154_cockpit:23925 cockpit_eng_gauges_M_RUS:56031
 swanim/tu154b2/custom/switchers/eng/gear_fan,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gear_fan,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:56697
-swanim/tu154b2/custom/switchers/eng/gen_1_on,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gen_1_on,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:55486
-swanim/tu154b2/custom/switchers/eng/gen_2_on,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gen_2_on,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:55492
-swanim/tu154b2/custom/switchers/eng/gen_3_on,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gen_3_on,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:55498
+swanim/tu154b2/custom/switchers/eng/gen_1_on,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gen_1_on,r,-1,1,,anim,1,cockpit_eng_gauges_M_RUS:55486
+swanim/tu154b2/custom/switchers/eng/gen_2_on,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gen_2_on,r,-1,1,,anim,1,cockpit_eng_gauges_M_RUS:55492
+swanim/tu154b2/custom/switchers/eng/gen_3_on,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gen_3_on,r,-1,1,,anim,1,cockpit_eng_gauges_M_RUS:55498
 swanim/tu154b2/custom/switchers/eng/gpu_on,dref,,T154X_swanim_tu154b2_custom_switchers_eng_gpu_on,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:55449
 swanim/tu154b2/custom/switchers/eng/hydro_circuit_auto_man,dref,,T154X_swanim_tu154b2_custom_switchers_eng_hydro_circuit_auto_man,r,0,1,,anim,1,cockpit_eng_gauges_M_RUS:55300
 swanim/tu154b2/custom/switchers/eng/hydro_circuit_auto_man_cap,dref,,T154X_swanim_tu154b2_custom_switchers_eng_hydro_circuit_auto_man_cap,r,0,1,,anim,2,tu154_cockpit:23616 cockpit_eng_gauges_M_RUS:55312
@@ -2026,9 +2026,9 @@ tu154b2/custom/switchers/eng/gauges_on_2_cap,dref,,T154_switchers_eng_gauges_on_
 tu154b2/custom/switchers/eng/gauges_on_3,dref,,T154_switchers_eng_gauges_on_3,w,0,1,,manip:toggle,1,tu154_cockpit:23914
 tu154b2/custom/switchers/eng/gauges_on_3_cap,dref,,T154_switchers_eng_gauges_on_3_cap,w,0,1,,manip:toggle,1,tu154_cockpit:23927
 tu154b2/custom/switchers/eng/gear_fan,dref,,T154_switchers_eng_gear_fan,w,0,1,,manip:toggle,1,tu154_cockpit:24056
-tu154b2/custom/switchers/eng/gen_1_on,dref,,T154_switchers_eng_gen_1_on,w,0,1,,manip:toggle,1,tu154_cockpit:23663
-tu154b2/custom/switchers/eng/gen_2_on,dref,,T154_switchers_eng_gen_2_on,w,0,1,,manip:toggle,1,tu154_cockpit:23665
-tu154b2/custom/switchers/eng/gen_3_on,dref,,T154_switchers_eng_gen_3_on,w,0,1,,manip:toggle,1,tu154_cockpit:23667
+tu154b2/custom/switchers/eng/gen_1_on,dref,,T154_switchers_eng_gen_1_on,w,-1,1,,manip:toggle,1,tu154_cockpit:23663
+tu154b2/custom/switchers/eng/gen_2_on,dref,,T154_switchers_eng_gen_2_on,w,-1,1,,manip:toggle,1,tu154_cockpit:23665
+tu154b2/custom/switchers/eng/gen_3_on,dref,,T154_switchers_eng_gen_3_on,w,-1,1,,manip:toggle,1,tu154_cockpit:23667
 tu154b2/custom/switchers/eng/gpu_on,dref,,T154_switchers_eng_gpu_on,w,0,1,,manip:toggle,1,tu154_cockpit:23641
 tu154b2/custom/switchers/eng/hydro_circuit_auto_man,dref,,T154_switchers_eng_hydro_circuit_auto_man,w,0,1,,manip:toggle,1,tu154_cockpit:23957
 tu154b2/custom/switchers/eng/hydro_circuit_auto_man_cap,dref,,T154_switchers_eng_hydro_circuit_auto_man_cap,w,0,1,,manip:toggle,1,tu154_cockpit:23618
