@@ -32,7 +32,10 @@ static const SimRef s_terr_alt[4] = {{"sim/cockpit2/EFIS/EFIS_terrain_altitudes"
 static const SimRef s_ext_view{"sim/graphics/view/view_is_external", -1};
 static const SimRef s_rng_l{"sim/cockpit2/EFIS/map_range", -1};
 static const SimRef s_rng_r{"sim/cockpit2/EFIS/map_range_copilot", -1};
-static D d_voice_lang;
+static D d_voice_lang, d_gpws_lang;
+// The GPWS voice language is a tablet setting (Settings > Language, taskbar language menu); it used to come
+// from the KONTUR distance units (dist_mode_l), which the Tu-154M cockpit cannot switch (always Russian)
+static bool gpws_english() { return get(d_gpws_lang) == 2; }
 
 static bool probe(double dx, double dz, double *alt) {
   double la, lo;
@@ -341,7 +344,7 @@ static void update() {
     bool sinking = sm_gps_vvi < -1.0;
     bool departing = dep_timer < 120 && rv_alt < 600;
     if (!sinking && (gear_touch || departing || sm_gps_vvi > 1.0 || sm_vbe_vvi > 2.5)) { m1 = m2A = m2B = m3A = m3B = m4A = m4B = m5 = m6 = m7 = 0; }
-    double eng = get(D_simc_kontur_dist_mode_l), alarm = get(D_switchers_ovhd_egpws_alarm_1);
+    double eng = gpws_english() ? 1 : 0, alarm = get(D_switchers_ovhd_egpws_alarm_1);
     bool rppz_ok = get(D_egpws_dis_rppz) < 1;
     auto co = [&](double lo, double hi) { return baro_vvi < 0 && rv_alt > lo && rv_alt < hi; };
     if ((m1 == 2 || m2A == 2 || m2B == 2 || m7 == 2) && sound_counter < 0 && MASTER && rppz_ok) { phr(1, 14, eng, alarm); sound_counter = 1.5; }
@@ -393,7 +396,7 @@ static void init() {
   static const char *PE[5] = {"", "alt_ft_50", "alt_ft_200", "alt_ft_500", "alt_ft_1000"};
   for (int i = 1; i <= 4; i++) { snprintf(files[63 + i], 64, "Custom Sounds/taws/pol/%s.wav", PE[i]); snd_register(SND_TAWS_POLENG0 + i, files[63 + i]); }
 }
-static bool polish() { return get(d_voice_lang) == 3; }
+static bool polish() { return false; }   // 12/12: no Polish GPWS recordings in the package (pol/ resolved to random rus / eng samples)
 static void update() {
   if (get(D_taws_srpbz_off) == 1) {
     if (get(D_sounds_taws_rus_phrase) != 0) set(D_sounds_taws_rus_phrase, 0);
@@ -402,7 +405,7 @@ static void update() {
   }
   if (get(D_egpws_dis_sound) >= 1) return;
   bool ext = s_ext_view.get() != 0;
-  if (get(D_simc_kontur_dist_mode_l) == 1 && !ext) {
+  if (gpws_english() && !ext) {
     int num = (int)get(D_sounds_taws_eng_phrase);
     if (num != 0 && polish()) {
       if (num >= 1 && num <= 4) { snd_play(SND_TAWS_POLENG0 + num); num = 0; }
@@ -580,6 +583,7 @@ static void update(double passed) {
 
 static void init() {
   d_voice_lang = (D)dyn("tu154b2/custom/lang/voice_lang", 'i');
+  d_gpws_lang = (D)dyn("tu154b2/custom/lang/gpws_lang", 'i');
   panel::init(); logic::init(); warn::init(); sound::init(); welcome::init(); side::init(); test::init();
 }
 static void update() {

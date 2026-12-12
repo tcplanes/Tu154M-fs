@@ -14,6 +14,7 @@ namespace efb {
 
 static D dr_shown, dr_power, dr_locked, dr_orient, dr_lang, dr_wp, dr_accent, dr_dark, dr_brt, dr_bauto, dr_start, dr_sbseq;
 static D dr_ws[12], dr_wz[12], dr_wm[12], dr_wt[12], dr_wr[48];
+static D dr_gpws;
 static D dr_fltno, dr_fltid, dr_popup, dr_rot, dr_led, dr_avt3d, d_bus27, d_bus36, dr_voice, dr_vgain, ipad_en, d_ltime, d_ldate;
 static char sb_id_buf[64] = "";
 
@@ -26,6 +27,7 @@ struct Pref {
   char fltno[8] = ""; int tablet = 1; int autologin = 0;
   int cabin = 1;
   int nvu_ovhd = 0;
+  int gpws = 0;   // 12/12 user: GPWS (SRPBZ) voice 0 = as the crew voices (Russian crew -> Russian, English / Polish -> English), 1 Russian, 2 English
 };
 static Pref P;
 static double pref_dirty_t = -1;
@@ -52,6 +54,7 @@ static void load_prefs() {
     else if (!strcmp(k, "accent")) P.accent = atoi(v);
     else if (!strcmp(k, "dark")) P.dark = atoi(v);
     else if (!strcmp(k, "voice")) P.voice = atoi(v);
+    else if (!strcmp(k, "gpws")) P.gpws = atoi(v) < 0 || atoi(v) > 2 ? 0 : atoi(v);
     else if (!strcmp(k, "brt_auto")) P.brt_auto = atoi(v);
     else if (!strcmp(k, "callout")) P.callout = atof(v);
     else if (!strcmp(k, "brightness")) P.brightness = atof(v);
@@ -79,6 +82,7 @@ static void save_prefs() {
           P.lang, P.wallpaper, P.accent, P.dark, P.voice, P.brt_auto, P.callout, P.brightness, P.volume, P.orient, P.simbrief,
           P.loadscreen, P.fltno, P.tablet, P.autologin, P.cabin, P.eng_vol, P.env_vol, P.alt_scatter);
   fprintf(f, "nvu_ovhd2=%d\n", P.nvu_ovhd);
+  fprintf(f, "gpws=%d\n", P.gpws);
   fprintf(f, "co_off=%s\n", snd::callouts::save());
   fclose(f);
 }
@@ -97,6 +101,8 @@ int voice_lang() { return P.voice; }
 static int voice_written = -1;
 static double callout_written = -1;
 void set_voice_lang(int v) { prefv(P.voice, v); voice_written = -1; dirty(); }
+int gpws_lang() { return P.gpws; }
+void set_gpws_lang(int v) { prefv(P.gpws, v < 0 || v > 2 ? 0 : v); voice_written = -1; dirty(); }
 double callout_vol() { return P.callout; }
 void set_callout_vol(double v) { prefv(P.callout, fmax(0, fmin(2, v))); callout_written = -1; }
 double volume() { return P.volume; }
@@ -363,7 +369,11 @@ static void voice_apply() {
   if (fabs(P.callout - callout_written) > 0.001) { callout_written = P.callout; set(dr_vgain, P.callout); }
   int eff = P.voice;
   if (eff == 0 && lang() == 2) eff = 3;
-  if (eff != voice_written) { voice_written = eff; set(dr_voice, eff); }
+  if (eff != voice_written) {
+    voice_written = eff; set(dr_voice, eff);
+    // GPWS voice for taws.cpp: 1 Russian, 2 English (no Polish GPWS recordings)
+    set(dr_gpws, P.gpws == 1 ? 1 : P.gpws == 2 ? 2 : (eff == 2 || eff == 3) ? 2 : 1);
+  }
 }
 
 static double start_now = -1;
@@ -386,6 +396,7 @@ static void init() {
   set(dr("tu154b2/custom/efb_win/sp_flap_ld"), 45);
   dr_popup = e("popup"); dr_rot = e("rot_anim"); dr_led = e("power_led"); dr_avt3d = e("eftab_3d");
   d_bus27 = dr("tu154b2/custom/elec/bus27_volt_left"); d_bus36 = dr("tu154b2/custom/elec/bus36_volt_left");
+  dr_gpws = dr("tu154b2/custom/lang/gpws_lang");
   dr_voice = dr("tu154b2/custom/lang/voice_lang"); dr_vgain = dr("tu154b2/custom/lang/voice_gain");
   ipad_en = dr("sim/custom/t154_efb/enabled");
   for (int i = 0; i < WPN; i++) {

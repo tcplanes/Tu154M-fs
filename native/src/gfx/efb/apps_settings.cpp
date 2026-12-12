@@ -309,6 +309,7 @@ static float st_personal(float x, float y, float w) {
   text(x + 66, y + 52, C.dark ? L(TX_dark_mode_on) : L(TX_dark_mode_off), 19, false, TL, C.text);
   return y + 90;
 }
+static const char *T3(const char *ru, const char *en, const char *pl);
 static float st_language(float x, float y, float w) {
   text(x, y + 20, L(TX_st_language), 30, false, TL, C.text);
   y += 70;
@@ -321,9 +322,16 @@ static float st_language(float x, float y, float w) {
   for (int k = 0; k < 4; k++)
     radio(x, y + 36 + k * 52, vl == k, k == 0 ? L(TX_st_voice_auto) : names[k - 1], 420, [](const Hit &h, float, float) { set_voice_lang(h.a); }, k);
   y += 36 + 4 * 52 + 10;
-  return y + hint(x, y, w, TX_st_voice_hint) + 30;
+  y += hint(x, y, w, TX_st_voice_hint) + 30;
+  // 12/12 user: GPWS (SRPBZ) voice language
+  text(x, y + 14, T3("\xD0\x93\xD0\xBE\xD0\xBB\xD0\xBE\xD1\x81 GPWS (\xD0\xA1\xD0\xA0\xD0\x9F\xD0\x91\xD0\x97)", "GPWS voice", "G\xC5\x82os GPWS"), 19, false, TL, C.text2);
+  const int gl = gpws_lang();
+  static const char *GN[3][3] = {{"\xD0\x9A\xD0\xB0\xD0\xBA \xD0\xB3\xD0\xBE\xD0\xBB\xD0\xBE\xD1\x81\xD0\xB0 \xD1\x8D\xD0\xBA\xD0\xB8\xD0\xBF\xD0\xB0\xD0\xB6\xD0\xB0", "Same as crew voices", "Jak g\xC5\x82osy za\xC5\x82ogi"},
+                                 {"\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9", "Russian", "Rosyjski"}, {"\xD0\x90\xD0\xBD\xD0\xB3\xD0\xBB\xD0\xB8\xD0\xB9\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9", "English", "Angielski"}};
+  for (int k = 0; k < 3; k++)
+    radio(x, y + 36 + k * 52, gl == k, T3(GN[k][0], GN[k][1], GN[k][2]), 420, [](const Hit &h, float, float) { set_gpws_lang(h.a); }, k);
+  return y + 36 + 3 * 52 + 30;
 }
-static const char *T3(const char *ru, const char *en, const char *pl);
 static float st_sound(float x, float y, float w) {
   text(x, y + 20, L(TX_st_sound), 30, false, TL, C.text);
   y += 70;

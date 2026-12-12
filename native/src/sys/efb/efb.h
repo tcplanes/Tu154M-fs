@@ -83,6 +83,8 @@ bool auto_login();
 void set_auto_login(bool on);
 int voice_lang();
 void set_voice_lang(int v);
+int gpws_lang();                 // GPWS voice: 0 as the crew voices, 1 Russian, 2 English
+void set_gpws_lang(int v);
 double callout_vol();
 void set_callout_vol(double v);
 double volume();

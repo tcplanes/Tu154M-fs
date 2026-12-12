@@ -504,8 +504,8 @@ static void draw_sound() {
 static void draw_lang() {
   hit(0, 0, G.W, desk_h(), [](const Hit &, float, float) { SH.lang_fly = false; }).nosound = true;
   static const char *names[3] = {"\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9", "English", "Polski"};
-  const float rowh = 46;
-  float w = fminf(400, G.W - 20), h = 50 + 34 + 3 * rowh + 14 + 34 + 4 * rowh + 8 + 52;
+  const float rowh = fmaxf(30, fminf(46, (desk_h() - 272) / 10));   // 12/12: 10 rows with the GPWS voice block
+  float w = fminf(400, G.W - 20), h = 50 + 34 + 3 * rowh + 14 + 34 + 4 * rowh + 14 + 34 + 3 * rowh + 8 + 52;
   float x = G.W - w - 10, y = fmaxf(8, desk_h() - h - 8);
   shadow(x, y, w, h, 0, 2);
   rect(x, y, w, h, rgba(0.15f, 0.15f, 0.16f, 0.98f));
@@ -530,6 +530,20 @@ static void draw_lang() {
   const int vl = voice_lang();
   for (int k = 0; k < 4; k++, yy += rowh)
     row(yy, k == 0 ? L(TX_st_voice_auto) : names[k - 1], vl == k, [](const Hit &h, float, float) { set_voice_lang(h.a); dirty(); }, k);
+  // 12/12 user: GPWS voice language
+  {
+    const int ul = lang() < 0 || lang() > 2 ? 1 : lang();
+    static const char *GT[3] = {"\xD0\x93\xD0\xBE\xD0\xBB\xD0\xBE\xD1\x81 GPWS", "GPWS voice", "G\xC5\x82os GPWS"};
+    static const char *GN[3][3] = {{"\xD0\x9A\xD0\xB0\xD0\xBA \xD0\xB3\xD0\xBE\xD0\xBB\xD0\xBE\xD1\x81\xD0\xB0 \xD1\x8D\xD0\xBA\xD0\xB8\xD0\xBF\xD0\xB0\xD0\xB6\xD0\xB0", "Same as crew voices", "Jak g\xC5\x82osy za\xC5\x82ogi"},
+                                   {"\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9", "Russian", "Rosyjski"}, {"\xD0\x90\xD0\xBD\xD0\xB3\xD0\xBB\xD0\xB8\xD0\xB9\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9", "English", "Angielski"}};
+    yy += 14;
+    rect(x + 16, yy - 8, w - 32, 1, rgba(1, 1, 1, 0.10f));
+    glyph(GL_user, x + 18, yy, 22, rgba(0.85f, 0.85f, 0.87f));
+    text(x + 50, yy + 4, fit(GT[ul], 16, false, w - 70), 16, false, TL, rgba(0.85f, 0.85f, 0.87f));
+    yy += 34;
+    const int gl = gpws_lang();
+    for (int k = 0; k < 3; k++, yy += rowh) row(yy, GN[k][ul], gl == k, [](const Hit &h, float, float) { set_gpws_lang(h.a); dirty(); }, k);
+  }
   yy += 8;
   rect(x + 16, yy, w - 32, 1, rgba(1, 1, 1, 0.10f));
   static const char *const LS[3] = {"\xD0\x9D\xD0\xB0\xD1\x81\xD1\x82\xD1\x80\xD0\xBE\xD0\xB9\xD0\xBA\xD0\xB8 \xD1\x8F\xD0\xB7\xD1\x8B\xD0\xBA\xD0\xB0", "Language settings", "Ustawienia j\xC4\x99zyka"};
