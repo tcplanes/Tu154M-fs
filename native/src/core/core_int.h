@@ -3,6 +3,16 @@
 #include <cmath>
 
 namespace t154 {
+inline double adf_bcd32(double khz, bool alt) {
+#ifdef T154_MSFS2020
+  const bool khz4 = !alt;
+#else
+  const bool khz4 = alt;
+#endif
+  long long d = (long long)(khz * (khz4 ? 10000 : 1000) + 0.5), b = 0;
+  for (int sh = 0; sh < 32 && d > 0; sh += 4) { b |= (d % 10) << sh; d /= 10; }
+  return (double)b;
+}
 
 enum LvKind { LV_DREF, LV_CMD_HOLD, LV_CMD_ONCE, LV_SIM, LV_DEVICE };
 enum { LV_R = 1, LV_W = 2 };

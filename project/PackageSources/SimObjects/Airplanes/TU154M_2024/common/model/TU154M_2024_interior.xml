@@ -1311,7 +1311,7 @@
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_console_absu_pitch_wheel</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_console_absu_pitch_wheel, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_console_absu_pitch_wheel, number) -110.0000253 - 221.0000217 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
@@ -1336,7 +1336,7 @@
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
 				<ANIM_NAME>XP_swanim_tu154b2_custom_switchers_console_absu_turn_handle</ANIM_NAME>
-				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_console_absu_turn_handle, number) -2 - 5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_CODE>(L:T154X_swanim_tu154b2_custom_switchers_console_absu_turn_handle, number) -181.9997754 - 364.9994735 / 100 * 0 max 100 min</ANIM_CODE>
 				<ANIM_LENGTH>100</ANIM_LENGTH>
 			</UseTemplate>
 			<UseTemplate Name="ASOBO_GT_Anim_Code">
@@ -32624,26 +32624,12 @@
 				</CallbackCode>
 			</MouseRect>
 		</Component>
-		<Component ID="CLICK_tu154_cockpit_m471" Node="tu154_cockpit_m471_clk">
+		<Component ID="CLICK_tu154_cockpit_m471" Node="T154G_speedbrake">
 			<MouseRect>
-				<IMCursorsInstances>
-					<IMDefault>
-						<Cursor>Grab</Cursor>
-					</IMDefault>
-				</IMCursorsInstances>
-				<IMMouseFlagsInstances>
-					<IMDefault>LeftDrag+WheelUp+WheelDown</IMDefault>
-				</IMMouseFlagsInstances>
-				<IMTooltipsInstances>
-					<IMDefault>
-						<TooltipID>Speedbrake</TooltipID>
-					</IMDefault>
-				</IMTooltipsInstances>
-				<CallbackCode>
-					<IMCodeInstances>
-						<IMDefault>(M:Event) &apos;WheelUp&apos; scmi 0 == if{ (L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) 0.25 + 0 max 1 min (&gt;L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) quit } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ (L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) -0.25 + 0 max 1 min (&gt;L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) quit } (M:Event) &apos;LeftDrag&apos; scmi 0 == if{ (L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) (M:RelativeX) 3 * + 0 max 1 min (&gt;L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) quit }</IMDefault>
-					</IMCodeInstances>
-				</CallbackCode>
+				<IMCursorsInstances><IMDefault><Cursor>Grab</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftDrag+WheelUp+WheelDown</IMDefault></IMMouseFlagsInstances>
+				<IMTooltipsInstances><IMDefault><TooltipID>Speedbrake: drag up to extend, down to retract (wheel: steps)</TooltipID></IMDefault></IMTooltipsInstances>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) &apos;WheelUp&apos; scmi 0 == if{ (L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) 0.25 + 0 max 1 min (&gt;L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) quit } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ (L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) -0.25 + 0 max 1 min (&gt;L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) quit } (M:Event) &apos;LeftDrag&apos; scmi 0 == if{ (L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) (M:RelativeY) -1 * + 0 max 1 min (&gt;L:T154W_sim_cockpit2_controls_speedbrake_ratio, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m473" Node="tu154_cockpit_m473_clk">
@@ -47576,12 +47562,12 @@
 		</Component>
 		<Component ID="VIS_K_cockpit_chairs_m000" Node="K_cockpit_chairs_m000">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_K_cockpit_chairs_m001" Node="K_cockpit_chairs_m001">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_K_cockpit_side_panel_RUS_m000" Node="K_cockpit_side_panel_RUS_m000">

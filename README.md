@@ -1,3 +1,5 @@
+**When updating, please remove "tu154m-fs-native" from Community first.**
+
 <p align="center"><img src="docs/images/banner.png" alt="Tu-154M for Microsoft Flight Simulator 2020 and 2024" width="100%"></p>
 
 <p align="center">

@@ -108,6 +108,9 @@ if (!CLASSIC) for (const t of ['thumbnail.png', 'thumbnail_button.png', 'thumbna
   if (fs.existsSync(b)) fs.copyFileSync(b, path.join(so, 'presets/TU154M/TU154M_NATIVE/thumbnail', t));
 }
 if (!CLASSIC) require('child_process').execFileSync(process.execPath, [path.join(__dirname, '../add_lang_presets.js'), so], { stdio: 'inherit' });
+// MSFS 2024: the cockpit language is picked with the EN / PL variants (presets) above, so only the plain Blank livery
+// ships; the "Blank [EN/PL cockpit]" liveries stay in the project for the MSFS 2020 port (no variants there)
+if (!CLASSIC) for (const lv of ['Blank_EN', 'Blank_PL']) fs.rmSync(path.join(so, 'liveries/TU154M', lv), { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'InGamePanels'), { recursive: true });
 fs.copyFileSync(spb, path.join(out, 'InGamePanels/t154n-menu.spb'));
 { const prof = path.join(__dirname, 'ground_profile.cfg');

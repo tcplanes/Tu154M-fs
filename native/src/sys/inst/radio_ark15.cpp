@@ -48,11 +48,6 @@ struct Link { double t_mis, t_log, ident, vol, want_last; int tries, nlog; };
 static Link lk[2];
 static const SimRef kSel[2] = {XP("sim/cockpit2/radios/actuators/audio_selection_adf1"), XP("sim/cockpit2/radios/actuators/audio_selection_adf2")};
 static const SimRef kVol[2] = {XP("sim/cockpit2/radios/actuators/audio_volume_adf1"), XP("sim/cockpit2/radios/actuators/audio_volume_adf2")};
-static double bcd32_hz(double khz) {
-  long long d = (long long)(khz * 1000 + 0.5), b = 0;
-  for (int sh = 0; sh < 32 && d > 0; sh += 4) { b |= (d % 10) << sh; d /= 10; }
-  return (double)b;
-}
 static void link_reset() { for (Link &L : lk) { L = Link(); L.ident = L.vol = L.want_last = -1; } }
 static void msfs_link(int n, bool on, double want, double got, double mode, double radial, double passed) {
   Link &L = lk[n];
@@ -77,7 +72,7 @@ static void msfs_link(int n, bool on, double want, double got, double mode, doub
   } else if ((L.t_mis += passed) > (L.tries < 10 ? 2.0 : 30.0)) {
     L.t_mis = 0; L.tries++;
     if (L.tries % 2) sim_set_force(kIds[n].tuned.n, want);
-    else { snprintf(c, sizeof c, "%.9g (>K:%s)", bcd32_hz(want), n ? "ADF2_ACTIVE_SET" : "ADF_ACTIVE_SET"); plat::calc(c); }
+    else { snprintf(c, sizeof c, "%.9g (>K:%s)", adf_bcd32(want, true), n ? "ADF2_ACTIVE_SET" : "ADF_ACTIVE_SET"); plat::calc(c); }
     if (L.nlog < 40) { L.nlog++; log("ark15 %d: MSFS ADF %.1f kHz != disks %.0f kHz - re-send %d (%s)", n + 1, got, want, L.tries,
                                      L.tries % 2 ? "ADF_COMPLETE_SET" : "ADF_ACTIVE_SET"); }
   }
@@ -115,7 +110,8 @@ static void upd(int n) {
   if (MASTER) sim_set(I.tuned, act == 1 ? fr : fl);
   double sa = sim(I.adf), signal = 0;
   if (power) {
-    if (sa > 90.01 || sa < 89.99) signal = 1 + (rnd01() - 0.49999) * 0.2; else signal = rnd01() * 0.2;
+    const bool rx = plat::calc_num(n ? "(A:ADF SIGNAL:2, number)" : "(A:ADF SIGNAL:1, number)") > 0;
+    if (rx) signal = 1 + (rnd01() - 0.49999) * 0.2; else signal = rnd01() * 0.2;
     if (mode == 1 && signal > 0.5) s.angle = sa + (rnd01() - 0.49999) * 30 * passed;
     else if (mode == 3) { s.angle += G(I.ramka) * passed * 20; signal *= std::fabs(std::cos((sa - s.angle) * M_PI / 180)); }
     else if (mode == 1) s.angle += (rnd01() - 0.2) * 30 * passed * (s.dir_ran * 2 - 1);

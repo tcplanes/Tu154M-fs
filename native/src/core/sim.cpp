@@ -145,11 +145,7 @@ static void wr(Res &r, double v) {
     char code[200];
     double kv = v * s->kk + s->ko;
     if (r.kev == "XPNDR_SET") { int d = (int)(kv + 0.5), b = 0; for (int sh = 0; sh < 16; sh += 4) { b |= (d % 10) << sh; d /= 10; } kv = b; }
-    if (r.kev == "ADF_COMPLETE_SET" || r.kev == "ADF2_COMPLETE_SET") {
-      long long d = (long long)(kv * 1000 + 0.5), b = 0;
-      for (int sh = 0; sh < 32 && d > 0; sh += 4) { b |= (d % 10) << sh; d /= 10; }
-      kv = (double)b;
-    }
+    if (r.kev == "ADF_COMPLETE_SET" || r.kev == "ADF2_COMPLETE_SET") kv = adf_bcd32(kv, false);
     if (s->kidx > 0) snprintf(code, sizeof code, "%.9g %d (>K:2:%s)", kv, s->kidx, r.kev.c_str());
     else snprintf(code, sizeof code, "%.9g (>K:%s)", kv, r.kev.c_str());
     plat::calc(code);

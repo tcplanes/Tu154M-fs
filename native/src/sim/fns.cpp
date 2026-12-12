@@ -156,7 +156,7 @@ double n1_lapse_lever(int i, double lev) {
     gN1Ratio[i] += (r - gN1Ratio[i]) * clampd(dt / 2.0, 0, 1);
   } else gN1Ratio[i] = 1;
   const double m = 10 * clampd(MACH.get(), 0, 1);
-  const double want = (22 + 78 * lev + m) / gN1Ratio[i];
+  const double want = std::fmin(102.0, 22 + 78 * lev + m) / gN1Ratio[i];
   return clampd((want - 22 - m) / 78, 0, 1);
 }
 double f_throttle(int i) {

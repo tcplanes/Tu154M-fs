@@ -43,9 +43,12 @@ double lb_ballast(double total) {
   return std::fmax(0, std::floor(b / 100) * 100);
 }
 double lb_set_fuel(double total) {
+  // ballast (tank 4) is part of the requested total, never added on top: take it only from what is left above the
+  // 12 750 kg standard wing/feed load, so 15 t on the tablet loads 15 t
   double o[6];
-  lb_distribute(total, o);
-  if (total < 33150) o[1] = lb_ballast(total);
+  double b = total < 33150 ? std::fmin(lb_ballast(total), std::floor(std::fmax(0.0, total - 12750) / 100) * 100) : 0;
+  lb_distribute(total - b, o);
+  o[1] += b;
   double s = 0;
   for (int i = 0; i < 6; i++) { set(tk[i], o[i]); s += o[i]; }
   return s;

@@ -2129,19 +2129,19 @@ tu154b2/custom/switchers/nosewheel_turn_enable,dref,,T154_switchers_nosewheel_tu
 tu154b2/custom/switchers/nosewheel_turn_sel,dref,,T154_switchers_nosewheel_turn_sel,w,0,1,,manip:toggle,1,tu154_cockpit:21693
 tu154b2/custom/switchers/ovhd/agr_on,dref,,T154_switchers_ovhd_agr_on,w,0,1,,manip:toggle,1,tu154_cockpit:21534
 tu154b2/custom/switchers/ovhd/ark_1_channel,dref,,T154_switchers_ovhd_ark_1_channel,w,0,1,,manip:toggle,1,tu154_cockpit:21255
-tu154b2/custom/switchers/ovhd/ark_1_hundr_left,dref,,T154_switchers_ovhd_ark_1_hundr_left,w,-50,70,,manip:drag_axis,2,tu154_cockpit:21188 tu154_cockpit:21191
-tu154b2/custom/switchers/ovhd/ark_1_hundr_right,dref,,T154_switchers_ovhd_ark_1_hundr_right,w,-50,70,,manip:drag_axis,2,tu154_cockpit:21214 tu154_cockpit:21217
+tu154b2/custom/switchers/ovhd/ark_1_hundr_left,dref,,T154_switchers_ovhd_ark_1_hundr_left,rw,-50,70,,manip:drag_axis,2,tu154_cockpit:21188 tu154_cockpit:21191
+tu154b2/custom/switchers/ovhd/ark_1_hundr_right,dref,,T154_switchers_ovhd_ark_1_hundr_right,rw,-50,70,,manip:drag_axis,2,tu154_cockpit:21214 tu154_cockpit:21217
 tu154b2/custom/switchers/ovhd/ark_1_mode,dref,,T154_switchers_ovhd_ark_1_mode,w,0,3,,manip:drag_axis,1,tu154_cockpit:21252
-tu154b2/custom/switchers/ovhd/ark_1_ones_left,dref,,T154_switchers_ovhd_ark_1_ones_left,w,-50,60,,manip:drag_axis,1,tu154_cockpit:21201
-tu154b2/custom/switchers/ovhd/ark_1_ones_right,dref,,T154_switchers_ovhd_ark_1_ones_right,w,-50,60,,manip:drag_axis,1,tu154_cockpit:21204
+tu154b2/custom/switchers/ovhd/ark_1_ones_left,dref,,T154_switchers_ovhd_ark_1_ones_left,rw,-50,60,,manip:drag_axis,1,tu154_cockpit:21201
+tu154b2/custom/switchers/ovhd/ark_1_ones_right,dref,,T154_switchers_ovhd_ark_1_ones_right,rw,-50,60,,manip:drag_axis,1,tu154_cockpit:21204
 tu154b2/custom/switchers/ovhd/ark_1_tens_left,dref,,T154_switchers_ovhd_ark_1_tens_left,rw,1,10,,anim|manip:drag_rotate,3,tu154_cockpit:21196 cockpit_1_RUS:170874 tu154_cockpit:21198
 tu154b2/custom/switchers/ovhd/ark_1_tens_right,dref,,T154_switchers_ovhd_ark_1_tens_right,rw,1,10,,anim|manip:drag_rotate,3,tu154_cockpit:21209 cockpit_1_RUS:170865 tu154_cockpit:21211
 tu154b2/custom/switchers/ovhd/ark_2_channel,dref,,T154_switchers_ovhd_ark_2_channel,w,0,1,,manip:toggle,1,tu154_cockpit:21261
-tu154b2/custom/switchers/ovhd/ark_2_hundr_left,dref,,T154_switchers_ovhd_ark_2_hundr_left,w,-50,70,,manip:drag_axis,2,tu154_cockpit:21246 tu154_cockpit:21249
-tu154b2/custom/switchers/ovhd/ark_2_hundr_right,dref,,T154_switchers_ovhd_ark_2_hundr_right,w,-50,70,,manip:drag_axis,2,tu154_cockpit:21220 tu154_cockpit:21223
+tu154b2/custom/switchers/ovhd/ark_2_hundr_left,dref,,T154_switchers_ovhd_ark_2_hundr_left,rw,-50,70,,manip:drag_axis,2,tu154_cockpit:21246 tu154_cockpit:21249
+tu154b2/custom/switchers/ovhd/ark_2_hundr_right,dref,,T154_switchers_ovhd_ark_2_hundr_right,rw,-50,70,,manip:drag_axis,2,tu154_cockpit:21220 tu154_cockpit:21223
 tu154b2/custom/switchers/ovhd/ark_2_mode,dref,,T154_switchers_ovhd_ark_2_mode,w,0,3,,manip:drag_axis,1,tu154_cockpit:21263
-tu154b2/custom/switchers/ovhd/ark_2_ones_left,dref,,T154_switchers_ovhd_ark_2_ones_left,w,-50,60,,manip:drag_axis,1,tu154_cockpit:21236
-tu154b2/custom/switchers/ovhd/ark_2_ones_right,dref,,T154_switchers_ovhd_ark_2_ones_right,w,-50,60,,manip:drag_axis,1,tu154_cockpit:21233
+tu154b2/custom/switchers/ovhd/ark_2_ones_left,dref,,T154_switchers_ovhd_ark_2_ones_left,rw,-50,60,,manip:drag_axis,1,tu154_cockpit:21236
+tu154b2/custom/switchers/ovhd/ark_2_ones_right,dref,,T154_switchers_ovhd_ark_2_ones_right,rw,-50,60,,manip:drag_axis,1,tu154_cockpit:21233
 tu154b2/custom/switchers/ovhd/ark_2_tens_left,dref,,T154_switchers_ovhd_ark_2_tens_left,rw,1,10,,anim|manip:drag_rotate,3,tu154_cockpit:21241 cockpit_1_RUS:170856 tu154_cockpit:21243
 tu154b2/custom/switchers/ovhd/ark_2_tens_right,dref,,T154_switchers_ovhd_ark_2_tens_right,rw,1,10,,anim|manip:drag_rotate,3,tu154_cockpit:21228 cockpit_1_RUS:170848 tu154_cockpit:21230
 tu154b2/custom/switchers/ovhd/arm406,dref,,T154_switchers_ovhd_arm406,w,0,1,,manip:toggle,1,tu154_cockpit:22067
