@@ -21,6 +21,21 @@ static double passed, start_timer;
 static bool power_27_L, power_27_R, power_36_L, power_36_R, power_115, power_115_prev;
 static double rna[3], c_turb[3], delta_rpm[3], tme, rpm_last[3];
 static double vibr_actual, vibr_1_actual, vibr_2_actual, vibr_3_actual, c_vibr[3];
+// 12/12 later (user: "N1 is still going down with altitude"): MSFS TURB ENG N2 itself sinks at a fixed lever while the #7
+// lapse lever holds the real N1 (thrust): 2020 testbed climb 0.85 lever, N1 94.6 -> 96.3 % but N2 96.2 -> 92.5 % at
+// FL300 (MSFS ties N2 to N1 through CORRECTED speeds). The real D-30KU-154 governor holds N2 at a fixed lever and its N1
+// rises with height (n1_from_n2 altitude terms). So the tachometers no longer read MSFS N2 when the engine runs: they
+// take the sea-level N2 that belongs to the engine's real N1 (testbed engine_map_static, MSFS sea level, N1 -> N2) with
+// the Mach share of the MSFS N1 command (mach_influence_on_n1 10) taken out, blended in above 50-60 % N2 (start /
+// run-down keep the MSFS N2).
+static const Pt sl_n1_to_n2[] = {{0, 40}, {23.64, 59.14}, {31.36, 65.43}, {38.67, 70.51}, {46.02, 75.02}, {53.34, 79.05},
+                                 {60.67, 82.72}, {68.86, 86.49}, {84.71, 93.03}, {92.27, 95.85}, {97.37, 97.67},
+                                 {99.85, 98.54}, {110, 102.1}, {200, 102.1}};
+static double n2_for_gauge(double n2_msfs, double n1_msfs, double mach) {
+  const double eq = interpolate(sl_n1_to_n2, std::fmax(0.0, n1_msfs - 10 * std::fmin(std::fmax(mach, 0.0), 1.0)));
+  const double w = std::fmin(std::fmax((n2_msfs - 50) / 10, 0.0), 1.0);
+  return n2_msfs + w * (eq - n2_msfs);
+}
 static double t_turb[3], tas_LP;
 static const double T_tas = 10;
 static const Pt c_q_corr_table[] = {{-10000, 0.3}, {80, 0.3}, {360, 1}, {20000, 1}};
@@ -317,7 +332,13 @@ static void tachometers() {
   if (!MASTER) return;
   double flame[3];
   for (int e = 0; e < 3; e++) flame[e] = sim("sim/flightmodel2/engines/engine_is_burning_fuel", e);
-  for (int e = 0; e < 3; e++) rpm_g[e] = sim("sim/flightmodel/engine/ENGN_N2_", e);
+  {
+    const double mach = get((D)mach_eff_id);
+    for (int e = 0; e < 3; e++) {
+      rpm_g[e] = sim("sim/flightmodel/engine/ENGN_N2_", e);
+      if (flame[e] > 0) rpm_g[e] = n2_for_gauge(rpm_g[e], sim("sim/flightmodel/engine/ENGN_N1_", e), mach);
+    }
+  }
   const double idle_rpm = get(D_engines_flight_idle);
   const double dens = sim("sim/weather/rho");
   double temp = sim("sim/weather/temperature_sealevel_c");
