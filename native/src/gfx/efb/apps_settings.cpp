@@ -568,6 +568,11 @@ static float sec_cockpit(float x, float y, float w) {
                    "Kokpit wybiera się wariantem samolotu (English cockpit / Polish cockpit) albo malowaniem \"[EN cockpit]\" / \"[PL cockpit]\"."),
 #endif
                 nullptr, ri(get(EDR("tu154b2/custom/cockpit/look"))) == 1 ? L(TX_st_cockpit_beige) : L(TX_st_cockpit_green));
+  y = row_toggle(x, y, w, T3("Сохранять состояние самолёта", "Save the aircraft state", "Zapisuj stan samolotu"),
+                 T3("Положение ручек, радио, топливо, отказы и износ переходят в следующий полёт. Выключено: каждая загрузка начинается с исправного самолёта и настроек по умолчанию.",
+                    "Knobs, radios, fuel, failures and wear carry over to the next flight. Off: every load starts with a serviceable aircraft in its default condition.",
+                    "Pokrętła, radia, paliwo, usterki i zużycie przechodzą do następnego lotu. Wyłączone: każde wczytanie zaczyna się od sprawnego samolotu w stanie domyślnym."),
+                 nullptr, efb::save_state_on(), [](const Hit &, float, float) { efb::set_save_state_on(!efb::save_state_on()); });
   return livery_save(x, y, w);
 }
 static float sec_cabin(float x, float y, float w) {
@@ -612,6 +617,11 @@ static float sec_realism(float x, float y, float w) {
 }
 static float sec_ground(float x, float y, float w) {
   y = sec_title(x, y, w, TX_se_ground, TX_se_ground_sub);
+  y = row_toggle(x, y, w, T3("Модели наземных служб", "Ground service models", "Modele obsługi naziemnej"),
+                 T3("Машины, трапы, стремянки и АПА самолёта. Выключите, если используете отдельное дополнение для наземного обслуживания: модели исчезнут, службы продолжат работать. Колодки и заглушки остаются.",
+                    "The aircraft's own vehicles, stairs, ladders and GPU cart. Switch off if you use a separate ground services add-on: the models disappear, the services still work. Chocks and covers stay.",
+                    "Własne pojazdy, schody, drabinki i agregat GPU samolotu. Wyłącz, jeśli używasz osobnego dodatku obsługi naziemnej: modele znikną, usługi nadal działają. Kliny i osłony zostają."),
+                 nullptr, !efb::gse_hidden(), [](const Hit &, float, float) { efb::set_gse_hidden(!efb::gse_hidden()); });
   set_list(O_VEH, {TX_cg_default, TX_cg_civil, TX_cg_military});
   y = row_list(x, y, w, L(TX_cg_gnd_veh), L(TX_se_veh_desc), L(TX_se_veh_info), nullptr, O_VEH, 3, cyc_get(EDR("sim/custom/t154_efb/ground_veh_type")),
                [](int v) { cycle_to(EDR("sim/custom/t154_efb/ground_veh_type"), "t154cfg/changetech", v, 3); });

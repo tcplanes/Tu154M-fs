@@ -146,7 +146,7 @@ void ovhd_publish() {
       if (v != 0 && momentary(i, v)) set(ovh[i], 0);
     }
   double lb = 0;
-  for (int k = 0; k < OVH_NL; k++) if (get(lamp[k]) > 0.5) lb += (double)(1 << k);
+  for (int k = 0; k < OVH_NL; k++) if (get(lamp[k]) > 0.005) lb += (double)(1 << k);
   bool so72 = get(ovh[I_XPDR_MODE]) > 0 && get(bus27l) > 13;
   if (so72) lb += (double)(1 << OVH_NL);
   st_v[ST_L] = lb;

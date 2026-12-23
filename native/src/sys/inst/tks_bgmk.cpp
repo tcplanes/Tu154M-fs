@@ -1,5 +1,7 @@
 #include "inst.h"
-namespace t154 { namespace inst { namespace bgmk {
+namespace t154 { namespace inst {
+namespace gyro { bool sync_held(); double sync_heading(int k); void sync_publish(int k, double heading); }
+namespace bgmk {
 static double c1, c2, cold_seen, start_timer; static bool notLoaded;
 static const SimRef n1 = XPI("sim/flightmodel/engine/ENGN_N1_", 0), n2 = XPI("sim/flightmodel/engine/ENGN_N1_", 1),
   n3 = XPI("sim/flightmodel/engine/ENGN_N1_", 2);
@@ -36,6 +38,10 @@ void update() {
   }
   if (c2 > 180) c2 -= 360; else if (c2 < -180) c2 += 360;
   if (cur2 > 180) cur2 -= 360; else if (cur2 < -180) cur2 += 360;
+  if (gyro::sync_held()) {
+    cur1 = gyro::sync_heading(3); cur2 = gyro::sync_heading(4);
+    c1 = w180(cur1 - ga1); c2 = w180(cur2 - ga2);
+  } else if (!notLoaded) { gyro::sync_publish(3, cur1); gyro::sync_publish(4, cur2); }
   if (MASTER) {
     double k = cur1; if (k < 0) k += 360;
     P(D_tks_kln_psi, k); P(D_tks_course_bgmk_1, cur1); P(D_tks_course_bgmk_2, cur2);

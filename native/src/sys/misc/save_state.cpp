@@ -41,11 +41,19 @@ static void rset(const Ref &r, double v) {
 static FILE *open_work(const char *mode) { return open_work_file("saved_state.ini", mode); }
 
 static char wbuf[32768], wlast[32768];
+static bool state_on() { return get(D_save_state_enabled) != 0; }
+static bool is_setting(const char *key) {
+  static const char *const K[] = {"rusLang", "volume", "starterTRQ", "crewvo", "hardwareCockpit", "enableFailures", "useNWaxis",
+                                  "gnsInstaled", "RXPInstaled", "walkEnab", "efbEnabl", "yokeHeight", "psvpmode"};
+  for (const char *k : K) if (!std::strcmp(key, k)) return true;
+  return false;
+}
 static void write_file() {
+  const bool all = state_on();
   int n = 0;
   for (int i = 0; i < kSaveRowN && n < (int)sizeof wbuf - 64; i++) {
     const SaveRow &r = kSaveRows[i];
-    if (!r.wpath) continue;
+    if (!r.wpath || (!all && !is_setting(r.key))) continue;
     double v = rget(wref[i]) * r.wmul;
     if (r.wkind == 1) v = std::floor(v);
     else if (r.wkind == 2) v = std::floor(v + 0.5);
@@ -93,8 +101,10 @@ static void read_file() {
     return hit;
   };
   double v;
+  const bool all = state_on();
   for (int i = 0; i < kSaveRowN; i++) {
     const SaveRow &r = kSaveRows[i];
+    if (!all && !is_setting(r.key)) continue;
     if (!find(r.key, v)) continue;
     if (!std::strcmp(r.key, "enableFailures")) { double m; if (!find("failDef0", m)) continue; }
     if (!std::strcmp(r.key, "rusLang")) { set((D)id_hide_eng, v); set((D)id_hide_rus, 1 - v); continue; }
@@ -112,7 +122,7 @@ static void read_file() {
       rset(*rr[k], x);
     }
   }
-  log("save_state: reading last state: OK (%d keys)", (int)kv.size());
+  log("save_state: reading last state: OK (%d keys%s)", (int)kv.size(), all ? "" : ", state saving off: settings only");
 }
 
 static int id_frame_time, id_save_state, id_gear_blocks;

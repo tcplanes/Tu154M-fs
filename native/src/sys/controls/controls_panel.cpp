@@ -2,6 +2,7 @@
 #include "../sounds/snd.h"
 #include "af_util.h"
 
+namespace t154 { namespace flight_controls { double xp_surface(const char *name); } }
 namespace t154 { namespace controls_panel {
 using namespace af;
 
@@ -58,10 +59,11 @@ static void lamps() {
   if (master) set(D_lights_flaps_1_valve, L(get(D_controlls_flap_chan_1), lamps_brt, test_btn));
   if (master) set(D_lights_flaps_2_valve, L(get(D_controlls_flap_chan_2), lamps_brt, test_btn));
 
-  set(D_lights_spoilers_mid_left, L(mind(1, sim("sim/flightmodel/controls/wing2l_spo2def")), lamps_brt, test_btn));
-  set(D_lights_spoilers_mid_right, L(mind(1, sim("sim/flightmodel/controls/wing2r_spo2def")), lamps_brt, test_btn));
-  set(D_lights_spoilers_inn_left, L(mind(1, sim("sim/flightmodel/controls/wing1l_spo1def")), lamps_brt, test_btn));
-  set(D_lights_spoilers_inn_right, L(mind(1, sim("sim/flightmodel/controls/wing1r_spo1def")), lamps_brt, test_btn));
+  auto sec = [](const char *n) { const double v = flight_controls::xp_surface(n); return v < 0.05 ? 0.0 : mind(1, v); };
+  set(D_lights_spoilers_mid_left, L(sec("sim/flightmodel/controls/wing2l_spo2def"), lamps_brt, test_btn));
+  set(D_lights_spoilers_mid_right, L(sec("sim/flightmodel/controls/wing2r_spo2def"), lamps_brt, test_btn));
+  set(D_lights_spoilers_inn_left, L(sec("sim/flightmodel/controls/wing1l_spo1def"), lamps_brt, test_btn));
+  set(D_lights_spoilers_inn_right, L(sec("sim/flightmodel/controls/wing1r_spo1def"), lamps_brt, test_btn));
 
   set(D_lights_flaps_unsync, L(b2i(std::fabs(flap_pos_now_L - flap_pos_now_R) >= 3), lamps_brt, test_btn));
   set(D_lights_slats_unsync, L(0, lamps_brt, test_btn));

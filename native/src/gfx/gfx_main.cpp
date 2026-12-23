@@ -296,29 +296,21 @@ static void gfx_kill(int gauge, GfxCtx) {
 }
 
 static void gfx_mouse(int gauge, GfxCtx, float x, float y, unsigned int flags) {
-  if (gauge != EFB && gauge != PANEL) return;
-  const int gi = gauge == EFB ? 1 : 0;
-  static const Device *held_[2] = {nullptr, nullptr};
-  static float hx_[2], hy_[2];
-  const Device *&held = held_[gi];
-  float &hx = hx_[gi], &hy = hy_[gi];
-  if (flags & MOUSE_RIGHTSINGLE) {
-    if (gauge == EFB) { run_command_name("tu154b2/custom/efb_win/rotate", BEGIN); run_command_name("tu154b2/custom/efb_win/rotate", END); }
-    return;
-  }
-  float py = (gauge == PANEL ? 3096.f : 1536.f) - y;
+  if (gauge != EFB) return;
+  static const Device *held = nullptr;
+  static float hx, hy;
+  if (flags & MOUSE_RIGHTSINGLE) { run_command_name("tu154b2/custom/efb_win/rotate", BEGIN); run_command_name("tu154b2/custom/efb_win/rotate", END); return; }
+  float py = 1536.f - y;
   const Device *dv = nullptr;
   float dx = 0, dy = 0;
   for (int i = kRectN - 1; i >= 0; i--) {
     const DevRect &r = kRects[i];
-    if (r.gauge != gauge || !r.d || dev_hidden(r)) continue;
-    if (gauge == PANEL && strcmp(r.dev, "tu154b2/efb_paper") != 0) continue;
+    if (r.gauge != EFB || !r.d || dev_hidden(r)) continue;
     if (x >= r.x && x < r.x + r.w && py >= r.y && py < r.y + r.h) { dv = r.d; dx = (x - r.x) * r.d->w / r.w; dy = (py - r.y) * r.d->h / r.h; break; }
   }
   auto press = [&] { held = dv; hx = dx; hy = dy; mouse_dev(dv, CURSOR, dx, dy, 0); mouse_dev(dv, DOWN, dx, dy, 0); };
 #ifdef _MSFS_WASM
-  static bool down_[2] = {false, false};
-  bool &down = down_[gi];
+  static bool down = false;
   if (flags & MOUSE_LEFTSINGLE) return;
   if ((flags & MOUSE_LEFTDRAG) && !down) { down = true; if (dv) press(); return; }
   if (flags & MOUSE_LEFTRELEASE) down = false;

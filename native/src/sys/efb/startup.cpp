@@ -52,6 +52,7 @@ static R onground_all, onground_any, gs, y_agl, oat, ismaster, thr_all, fire_vlv
 static R pump_t1[4], fire_valve[3], fire_main, apu_main, apu_mode, apu_rap, apu_gen, apu_air_bleed, apu_fire_crane, apu_fire_cap;
 static R air_valve_l, air_valve_r, air_valve_both, eng_valve[3], tks_state, cold_seq, bus27_connect, starter, gpu_on, park;
 static R taxi_ext[2], taxi_mode[2], groza1, groza2, wxr_mode, hyd_p2, hyd_p3, hyd_conn, accum_fill, antiice_eng[3];
+static R air_guarded[6];
 static R slider[7], anim_d[8];
 static bool power_item[160];
 enum { A_CATER, A_TANKER, A_LAD1, A_LAD2, A_CHOCK, A_SENS, A_ENGC, A_GPU };
@@ -128,6 +129,7 @@ static void ground(int kind) {
 }
 static void extras(int kind) {
   starter.s(0); gpu_on.s(0); park.s(1);
+  set_all(air_guarded, 6, 0);
   bool taxi = kind == ST_READY;
   taxi_ext[0].s(taxi ? 1 : 0); taxi_ext[1].s(taxi ? 1 : 0);
   taxi_mode[0].s(taxi ? -1 : 0); taxi_mode[1].s(taxi ? -1 : 0);
@@ -489,6 +491,9 @@ static void init() {
   apu_rap = ref("sim/custom/gauges/elec/apu_rap_sel"); apu_gen = sw("eng/apu_gen_on"); apu_air_bleed = sw("eng/apu_air_bleed");
   apu_fire_crane = ref("sim/custom/b2/apu_fire_crane"); apu_fire_cap = ref("sim/custom/b2/apu_fire_crane_cap");
   air_valve_l = sw("airbleed/air_valve_left"); air_valve_r = sw("airbleed/air_valve_right"); air_valve_both = sw("airbleed/air_valve_both");
+  air_guarded[0] = sw("airbleed/emerg_decompress"); air_guarded[1] = sw("airbleed/emerg_decompress_cap");
+  air_guarded[2] = sw("airbleed/dubler_on"); air_guarded[3] = sw("airbleed/dubler_on_cap");
+  air_guarded[4] = sw("eng/sard_disable"); air_guarded[5] = sw("eng/sard_disable_cap");
   tks_state = ref("tu154b2/custom/tks/startup_state"); cold_seq = ref("tu154b2/custom/startup/cold_seq");
   bus27_connect = sw("eng/bus27_connect"); starter = sw("eng/starter_switch"); gpu_on = sw("eng/gpu_on");
   park = ref("tu154b2/custom/controll/parking_brake");

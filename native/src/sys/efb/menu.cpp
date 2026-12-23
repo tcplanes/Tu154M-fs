@@ -63,6 +63,7 @@ static const char *const P2D_LAMP[] = {
   "lights/button/absu_thro2", "lights/button/absu_thro3", "lights/small/stu_roll", "lights/small/stu_pitch", "lights/small/stu_toga",
   "lights/small/at_1", "lights/small/at_2"};
 enum { P2D_NL = sizeof(P2D_LAMP) / sizeof(P2D_LAMP[0]) };
+static constexpr double P2D_LIT = 0.005;
 static D p2d_lamp[P2D_NL], p2d_roll_mode, p2d_pitch_mode;
 static double p2d_held_t = -1;
 
@@ -391,7 +392,7 @@ static void collect() {
   V[n++] = rnd(get(gveh)); V[n++] = get(hide_ladder) == 0; V[n++] = get(hide_ant) == 0;
   V[n++] = sim("sim/cockpit2/switches/custom_slider_on", 8) == 0;
   double lb = 0;
-  for (int k = 0; k < P2D_NL; k++) if (get(p2d_lamp[k]) > 0.5) lb += (double)(1 << k);
+  for (int k = 0; k < P2D_NL; k++) if (get(p2d_lamp[k]) > P2D_LIT) lb += (double)(1 << k);
   V[n++] = lb;
   for (int h = 0; h < 2; h++) {
     double s = 0;

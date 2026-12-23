@@ -49,6 +49,9 @@ tu154/uns/key/DOT,cmd,,T154C_tu154_uns_key_DOT,w,,,hold,manip:command,1,tu154_co
 tu154b2/custom/efb_win/holder_toggle,cmd,,T154C_tu154b2_custom_efb_win_holder_toggle,w,,,hold,manip:command,1,tu154_cockpit:22297
 tu154b2/custom/efb_win/power,cmd,,T154C_tu154b2_custom_efb_win_power,w,,,hold,manip:command,2,tu154_cockpit:24541 tu154_cockpit:24588
 tu154b2/custom/efb_win/rotate,cmd,,T154C_tu154b2_custom_efb_win_rotate,w,,,hold,manip:command,1,tu154_cockpit:24503
+tu154b2/custom/efb_win/kb/prev,cmd,,T154C_tu154b2_custom_efb_win_kb_prev,w,,,once,manip:command,1,tools/fix_paper_buttons.js
+tu154b2/custom/efb_win/kb/next,cmd,,T154C_tu154b2_custom_efb_win_kb_next,w,,,once,manip:command,1,tools/fix_paper_buttons.js
+tu154b2/custom/efb_win/kb/remove,cmd,,T154C_tu154b2_custom_efb_win_kb_remove,w,,,once,manip:command,1,tools/fix_paper_buttons.js
 tu154b2/custom/kav/alt_key,cmd,,T154C_tu154b2_custom_kav_alt_key,w,,,hold,manip:command,1,tu154_cockpit:23180
 tu154b2/custom/kav/baro_inner_dn,cmd,,T154C_tu154b2_custom_kav_baro_inner_dn,w,,,once,manip:command_knob,1,tu154_cockpit:23168
 tu154b2/custom/kav/baro_inner_up,cmd,,T154C_tu154b2_custom_kav_baro_inner_up,w,,,once,manip:command_knob,1,tu154_cockpit:23168

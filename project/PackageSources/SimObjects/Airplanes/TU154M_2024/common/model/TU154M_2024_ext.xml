@@ -1035,247 +1035,247 @@
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g1" Node="gse_ground_g0_g1">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_stremya1) sp8 l8 0 &gt;= l8 19 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_stremya1) sp8 l8 0 &gt;= l8 19 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g2" Node="gse_ground_g0_g2">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_autoladd) sp8 l8 0 &gt;= l8 0 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_autoladd) sp8 l8 0 &gt;= l8 0 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g3" Node="gse_ground_g0_g3">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_stremya2) sp8 l8 0 &gt;= l8 19 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_stremya2) sp8 l8 0 &gt;= l8 19 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g4" Node="gse_ground_g0_g4">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_ladd1) sp8 l8 27 &gt;= l8 35 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_ladd1) sp8 l8 27 &gt;= l8 35 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g41" Node="gse_ground_g0_g41">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_ladd2) sp8 l8 27 &gt;= l8 35 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154gnd_ladd2) sp8 l8 27 &gt;= l8 35 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78" Node="gse_ground_g0_g78">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g79" Node="gse_ground_g0_g78_g79">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g79_g80_g84_g94_g95_g99_g103_g107_g111" Node="gse_ground_g0_g78_g79_g80_g84_g94_g95_g99_g103_g107_g111">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g79_g80_g84_g94_g95_g99_g103_g107_g111_g112" Node="gse_ground_g0_g78_g79_g80_g84_g94_g95_g99_g103_g107_g111_g112">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -501 &gt;= l8 -3 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -501 &gt;= l8 -3 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g79_g80_g84_g94_g128" Node="gse_ground_g0_g78_g79_g80_g84_g94_g128">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g79_g80_g84_g94_g128_g129" Node="gse_ground_g0_g78_g79_g80_g84_g94_g128_g129">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 29.200001 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 29.200001 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g79_g80_g84_g94_g138" Node="gse_ground_g0_g78_g79_g80_g84_g94_g138">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 29 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 29 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g143" Node="gse_ground_g0_g78_g143">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g143_g144_g148_g158_g159_g163_g167_g171_g175" Node="gse_ground_g0_g78_g143_g144_g148_g158_g159_g163_g167_g171_g175">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g143_g144_g148_g158_g159_g163_g167_g171_g175_g176" Node="gse_ground_g0_g78_g143_g144_g148_g158_g159_g163_g167_g171_g175_g176">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -501 &gt;= l8 -3 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -501 &gt;= l8 -3 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g143_g144_g148_g158_g192" Node="gse_ground_g0_g78_g143_g144_g148_g158_g192">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g143_g144_g148_g158_g192_g193" Node="gse_ground_g0_g78_g143_g144_g148_g158_g192_g193">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 29.200001 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 29.200001 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_ground_g0_g78_g143_g144_g148_g158_g202" Node="gse_ground_g0_g78_g143_g144_g148_g158_g202">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 29 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_deice) sp8 l8 29 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground" Node="gse_def_ground">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208" Node="gse_def_ground_g207_g208">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g213" Node="gse_def_ground_g207_g208_g209_g213">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g213_g214" Node="gse_def_ground_g207_g208_g209_g213_g214">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -2 &gt;= l8 2 &lt;= and if{ 1 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -2 &gt;= l8 2 &lt;= and if{ 1 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g237" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g237">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -4.6 &gt;= l8 4.6 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -4.6 &gt;= l8 4.6 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g239" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g239">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -2.5 &gt;= l8 2.5 &lt;= and if{ 1 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -2.5 &gt;= l8 2.5 &lt;= and if{ 1 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g240" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g240">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -3 &gt;= l8 3 &lt;= and if{ 1 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -3 &gt;= l8 3 &lt;= and if{ 1 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g241" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g241">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -3.5 &gt;= l8 3.5 &lt;= and if{ 1 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -3.5 &gt;= l8 3.5 &lt;= and if{ 1 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g242" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g242">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -4 &gt;= l8 4 &lt;= and if{ 1 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -4 &gt;= l8 4 &lt;= and if{ 1 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g243" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g238_g243">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -4.5 &gt;= l8 4.5 &lt;= and if{ 1 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -4.5 &gt;= l8 4.5 &lt;= and if{ 1 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g276" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g276">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 33 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 33 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g285" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g285">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 5 &gt;= l8 33 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 5 &gt;= l8 33 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g285_g286" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g285_g286">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 5 &gt;= l8 33 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 -5 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 5 &gt;= l8 33 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 -5 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g285_g286_g287" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g285_g286_g287">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 5 &gt;= l8 33 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 -5 &lt;= and if{ 0 sp9 } 0 sp8 l8 0.05 &gt;= l8 0.8 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 5 &gt;= l8 33 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -501 &gt;= l8 -5 &lt;= and if{ 0 sp9 } 0 sp8 l8 0.05 &gt;= l8 0.8 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g289" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g289">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 33 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 33 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g289_g290" Node="gse_def_ground_g207_g208_g209_g219_g221_g225_g229_g233_g235_g289_g290">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 33 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -4.8 &gt;= l8 4.8 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 499 &gt;= l8 1000 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 33 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_fuel_tanker) sp8 l8 -4.8 &gt;= l8 4.8 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g291" Node="gse_def_ground_g207_g291">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g354" Node="gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g354">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g354_g355" Node="gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g354_g355">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 29.200001 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 29.200001 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g364_g368_g376_g382" Node="gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g364_g368_g376_g382">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g364_g368_g376_g382_g383" Node="gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g364_g368_g376_g382_g383">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 -501 &gt;= l8 -3 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 3 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 -501 &gt;= l8 -3 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g364_g368_g376_g384" Node="gse_def_ground_g207_g291_g292_g296_g298_g300_g304_g326_g330_g364_g368_g376_g384">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 29 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_catering) sp8 l8 29 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g389" Node="gse_def_ground_g207_g389">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g389_g390_g394_g396_g400_g402_g404_g408_g434_g438_g468" Node="gse_def_ground_g207_g389_g390_g394_g396_g400_g402_g404_g408_g434_g438_g468">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g389_g390_g394_g396_g400_g402_g404_g408_g434_g438_g468_g469" Node="gse_def_ground_g207_g389_g390_g394_g396_g400_g402_g404_g408_g434_g438_g468_g469">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 46 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 46 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g486" Node="gse_def_ground_g207_g486">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_1) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_1) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g486_g487_g491_g493_g497_g499_g501_g505_g531_g535_g543" Node="gse_def_ground_g207_g486_g487_g491_g493_g497_g499_g501_g505_g531_g535_g543">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_1) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_1) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_ground_g207_g486_g487_g491_g493_g497_g499_g501_g505_g531_g535_g543_g544" Node="gse_def_ground_g207_g486_g487_g491_g493_g497_g499_g501_g505_g531_g535_g543_g544">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_1) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 46 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_1) sp8 l8 500 &gt;= l8 501 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 -5 &gt;= l8 5 &lt;= and if{ 0 sp9 } (L:T154_anim_ladder_2) sp8 l8 46 &gt;= l8 501 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_gpu" Node="gse_def_gpu">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_gpu_present) sp8 l8 -1 &gt;= l8 0.5 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 } (L:T154_anim_gpu_present) sp8 l8 -1 &gt;= l8 0.5 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="VIS_gse_def_gpu_g583_g584" Node="gse_def_gpu_g583_g584">
 			<UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 }  (L:T154_anim_gpu_present) sp8 l8 -1 &gt;= l8 0.5 &lt;= and if{ 0 sp9 } (L:T154_anim_gpu_work) sp8 l8 0 &gt;= l8 0.001 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
+				<VISIBILITY_CODE>1 sp9 154 sp7 (L:T154X_sim_custom_t154cfg_hide_def) sp8 l8 1 &gt;= l8 1 &lt;= and if{ 0 sp9 }  (L:T154_anim_gpu_present) sp8 l8 -1 &gt;= l8 0.5 &lt;= and if{ 0 sp9 } (L:T154_anim_gpu_work) sp8 l8 0 &gt;= l8 0.001 &lt;= and if{ 0 sp9 } l9 (L:T154_opt_gse_hide, number) 0.5 &lt; and</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="T154_CABIN_ANIMATIONS">

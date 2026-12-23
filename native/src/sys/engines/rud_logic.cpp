@@ -213,6 +213,9 @@ static void update() {
     kvdn[i] = sim("sim/flightmodel2/engines/N2_percent", i);
     kvd[i] = n2_native_to_real(kvdn[i]);
   }
+  double kvdi[3];
+  const double n2_cold = std::sqrt(fmax2(0.6, fmin2(1, (oat + 273.15) / 288.15)));
+  for (int i = 0; i < 3; i++) kvdi[i] = kvdn[i] / n2_cold;
   double temp = oat;
   const double press = sim("sim/weather/rho") * 287 * (temp + 273) / 133.3;
   temp = temp + (760 - press) / 40 * 6.5 - 4.5;
@@ -284,8 +287,8 @@ static void update() {
   const double sdiv[3] = {spread_coeff / 2, spread_coeff / 3, spread_coeff};
   double idle_lim[3];
   for (int i = 0; i < 3; i++) {
-    idle_lim[i] = 2 * b2i(kvdn[i] > 55.5 - sdiv[i] - 1.3);
-    if (kvdn[i] < 55.5 - sdiv[i] - idle_lim[i]) cs[i] = -rud_lim;
+    idle_lim[i] = 2 * b2i(kvdi[i] > 55.5 - sdiv[i] - 1.3);
+    if (kvdi[i] < 55.5 - sdiv[i] - idle_lim[i]) cs[i] = -rud_lim;
   }
   for (int i = 0; i < 3; i++)
     if (kvd[i] < min_idle) cs[i] = fmin2(cs[i], rud_lim / (1 + alt_baro / 2000));
@@ -349,7 +352,7 @@ static void update() {
     put(D_engine_kpp2, kpp_[1]);
     put(D_engine_kpp3, kpp_[2]);
     for (int i = 0; i < 3; i++)
-      sim_set("sim/flightmodel/engine/ENGN_thro_use", kvdn[i] < 54.2 - idle_lim[i] ? 0 : contr[i], i);
+      sim_set("sim/flightmodel/engine/ENGN_thro_use", kvdi[i] < 54.2 - idle_lim[i] ? 0 : contr[i], i);
     put(D_engines_flight_idle, min_idle);
     put(D_tu154b2_engine_max_KVD, thr_max);
     put(D_tu154b2_engine_nom_KVD, nom_rpm);
@@ -396,7 +399,7 @@ static void update() {
   } else {
     if (!(get((D)crew_active_id) == 1) && get(D_tu154b2_crew_hascontrol_1) == 2)
       for (int i = 0; i < 3; i++)
-        sim_set("sim/flightmodel/engine/ENGN_thro_use", kvdn[i] < 54.2 - idle_lim[i] ? 0 : contr[i], i);
+        sim_set("sim/flightmodel/engine/ENGN_thro_use", kvdi[i] < 54.2 - idle_lim[i] ? 0 : contr[i], i);
   }
 }
 

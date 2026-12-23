@@ -297,12 +297,18 @@ static bool proc_fix(const navdb::CifpLeg *l, const char *icao, const Wpt *prev,
     }
   }
   double la = prev ? prev->lat : POS.lat, lo = prev ? prev->lon : POS.lon;
-  return find_wpt(l->fix, &la, &lo, l->region[0] ? l->region : nullptr, out);
+  if (!l->region[0]) return find_wpt(l->fix, &la, &lo, nullptr, out);
+  static Wpt list[32];
+  if (lookup_ident(l->fix, &la, &lo, l->region, list, 32) > 0) { *out = list[0]; return true; }
+  Wpt a;
+  if (!find_wpt(l->fix, &la, &lo, nullptr, out)) return false;
+  return !get_airport(icao, &a) || gc_dist(a.lat, a.lon, out->lat, out->lon) < 150;
 }
 
 struct ProcCtx { const char *kind; const char *icao; const char *name; const Wpt *start; double elev; };
 static int legs_to_items(const navdb::CifpLeg *const *legs, int nlegs, const ProcCtx &ctx, Item *items, int maxi) {
   int n = 0;
+  int nfix = 0, nmiss = 0; const char *miss1 = "";
   bool has_prev = ctx.start != nullptr;
   Wpt prev; if (ctx.start) prev = *ctx.start;
   double prev_alt = nz(ctx.elev);
@@ -355,6 +361,7 @@ static int legs_to_items(const navdb::CifpLeg *const *legs, int nlegs, const Pro
     const navdb::CifpLeg *l = legs[li];
     const char *pt = l->pt;
     Wpt fixw; bool hf = proc_fix(l, ctx.icao, has_prev ? &prev : nullptr, &fixw);
+    if (l->fix[0]) { nfix++; if (!hf && !nmiss++) miss1 = l->fix; }
     auto is = [&](const char *x) { return !std::strcmp(pt, x); };
     if (is("IF") || is("TF") || is("CF") || is("DF") || is("AF") || is("RF") || is("HA") || is("HF") || is("HM") || is("PI")) {
       if (!hf) continue;
@@ -421,6 +428,11 @@ static int legs_to_items(const navdb::CifpLeg *const *legs, int nlegs, const Pro
       Item ni = item_wpt(w); ni.leg = pt; ni.crs = l->crs; ni.tdir = tdir(l); ni.icpt = true; ni.alt = cons(l);
       add(ni);
     }
+  }
+  {
+    static char last[96] = ""; static int nlog = 0; char b[96];
+    std::snprintf(b, sizeof b, "%s %s %s: %d legs, %d with a fix, %d dropped%s%s", ctx.icao ? ctx.icao : "", kind, ctx.name ? ctx.name : "", nlegs, nfix, nmiss, nmiss ? ", first " : "", miss1);
+    if (nlog < 100 && std::strcmp(b, last) != 0) { nlog++; std::snprintf(last, sizeof last, "%s", b); log("FMS: procedure %s", b); }
   }
   for (int i = 1; i <= n; i++) {
     Item &it = items[i - 1];
@@ -721,6 +733,23 @@ namespace uns {
 int proc_items(const char *kind, const char *icao, const char *name, const Wpt *start, double elev, const navdb::CifpLeg *const *legs, int nl, Item *out, int max) {
   ProcCtx c; c.kind = kind; c.icao = icao; c.name = name; c.start = start; c.elev = elev;
   return legs_to_items(legs, nl, c, out, max);
+}
+void nav_diag(const char *op, const char *a, const char *b, const char *c) {
+  FmsWith w(1);
+  if (!std::strcmp(op, "fix")) {
+    Wpt o; const char *err = "";
+    if (make_wpt_from_entry(a, nullptr, &o, nullptr, nullptr, &err)) log("test nav fix %s: %.5f %.5f region %s", a, o.lat, o.lon, o.region.c());
+    else log("test nav fix %s: %s", a, err ? err : "?");
+    return;
+  }
+  if (std::strcmp(op, "star") != 0) { log("test nav: star / fix"); return; }
+  if (cifp_pending(a)) { log("test nav star %s: pending", a); return; }
+  static const navdb::CifpLeg *lg[400]; static Item it[MAXI];
+  const int nl = proc_legs(a, navdb::CIFP_STAR, b, c[0] ? c : nullptr, nullptr, lg, 400);
+  const int n = proc_items("STAR", a, b, nullptr, 0, lg, nl, it, MAXI);
+  char s[400] = ""; size_t k = 0;
+  for (int i = 0; i < n && k < sizeof s - 16; i++) k += (size_t)std::snprintf(s + k, sizeof s - k, " %s", it[i].t == IT_WPT ? it[i].w.id.c() : "*");
+  log("test nav star %s %s %s: %d legs -> %d items:%s", a, b, c, nl, n, s);
 }
 }
 }

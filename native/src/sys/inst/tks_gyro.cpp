@@ -1,4 +1,5 @@
 #include "inst.h"
+#include "../../core/core_int.h"
 namespace t154 { namespace inst { namespace gyro {
 
 static const double rc_1 = 0.0000012, phi_c_1 = 75, rc_2 = 0.0000014, phi_c_2 = 85, vk_timout = 15;
@@ -18,6 +19,26 @@ static const SimRef true_psi = XP("sim/flightmodel/position/psi"), mag_psi = XP(
   oat = XP("sim/weather/aircraft/temperature_ambient_deg_c"), pushback = XP("bp/connected"),
   eng1_N1 = XPI("sim/flightmodel/engine/ENGN_N1_", 0), chok = XPI("sim/flightmodel2/gear/is_chocked", 1);
 
+static const char *const kSync[6] = {"T154_SYNC_GYRO_HOLD", "T154_SYNC_GYRO_GA1", "T154_SYNC_GYRO_GA2", "T154_SYNC_GYRO_BGMK1",
+                                     "T154_SYNC_GYRO_BGMK2", "T154_SYNC_GYRO_STATE"};
+static int sy_id[6] = {-1, -1, -1, -1, -1, -1};
+static double sy_pub[6], sy_t[6];
+static bool sy_hold;
+static double w180(double d) { d = std::fmod(d, 360.0); return d > 180 ? d - 360 : d < -180 ? d + 360 : d; }
+static double sy_in(int k) { const double v = lvar_get(sy_id[k]); return std::isfinite(v) ? v : 0; }
+static void sy_init() {
+  for (int k = 0; k < 6; k++) { if (sy_id[k] < 0) sy_id[k] = lvar_id(kSync[k]); sy_pub[k] = 1e9; sy_t[k] = -1; }
+  sy_hold = false;
+}
+static void sy_out(int k, double v, double eps) {
+  const double t = run_time();
+  if (std::fabs(w180(v - sy_pub[k])) < eps || (sy_t[k] >= 0 && t >= sy_t[k] && t - sy_t[k] < 0.25)) return;
+  sy_pub[k] = v; sy_t[k] = t; lvar_set(sy_id[k], v);
+}
+bool sync_held() { return sy_hold; }
+double sync_heading(int k) { return w180(true_psi() + sy_in(k)); }
+void sync_publish(int k, double heading) { sy_out(k, w180(heading - true_psi()), 0.1); }
+
 void align() {
   g1.corr = g1.angle - mag_psi(); g2.corr = g2.angle - mag_psi();
   log("tks: gyros aligned to %.1f mag (EFB)", mag_psi());
@@ -26,6 +47,7 @@ void init() {
   start_timer = 0; vk_timer = 0; notLoaded = true; lat_prev = lon_prev = psi_rep_prev = 1e9;
   double o = oat();
   g1 = Ga{}; g2 = Ga{};
+  sy_init();
   g1.angle_prev = std::fmin(45, 90 * rnd01()); g1.temp_prev = o;
   g1.angle = rnd01() * 360; g1.heading = g1.angle;
   g2.angle_prev = std::fmin(45, 90 * rnd01()); g2.temp_prev = o;
@@ -211,6 +233,28 @@ void update() {
   double ind2 = channel(g2, r2, power_2, heat_work, temp_out, passed, head_rate_ga, w_earth, a_side, a_fwd, a_nrm, rc_2, phi_c_2,
                         G(D_switchers_ovhd_stabil_ga_reserv), G(D_bkk_pkp_roll_right), phi, km_mag, source == 0, mode,
                         corr_speed_max, corr_turn, earth_rot_corr);
+  {
+    const bool hold = sy_in(0) > 0.5;
+    if (hold != sy_hold) { sy_hold = hold; log("tks: gyro simulation %s (T154_SYNC_GYRO_HOLD)", hold ? "suspended, headings from the sync values" : "resumed"); }
+    if (hold && !notLoaded) {
+      const int sb = (int)sy_in(5);
+      Ga *g[2] = {&g1, &g2};
+      Ga3 *r[2] = {&r1, &r2};
+      double *ind[2] = {&ind1, &ind2};
+      for (int k = 0; k < 2; k++) {
+        const bool up = (sb >> k) & 1, lock = (sb >> (k + 2)) & 1;
+        const double h = sync_heading(1 + k), h360 = h < 0 ? h + 360 : h;
+        g[k]->corr += g[k]->heading - h360; g[k]->heading = h360; *ind[k] = h;
+        if (g[k]->corr > 360) g[k]->corr -= 360; else if (g[k]->corr < -360) g[k]->corr += 360;
+        if (up && g[k]->rpm_prev < 20000) { g[k]->rpm_prev = 22000; g[k]->angle_prev = 0; g[k]->temp_prev = 25; g[k]->fail_arm_prev = 1; }
+        g[k]->block_prev = lock; r[k]->block = lock; r[k]->a = g[k]->angle_prev;
+      }
+    } else if (!notLoaded) {
+      sync_publish(1, power_1 > 0 ? ind1 : G(D_tks_course_ga_1));
+      sync_publish(2, power_2 > 0 ? ind2 : G(D_tks_course_ga_2));
+      sy_out(5, (r1.rpm > 20000) + 2 * (r2.rpm > 20000) + 4 * (r1.block == 1) + 8 * (r2.block == 1), 0.5);
+    }
+  }
   if (MASTER) {
     if (power_1 > 0 && !notLoaded) P(D_tks_course_ga_1, ind1);
     if (power_2 > 0 && !notLoaded) P(D_tks_course_ga_2, ind2);

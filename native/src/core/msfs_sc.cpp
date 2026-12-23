@@ -21,6 +21,7 @@
 #include "sc_wasm.h"
 #include "../sys/avx/avx.h"
 #include "hw_keys.inc"
+namespace t154 { namespace avx { namespace uns { void nav_diag(const char *op, const char *a, const char *b, const char *c); } } }
 
 namespace t154 {
 void hw_yoke_watch(bool on);
@@ -328,6 +329,8 @@ void test_poll(double now) {
       std::string code = line.substr(line.find("calc") + 5); FLOAT64 fv = 0; SINT32 iv = 0; PCSTRINGZ sv = nullptr;
       execute_calculator_code(code.c_str(), &fv, &iv, &sv);
       log("test calc %s -> %.8g", code.c_str(), (double)fv);
+    } else if (op == "nav" && w.size() >= 3) {
+      avx::uns::nav_diag(w[1].c_str(), w[2].c_str(), w.size() > 3 ? w[3].c_str() : "", w.size() > 4 ? w[4].c_str() : "");
     } else log("test: bad line '%s'", line.c_str());
   }
 }

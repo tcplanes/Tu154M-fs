@@ -45310,6 +45310,39 @@
 				<VISIBILITY_CODE>1 sp9 (L:T154_efb_win_shown, number) sp8 l8 0 &gt;= l8 0 &lt;= and if{ 0 sp9 } l9</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
+		<Component ID="CLICK_T154N_paper_prev" Node="T154N_paper_prev">
+			<MouseRect>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle</IMDefault></IMMouseFlagsInstances>
+				<IMTooltipsInstances><IMDefault><TooltipID>Kneeboard: previous page</TooltipID></IMDefault></IMTooltipsInstances>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) &apos;LeftSingle&apos; scmi 0 == if{ (L:T154C_tu154b2_custom_efb_win_kb_prev, number) 1 + (&gt;L:T154C_tu154b2_custom_efb_win_kb_prev, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+			</MouseRect>
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>1 sp9 (L:T154_efb_win_kb_vis, number) sp8 l8 0 &gt;= l8 0.5 &lt;= and if{ 0 sp9 } l9 (L:T154_anim_show_gns, number) 0.5 &gt; and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="CLICK_T154N_paper_next" Node="T154N_paper_next">
+			<MouseRect>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle</IMDefault></IMMouseFlagsInstances>
+				<IMTooltipsInstances><IMDefault><TooltipID>Kneeboard: next page</TooltipID></IMDefault></IMTooltipsInstances>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) &apos;LeftSingle&apos; scmi 0 == if{ (L:T154C_tu154b2_custom_efb_win_kb_next, number) 1 + (&gt;L:T154C_tu154b2_custom_efb_win_kb_next, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+			</MouseRect>
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>1 sp9 (L:T154_efb_win_kb_vis, number) sp8 l8 0 &gt;= l8 0.5 &lt;= and if{ 0 sp9 } l9 (L:T154_anim_show_gns, number) 0.5 &gt; and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="CLICK_T154N_paper_remove" Node="T154N_paper_remove">
+			<MouseRect>
+				<IMCursorsInstances><IMDefault><Cursor>Hand</Cursor></IMDefault></IMCursorsInstances>
+				<IMMouseFlagsInstances><IMDefault>LeftSingle</IMDefault></IMMouseFlagsInstances>
+				<IMTooltipsInstances><IMDefault><TooltipID>Kneeboard: remove the sheet</TooltipID></IMDefault></IMTooltipsInstances>
+				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) &apos;LeftSingle&apos; scmi 0 == if{ (L:T154C_tu154b2_custom_efb_win_kb_remove, number) 1 + (&gt;L:T154C_tu154b2_custom_efb_win_kb_remove, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
+			</MouseRect>
+			<UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>1 sp9 (L:T154_efb_win_kb_vis, number) sp8 l8 0 &gt;= l8 0.5 &lt;= and if{ 0 sp9 } l9 (L:T154_anim_show_gns, number) 0.5 &gt; and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
 		<Component ID="HIDE_CLICK_tu154_cockpit_m1021" Node="tu154_cockpit_m1021_clk"> <Visibility><Parameter><Code>0</Code></Parameter></Visibility></Component>
 		<Component ID="CLICK_tu154_cockpit_m1025" Node="tu154_cockpit_m1025">
 			<MouseRect>
@@ -50688,6 +50721,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>nvu nvu left btn</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154_buttons_nvu_nvu_left_btn, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_buttons_nvu_nvu_left_btn, number) 0 &gt; if{ -77 (&gt;L:T154_buttons_nvu_nvu_left_btn, number) } quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m033" Node="K_tu154_cockpit_m033_clk">
 			<MouseRect>
@@ -50696,6 +50732,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>nvu nvu ctr btn</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ (L:T154_buttons_nvu_nvu_ctr_btn, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_buttons_nvu_nvu_ctr_btn, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m034" Node="K_tu154_cockpit_m034_clk">
 			<MouseRect>
@@ -50704,6 +50743,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>nvu nvu right btn</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154_buttons_nvu_nvu_right_btn, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_buttons_nvu_nvu_right_btn, number) 0 &gt; if{ -77 (&gt;L:T154_buttons_nvu_nvu_right_btn, number) } quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m035" Node="K_tu154_cockpit_m035_clk">
 			<MouseRect>
@@ -50712,6 +50754,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>console nvu power on</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ (L:T154_switchers_console_nvu_power_on, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_switchers_console_nvu_power_on, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m036" Node="K_tu154_cockpit_m036_clk">
 			<MouseRect>
@@ -50720,6 +50765,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>console nvu calc on</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ (L:T154_switchers_console_nvu_calc_on, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_switchers_console_nvu_calc_on, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m037" Node="K_tu154_cockpit_m037_clk">
 			<MouseRect>
@@ -50728,6 +50776,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>console nvu corr on</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ (L:T154_switchers_console_nvu_corr_on, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_switchers_console_nvu_corr_on, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m038" Node="K_tu154_cockpit_m038_clk">
 			<MouseRect>
@@ -50736,6 +50787,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>console nvu param sel</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154_cw_arm, number) 0 (&gt;L:T154_cw_mv, number) (M:RelativeX) 0 &gt; if{ 1 } els{ -1 } (&gt;L:T154_cw_dir, number) } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_cw_mv, number) (M:RelativeX) abs + (M:RelativeY) abs + (&gt;L:T154_cw_mv, number) } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_cw_arm, number) 0 &gt; (L:T154_cw_mv, number) 0.01 &lt; and if{ (L:T154_cw_dir, number) 0 &gt; if{ (L:T154_switchers_console_nvu_param_sel, number) 1 + near -4 max 4 min (&gt;L:T154_switchers_console_nvu_param_sel, number) } els{ (L:T154_switchers_console_nvu_param_sel, number) -1 + near -4 max 4 min (&gt;L:T154_switchers_console_nvu_param_sel, number) } } 0 (&gt;L:T154_cw_arm, number) } (M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_console_nvu_param_sel, number) 1 + near -4 max 4 min (&gt;L:T154_switchers_console_nvu_param_sel, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_console_nvu_param_sel, number) -1 + near -4 max 4 min (&gt;L:T154_switchers_console_nvu_param_sel, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_console_nvu_param_sel, number) (M:RelativeX) 24 * + -4 max 4 min (&gt;L:T154_switchers_console_nvu_param_sel, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_console_nvu_param_sel, number) near (&gt;L:T154_switchers_console_nvu_param_sel, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m039" Node="K_tu154_cockpit_m039_clk">
 			<MouseRect>
@@ -50744,6 +50798,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>console nvu turn sel</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154_cw_arm, number) 0 (&gt;L:T154_cw_mv, number) (M:RelativeX) 0 &gt; if{ 1 } els{ -1 } (&gt;L:T154_cw_dir, number) } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_cw_mv, number) (M:RelativeX) abs + (M:RelativeY) abs + (&gt;L:T154_cw_mv, number) } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_cw_arm, number) 0 &gt; (L:T154_cw_mv, number) 0.01 &lt; and if{ (L:T154_cw_dir, number) 0 &gt; if{ (L:T154_switchers_console_nvu_turn_sel, number) 1 + near -1 max 5 min (&gt;L:T154_switchers_console_nvu_turn_sel, number) } els{ (L:T154_switchers_console_nvu_turn_sel, number) -1 + near -1 max 5 min (&gt;L:T154_switchers_console_nvu_turn_sel, number) } } 0 (&gt;L:T154_cw_arm, number) } (M:Event) 'WheelUp' scmi 0 == if{ (L:T154_switchers_console_nvu_turn_sel, number) 1 + near -1 max 5 min (&gt;L:T154_switchers_console_nvu_turn_sel, number) quit } (M:Event) 'WheelDown' scmi 0 == if{ (L:T154_switchers_console_nvu_turn_sel, number) -1 + near -1 max 5 min (&gt;L:T154_switchers_console_nvu_turn_sel, number) quit } (M:Event) 'LeftDrag' scmi 0 == if{ (L:T154_switchers_console_nvu_turn_sel, number) (M:RelativeX) 18 * + -1 max 5 min (&gt;L:T154_switchers_console_nvu_turn_sel, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_switchers_console_nvu_turn_sel, number) near (&gt;L:T154_switchers_console_nvu_turn_sel, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m040" Node="K_tu154_cockpit_m040_clk">
 			<MouseRect>
@@ -50752,6 +50809,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>nvu zpu 2 right btn</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154_buttons_nvu_zpu_2_right_btn, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_buttons_nvu_zpu_2_right_btn, number) 0 &gt; if{ -77 (&gt;L:T154_buttons_nvu_zpu_2_right_btn, number) } quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m041" Node="K_tu154_cockpit_m041_clk">
 			<MouseRect>
@@ -50760,6 +50820,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>nvu zpu 2 ctr btn</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ (L:T154_buttons_nvu_zpu_2_ctr_btn, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_buttons_nvu_zpu_2_ctr_btn, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m042" Node="K_tu154_cockpit_m042_clk">
 			<MouseRect>
@@ -50768,6 +50831,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>nvu zpu 2 left btn</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154_buttons_nvu_zpu_2_left_btn, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_buttons_nvu_zpu_2_left_btn, number) 0 &gt; if{ -77 (&gt;L:T154_buttons_nvu_zpu_2_left_btn, number) } quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m043" Node="K_tu154_cockpit_m043_clk">
 			<MouseRect>
@@ -50776,6 +50842,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>nvu zpu 1 left btn</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154_buttons_nvu_zpu_1_left_btn, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_buttons_nvu_zpu_1_left_btn, number) 0 &gt; if{ -77 (&gt;L:T154_buttons_nvu_zpu_1_left_btn, number) } quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m044" Node="K_tu154_cockpit_m044_clk">
 			<MouseRect>
@@ -50784,6 +50853,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>nvu zpu 1 ctr btn</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ (L:T154_buttons_nvu_zpu_1_ctr_btn, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_buttons_nvu_zpu_1_ctr_btn, number) quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m045" Node="K_tu154_cockpit_m045_clk">
 			<MouseRect>
@@ -50792,6 +50864,9 @@
 				<IMTooltipsInstances><IMDefault><TooltipID>nvu zpu 1 right btn</TooltipID></IMDefault></IMTooltipsInstances>
 				<CallbackCode><IMCodeInstances><IMDefault>(M:Event) 'LeftSingle' scmi 0 == if{ 1 (&gt;L:T154_buttons_nvu_zpu_1_right_btn, number) quit } (M:Event) 'LeftRelease' scmi 0 == if{ (L:T154_buttons_nvu_zpu_1_right_btn, number) 0 &gt; if{ -77 (&gt;L:T154_buttons_nvu_zpu_1_right_btn, number) } quit }</IMDefault></IMCodeInstances></CallbackCode>
 			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &lt;</VISIBILITY_CODE>
+			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_K_tu154_cockpit_m046" Node="K_tu154_cockpit_m046_clk">
 			<MouseRect>

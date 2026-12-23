@@ -22,10 +22,15 @@ static const double m = A * d * rho;
 static Rng rng;
 static double ice_work_timer, ice_test_timer, so_ht, vna1, vna2, vna3, pos_stab, tme, start_timer;
 static bool notLoaded;
+static Rng warm_rng;
+static double soi_heat, soi_warm, soi_off;
+static double draw_warm() { return 30 + 30 * (1 - std::sqrt(warm_rng.rnd(0, 1000) / 1000.0)); }
 static double Q1, Q2, Q3, Q4, temp1, temp2, temp3, temp4, power1, power2, power3, ppd_temp_1, ppd_temp_2, ppd_temp_3;
 
 static void init() {
   rng.seed("antiice_logic");
+  warm_rng.seed("soi21_warmup");
+  soi_heat = soi_off = 0; soi_warm = draw_warm();
   ice_work_timer = ice_test_timer = so_ht = vna1 = vna2 = vna3 = pos_stab = tme = start_timer = 0;
   notLoaded = true;
   const double le = sim(LE_TEMP);
@@ -63,23 +68,25 @@ static void update() {
   const double so_ice = sim("sim/flightmodel/failures/aoa_ice3");
   so_ht = 0;
   if (power27_L && power27_R && get(D_switchers_eng_soi21_on) == 1) {
+    soi_off = 0;
+    if (soi_heat < soi_warm) soi_heat += passed;
     if (ice_test_timer > 0) {
       put(D_antiice_ice_detect_ok, bool2int(ice_test_timer < 50 && get(D_failures_rio_fail) != 1));
       put(D_antiice_ice_detected, ice_test_timer > 72 ? 1 : 0);
       ice_test_timer = ice_test_timer - passed;
-      if (ice_test_timer <= rng.rnd(10)) { ice_test_timer = 0; put(D_antiice_ice_detect_ok, 0); }
+      if (ice_test_timer <= rng.rnd(10)) ice_test_timer = 0;
     } else {
       so_ht = bool2int(so_ice > so_threshold || ice_work_timer > 100);
       sim_puti("sim/cockpit2/ice/ice_AOA_heat_on_stby", so_ht);
       if (so_ice > so_threshold && get(D_failures_rio_fail) != 1) ice_work_timer = 140;
       else if (ice_work_timer > 0) ice_work_timer = ice_work_timer - passed;
       put(D_antiice_ice_detected, bool2int(ice_work_timer > 0));
-      static constexpr bool kSoiGreenAlways = true;
-      put(D_antiice_ice_detect_ok, kSoiGreenAlways ? bool2int(get(D_failures_rio_fail) != 1) : 0);
+      put(D_antiice_ice_detect_ok, bool2int(soi_heat >= soi_warm && get(D_failures_rio_fail) != 1));
     }
   } else {
     ice_work_timer = 0;
     ice_test_timer = 0;
+    if (soi_heat > 0 && (soi_off += passed) > 3) { soi_heat = soi_off = 0; soi_warm = draw_warm(); }
     sim_puti("sim/cockpit2/ice/ice_AOA_heat_on_stby", 0);
     put(D_antiice_ice_detect_ok, 0);
     put(D_antiice_ice_detected, 0);

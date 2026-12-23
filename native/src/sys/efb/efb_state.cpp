@@ -29,9 +29,11 @@ struct Pref {
   int gpws = 0;
   int vbe_type = 0;
   int vsi_type = 0;
+  int save_state = 1;
   int experimental = 0;
   int panel_ce = 0;
   int groza_type = 0, xpdr_type = 0;
+  int gse_hide = 0;
   int nvu_ovhd = 0;
 };
 static Pref P;
@@ -76,6 +78,8 @@ static void load_prefs() {
     else if (!strcmp(k, "cabin_v30")) P.cabin = atoi(v) != 0;
     else if (!strcmp(k, "nvu_ovhd2")) P.nvu_ovhd = atoi(v) != 0;
     else if (!strcmp(k, "panel_ce")) P.panel_ce = atoi(v) != 0;
+    else if (!strcmp(k, "save_state")) P.save_state = atoi(v) != 0;
+    else if (!strcmp(k, "gse_hide")) P.gse_hide = atoi(v) != 0;
     else if (!strcmp(k, "experimental")) P.experimental = atoi(v) != 0;
     else if (!strcmp(k, "groza_type")) { const int t = atoi(v); P.groza_type = t < 0 || t > 3 ? 0 : t; }
     else if (!strcmp(k, "xpdr_type")) P.xpdr_type = 0;
@@ -94,6 +98,8 @@ static void save_prefs() {
           P.loadscreen, P.fltno, P.tablet, P.autologin, P.cabin, P.eng_vol, P.env_vol, P.alt_scatter);
   fprintf(f, "nvu_ovhd2=%d\n", P.nvu_ovhd);
   fprintf(f, "panel_ce=%d\n", P.panel_ce);
+  fprintf(f, "save_state=%d\n", P.save_state);
+  fprintf(f, "gse_hide=%d\n", P.gse_hide);
   fprintf(f, "experimental=%d\n", P.experimental);
   fprintf(f, "groza_type=%d\n", P.groza_type);
   fprintf(f, "vbe_type=%d\nvsi_type=%d\n", P.vbe_type, P.vsi_type);
@@ -206,10 +212,15 @@ void set_panel_layout(int v) {
   prefv(P.panel_ce, v == 2 ? 1 : 0);
   dirty();
 }
+static int lv_gse_hide = -1;
+bool gse_hidden() { return P.gse_hide != 0; }
+void set_gse_hidden(bool on) { prefv(P.gse_hide, on ? 1 : 0); dirty(); }
 static int lv_experimental = -1;
 bool experimental() { return P.experimental != 0; }
 static void experimental_guard() { if (!P.experimental && P.panel_ce) { P.panel_ce = 0; pref_changed(); dirty(); } }
 void set_experimental(bool on) { prefv(P.experimental, on ? 1 : 0); experimental_guard(); dirty(); }
+bool save_state_on() { return P.save_state != 0; }
+void set_save_state_on(bool on) { prefv(P.save_state, on ? 1 : 0); set(D_save_state_enabled, on ? 1 : 0); dirty(); }
 int accent() { return (int)get(dr_accent); }
 void set_accent(int k) { set(dr_accent, k); prefv(P.accent, k); }
 bool dark() { return get(dr_dark) == 1; }
@@ -462,6 +473,7 @@ static void init() {
   for (int k = 0; k < WPN; k++) if (!strcmp(WP[k].file, "wp6_solid.png")) set(dr_wp, k + 1);
   for (int k = 0; k < WPN; k++) if (!strcmp(WP[k].file, P.wallpaper)) set(dr_wp, k + 1);
   set(D_cabin_hidden, P.cabin ? 0 : 1);
+  set(D_save_state_enabled, P.save_state ? 1 : 0);
   clicks::efb_set_pref_tablet(P.tablet);
   on_command_name("tu154b2/custom/efb_win/toggle", [](Phase ph, void *) { if (ph == BEGIN) set(dr_shown, get(dr_shown) == 1 ? 0 : 1); });
   on_command_name("tu154b2/custom/efb_win/unlock", [](Phase ph, void *) { if (ph == BEGIN) { if (get(dr_power) != 1) set(dr_power, 1); else unlock(); } });
@@ -487,6 +499,8 @@ static void update() {
   experimental_guard();
   if (lv_experimental < 0) lv_experimental = lvar_id("T154_opt_experimental");
   lvar_set(lv_experimental, P.experimental ? 1 : 0);
+  if (lv_gse_hide < 0) lv_gse_hide = lvar_id("T154_opt_gse_hide");
+  lvar_set(lv_gse_hide, P.gse_hide ? 1 : 0);
   if (lv_panel_ce < 0) lv_panel_ce = lvar_id("T154_opt_panel_ce");
   lvar_set(lv_panel_ce, P.panel_ce ? 1 : 0);
   if (lv_vbe_type < 0) { lv_vbe_type = lvar_id("T154_opt_vbe_type"); lv_vsi_type = lvar_id("T154_opt_vsi_type");

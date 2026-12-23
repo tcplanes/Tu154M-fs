@@ -330,7 +330,7 @@ AV TANK[6] = {{"FUEL TANK CENTER QUANTITY", "gallons"}, {"FUEL TANK CENTER2 QUAN
               {"FUEL TANK LEFT MAIN QUANTITY", "gallons"}, {"FUEL TANK RIGHT AUX QUANTITY", "gallons"}, {"FUEL TANK LEFT AUX QUANTITY", "gallons"}};
 Sent gTankSent;
 double f_fuel_tanks(int i) { return (i >= 0 && i < 6) ? TANK[i].get() * KG_PER_GAL : 0; }
-void f_fuel_tanks_set(int i, double v) { if (i >= 0 && i < 6) { double g = std::fmax(0, v) / KG_PER_GAL; if (!gTankSent.same(i, g)) TANK[i].set(g); } }
+void f_fuel_tanks_set(int i, double v) { if (i >= 0 && i < 6) { double g = std::fmax(0, v) / KG_PER_GAL; if (!gTankSent.same(i, g) || std::fabs(TANK[i].get() - g) > 1e-3) TANK[i].set(g); } }
 double f_fuel_tank_1(int) { return f_fuel_tanks(0); }
 double f_fuel_tank_2(int) { return f_fuel_tanks(1); }
 double f_fuel_tank_3(int) { return f_fuel_tanks(2); }

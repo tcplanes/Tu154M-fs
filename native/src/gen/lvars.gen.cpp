@@ -51,6 +51,9 @@ const LvRow kLv[] = {
   {LV_CMD_HOLD, 0|LV_W, "tu154b2/custom/efb_win/holder_toggle", -1, "T154C_tu154b2_custom_efb_win_holder_toggle", NAN, NAN},
   {LV_CMD_HOLD, 0|LV_W, "tu154b2/custom/efb_win/power", -1, "T154C_tu154b2_custom_efb_win_power", NAN, NAN},
   {LV_CMD_HOLD, 0|LV_W, "tu154b2/custom/efb_win/rotate", -1, "T154C_tu154b2_custom_efb_win_rotate", NAN, NAN},
+  {LV_CMD_ONCE, 0|LV_W, "tu154b2/custom/efb_win/kb/prev", -1, "T154C_tu154b2_custom_efb_win_kb_prev", NAN, NAN},
+  {LV_CMD_ONCE, 0|LV_W, "tu154b2/custom/efb_win/kb/next", -1, "T154C_tu154b2_custom_efb_win_kb_next", NAN, NAN},
+  {LV_CMD_ONCE, 0|LV_W, "tu154b2/custom/efb_win/kb/remove", -1, "T154C_tu154b2_custom_efb_win_kb_remove", NAN, NAN},
   {LV_CMD_HOLD, 0|LV_W, "tu154b2/custom/kav/alt_key", -1, "T154C_tu154b2_custom_kav_alt_key", NAN, NAN},
   {LV_CMD_ONCE, 0|LV_W, "tu154b2/custom/kav/baro_inner_dn", -1, "T154C_tu154b2_custom_kav_baro_inner_dn", NAN, NAN},
   {LV_CMD_ONCE, 0|LV_W, "tu154b2/custom/kav/baro_inner_up", -1, "T154C_tu154b2_custom_kav_baro_inner_up", NAN, NAN},
@@ -2612,5 +2615,5 @@ const LvRow kLv[] = {
   {LV_DREF, LV_R|0, "tu154b2/custom/anim/deice2", -1, "T154_anim_deice2", NAN, NAN},
   {LV_DREF, LV_R|0, "tu154b2/custom/anim/gpu_present", -1, "T154_anim_gpu_present", NAN, NAN},
 };
-const int kLvN = 2610;
+const int kLvN = 2613;
 }
