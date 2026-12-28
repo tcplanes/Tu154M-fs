@@ -22,13 +22,15 @@ static void init() {
   claw_R = -11 * (1 - clamp01(get(D_sc_gear_defl_eff_2) / 0.03));
 }
 
-static void door(D pos_id, int slider, bool may_open, double open_div, double close_div, double passed) {
+static void door(D pos_id, int slider, bool may_open, double open_div, double close_div, double passed, D slide = (D)0, bool window = false) {
   double pos = get(pos_id);
+  const double pos0 = pos;
   const double cmd = sim(SLIDER, slider);
   if ((pos == 0 && may_open) || pos > 0) {
     if (cmd == 1) pos = pos + (cmd * 2 - 1) * passed / open_div;
     else pos = pos + (cmd * 2 - 1) * passed / close_div;
   }
+  if (window && cmd == 1 && pos0 <= 0.25 && pos > 0.25 && get(slide) < 1) pos = 0.25;
   if (pos <= 0.01 && !may_open && cmd == 1) {
     sim_set(SLIDER, 0, slider);
     char c[112]; snprintf(c, sizeof c, "0 (>L:T154W_sim_cockpit2_switches_custom_slider_on_%d, number)", slider);
@@ -107,8 +109,8 @@ static void update() {
   const double press = get(D_gauges_airbleed_cabin_diff_new);
   const bool door_may_open = press < 0.01;
   const bool window_may_open = press < 0.05;
-  door(D_anim_cockpit_window_left, 0, window_may_open, 4.5, 2.5, passed);
-  door(D_anim_cockpit_window_right, 1, window_may_open, 4.5, 2.5, passed);
+  door(D_anim_cockpit_window_left, 0, window_may_open, 4.5, 2.5, passed, D_simc_anim_cockpit_window_left_slide, true);
+  door(D_anim_cockpit_window_right, 1, window_may_open, 4.5, 2.5, passed, D_simc_anim_cockpit_window_right_slide, true);
   door(D_anim_cargo_1, 2, door_may_open, 5, 5, passed);
   door(D_anim_cargo_2, 3, door_may_open, 5, 5, passed);
   door(D_anim_pax_door_1, 4, door_may_open, 5, 5, passed);

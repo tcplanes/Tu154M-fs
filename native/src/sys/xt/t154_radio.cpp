@@ -1,4 +1,7 @@
 #include "xt.h"
+#include "../../core/core_int.h"
+#include <cmath>
+#include <cstdio>
 #include "../clicks/clicks_state.h"
 
 namespace t154 {
@@ -60,7 +63,21 @@ const char *const AUDIO[] = {"sim/cockpit2/radios/actuators/audio_volume_dme", "
 const char *const COM1_VOL = "sim/cockpit2/radios/actuators/audio_volume_com1";
 const char *const COM2_VOL = "sim/cockpit2/radios/actuators/audio_volume_com2";
 
+void com_volume_link() {
+  static double last[2] = {-1, -1};
+  const double v[2] = {xg(D_simc_radios_vhf1_vol), xg(D_simc_radios_vhf2_vol)};
+  for (int i = 0; i < 2; i++) {
+    const double p = std::floor(std::fmax(0, std::fmin(1, v[i])) * 100 + 0.5);
+    if (last[i] >= 0 && p != last[i] && run_time() > 10) {
+      char c[64]; std::snprintf(c, sizeof c, "%d (>K:COM%d_VOLUME_SET)", (int)p, i + 1);
+      plat::calc(c);
+    }
+    last[i] = p;
+  }
+}
+
 void vhf() {
+  com_volume_link();
   if (xg(D_simc_radio_spu_source_n) < 1) {
     const double v1 = xg(D_simc_radio_spu_volume1_n), v2 = xg(D_simc_radio_spu_volume2_n);
     const double v = v1 > v2 ? v2 : v1;

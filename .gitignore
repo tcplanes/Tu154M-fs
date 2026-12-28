@@ -7,6 +7,7 @@ project/staging/
 out/
 out_*/
 *.blend
+!blender/*.blend
 *.blend1
 *.pdb
 *.ilk

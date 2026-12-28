@@ -159,8 +159,8 @@ void szt_sound(D sw, double &flag) {
 }
 void window(D pos, D slide) {
   if (xg(pos) > 0.25 && xg(pos) < 0.27 && xg(slide) < 1) xs(pos, 0.25);
-  if (xg(pos) > 0.24 && xg(slide) > 0 && xg(pos) < 1) xs(pos, xg(pos) + 0.0085);
-  if (xg(pos) == 1) xs(slide, 0);
+  if (xg(pos) > 0.24 && xg(slide) > 0 && xg(pos) < 1) xs(pos, std::fmin(1, xg(pos) + 0.3 * sim("sim/operation/misc/frame_rate_period")));
+  if (xg(pos) >= 1) xs(slide, 0);
 }
 
 void misc2() {

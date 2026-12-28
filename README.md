@@ -453,6 +453,7 @@ This project stands on the shoulders of the Tu-154 community. Thank you to:
 - **falcon71** and **[KLN 90B for MSFS](https://github.com/falcon71/kln90b)**: the KLN 90B unit used in the KLN 90B + GROZA
   fit (a separate download, not included).
 - **Adam** for extensive research and deep knowledge of the aircraft characteristics. For test flights and FM feedback.
+- **[naderiaminreza4-1381](https://github.com/naderiaminreza4-1381)** for the cockpit seat material fix (black spots in the cockpit).
 - **Bartek** for test flying and continoous feedback and QoL improvements.
 - The **Tu154M-fs** contributors: the MSFS port, the native systems and the cockpit rework.
 

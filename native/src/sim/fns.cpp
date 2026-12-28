@@ -104,10 +104,10 @@ void sun_tick() {
 double f_sun_pitch(int) { sun_tick(); return SUN.el; }
 double f_outside_light(int) { sun_tick(); return SUN.light; }
 
-AV MARKER{"MARKER BEACON STATE", "enum"};
-double f_marker_out(int) { return MARKER.get() == 1 ? 1 : 0; }
-double f_marker_mid(int) { return MARKER.get() == 2 ? 1 : 0; }
-double f_marker_in(int) { return MARKER.get() == 3 ? 1 : 0; }
+AV MARKER{"MARKER BEACON STATE", "enum"}, MK_O{"OUTER MARKER", "bool"}, MK_M{"MIDDLE MARKER", "bool"}, MK_I{"INNER MARKER", "bool"};
+double f_marker_out(int) { return MARKER.get() == 1 || MK_O.get() != 0 ? 1 : 0; }
+double f_marker_mid(int) { return MARKER.get() == 2 || MK_M.get() != 0 ? 1 : 0; }
+double f_marker_in(int) { return MARKER.get() == 3 || MK_I.get() != 0 ? 1 : 0; }
 AV NAV_RADIAL{"NAV RADIAL", "degrees"}, NAV_LOC{"NAV HAS LOCALIZER", "bool"}, NAV_NAV{"NAV HAS NAV", "bool"};
 double nav_bearing(int k) { return wrap360(NAV_RADIAL.get(k) + 180); }
 double nav_relbrg(int k) { return std::fmod(wrap360(NAV_RADIAL.get(k) + 180 - HDG_M.get()) + 180, 360) - 180; }

@@ -182,7 +182,18 @@ static void cmd_init() {
 
 static int hVbe, hTick, gVbePlay[2], gVbeStop[2];
 static SimH hExt;
+static const D kTemp[5] = {D_switchers_airbleed_cockpit_temp_set, D_switchers_airbleed_cabin1_temp_set, D_switchers_airbleed_cabin2_temp_set,
+                           D_switchers_airbleed_left_sys_temp_set, D_switchers_airbleed_right_sys_temp_set};
+static double gTemp[5];
+static int hTemp;
+static void temp_clicks(bool sound) {
+  for (int i = 0; i < 5; i++) {
+    const double v = std::floor(get(kTemp[i]) + 0.5);
+    if (v != gTemp[i]) { gTemp[i] = v; if (sound) play(hTemp); }
+  }
+}
 static void misc_init() {
+  hTemp = load_cs("plastic_switch_L.wav"); temp_clicks(false);
   hVbe = load_cs("vbe_alarm.wav");
   hTick = load_cs("acs_tik_tik_L.wav");
   play(hTick, true); gain(hTick, 0);
@@ -190,6 +201,7 @@ static void misc_init() {
   for (int n = 0; n < 2; n++) { gVbePlay[n] = inst::vbe_display(n).alarm_play; gVbeStop[n] = inst::vbe_display(n).alarm_stop; }
 }
 static void misc_update() {
+  temp_clicks(true);
   for (int n = 0; n < 2; n++) {
     const inst::VbeDisplay &d = inst::vbe_display(n);
     if (d.alarm_play != gVbePlay[n]) { gVbePlay[n] = d.alarm_play; play(hVbe); }

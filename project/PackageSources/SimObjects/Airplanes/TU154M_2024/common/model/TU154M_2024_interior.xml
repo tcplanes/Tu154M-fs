@@ -26586,7 +26586,32 @@
 				</CallbackCode>
 			</MouseRect>
 			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
-				<VISIBILITY_CODE>(L:T154_opt_panel_ce, number) 0.5 &lt;</VISIBILITY_CODE>
+				<VISIBILITY_CODE>(L:T154_opt_panel_ce, number) 0.5 &lt; (L:T154_anim_show_gns, number) 0.5 &lt; and</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="CLICK_gs_tas_fms" Node="cockpit_1_RUS_m142_gsclk">
+			<MouseRect>
+				<IMCursorsInstances>
+					<IMDefault>
+						<Cursor>Hand</Cursor>
+					</IMDefault>
+				</IMCursorsInstances>
+				<IMMouseFlagsInstances>
+					<IMDefault>LeftSingle</IMDefault>
+				</IMMouseFlagsInstances>
+				<IMTooltipsInstances>
+					<IMDefault>
+						<TooltipID>speed speed mid flag</TooltipID>
+					</IMDefault>
+				</IMTooltipsInstances>
+				<CallbackCode>
+					<IMCodeInstances>
+						<IMDefault>(M:Event) &apos;LeftSingle&apos; scmi 0 == if{ (L:T154_gauges_speed_speed_mid_flag, number) 1 == if{ 0 } els{ 1 } (&gt;L:T154_gauges_speed_speed_mid_flag, number) quit }</IMDefault>
+					</IMCodeInstances>
+				</CallbackCode>
+			</MouseRect>
+			 <UseTemplate Name="ASOBO_GT_Visibility_Code">
+				<VISIBILITY_CODE>(L:T154_anim_show_gns, number) 0.5 &gt;</VISIBILITY_CODE>
 			</UseTemplate>
 		</Component>
 		<Component ID="CLICK_tu154_cockpit_m184" Node="tu154_cockpit_m184_clk">

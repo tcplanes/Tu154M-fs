@@ -93,6 +93,19 @@ static void avx_slots() {
   }
 }
 
+SREF(mk_out, "sim/cockpit/misc/outer_marker_lit"); SREF(mk_mid, "sim/cockpit/misc/middle_marker_lit");
+SREF(mk_in, "sim/cockpit/misc/inner_marker_lit"); SREF(mk_agl, "sim/flightmodel/position/y_agl");
+DREF(mk_fail, "tu154b2/custom/failures/mrp_fail"); DREF(mk_p1, "tu154b2/custom/radio/nav1_pow_cc");
+DREF(mk_p2, "tu154b2/custom/radio/nav2_pow_cc"); DREF(mk_vol, "sim/custom/radio/spu_volume2_n");
+static int bell, bell2;
+static void marker() {
+  const double alt = G(mk_agl);
+  const bool on = G(mk_fail) == 0 && G(mk_p1) + G(mk_p2) > 0 && alt > 10 && alt < 5000 && G(cam_in_cockpit) == 0 && G(mk_vol) > 0.02;
+  if (!on) { stop(bell); stop(bell2); return; }
+  if (G(mk_out) > 0) { if (!playing(bell)) play(bell); }
+  if (G(mk_mid) > 0 || G(mk_in) > 0) { if (!playing(bell2)) play(bell2); }
+}
+
 static const DRefB *const kPa3Btn[5] = {&pa3_cursor_left, &pa3_cursor_right, &pa3_release, &pa3_scroll_down, &pa3_scroll_up};
 static double btn_last[5], sw_last[2];
 static int lv_push, lv_release, lv_clk;
@@ -122,6 +135,7 @@ static void init() {
     f = loadLR("Custom Sounds/cockpit_fan");
     play(f.L, true); play(f.R, true); gain(f.L, 0); gain(f.R, 0);
   }
+  bell = load("Custom Sounds/mrp_bell.wav"); bell2 = load("Custom Sounds/mrp_bell2.wav");
   for (int id = 0; id < avx::SND_COUNT; id++) { avx_h[id] = 0; avx_plays[id] = avx_stops[id] = 0; avx_loop[id] = false; }
 }
 static void update() {
@@ -129,6 +143,7 @@ static void update() {
   windows();
   fans();
   avx_slots();
+  marker();
 }
 }
 
